@@ -1,0 +1,13 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+*.tsbuildinfo
+
+# Environment & local OS files
+.env
+.env.*
+.DS_Store
+Thumbs.db

@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 72" fill="none">
+  <rect width="240" height="72" rx="8" fill="#EE4D2D"/>
+  <path d="M32 22H56L48 36H34L32 22Z" fill="white" fill-opacity="0.25"/>
+  <text x="26" y="48" fill="white" font-family="Arial Black, sans-serif" font-weight="900" font-size="32" font-style="italic" letter-spacing="1">SPX</text>
+  <text x="112" y="46" fill="white" font-family="Arial, sans-serif" font-weight="700" font-size="20" letter-spacing="1.5">EXPRESS</text>
+</svg>

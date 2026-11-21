@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 72" fill="none">
+  <rect width="240" height="72" rx="8" fill="#0F146D"/>
+  <path d="M22 36L38 24L54 36L38 48L22 36Z" fill="#F57224"/>
+  <path d="M38 36L54 24V48L38 36Z" fill="#FF007F"/>
+  <text x="66" y="47" fill="white" font-family="Arial Black, sans-serif" font-weight="900" font-size="30" letter-spacing="1">LEX</text>
+  <text x="138" y="43" fill="#CBD5E1" font-family="Arial, sans-serif" font-weight="700" font-size="13" letter-spacing="0.8">LAZADA</text>
+  <text x="138" y="56" fill="#F57224" font-family="Arial, sans-serif" font-weight="700" font-size="11" letter-spacing="1">LOGISTICS</text>
+</svg>

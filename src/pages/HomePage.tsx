@@ -96,7 +96,7 @@ export const HomePage: React.FC = () => {
             priceUnit: 'đối soát / tuần',
             href: '/dich-vu/van-chuyen',
             img1: '/assets/03-dich-vu-van-chuyen-va-nguyen-lieu/xe-tai-jnt-boc-xep-hang-ifg.jpg',
-            img2: '/assets/03-dich-vu-van-chuyen-va-nguyen-lieu/kho-tap-ket-hang-quoc-te-1.jpg',
+            img2: '/assets/03-dich-vu-van-chuyen-va-nguyen-lieu/new21.jpg',
           },
           {
             title: 'Cung Ứng Nguyên Liệu Ecom',
@@ -110,7 +110,7 @@ export const HomePage: React.FC = () => {
             priceUnit: 'phí lưu kho 30 ngày',
             href: '/dich-vu/nguyen-lieu-ecom',
             img1: '/assets/03-dich-vu-van-chuyen-va-nguyen-lieu/kho-tap-ket-hang-quoc-te-2.jpg',
-            img2: '/assets/02-dich-vu-fulfillment-kho-van/doi-ngu-nhan-su-kho-ban-dia-ifg.jpg',
+            img2: '/assets/02-dich-vu-fulfillment-kho-van/new1.png',
           },
         ],
       },
@@ -154,10 +154,19 @@ export const HomePage: React.FC = () => {
         ],
       },
       brandVideo: {
+        subtitle: '(Vận Hành Thực Chiến)',
+        titleLine1: 'Hạ Tầng Kho Thông Minh &',
+        titleLine2: 'Đối Soát Minh Bạch Thời Gian Thực',
         num: '98%',
         topTextLine1: 'Đơn hàng vận hành chuẩn SLA',
         topTextLine2: 'trên toàn mạng lưới Châu Á.',
         bottomText: 'Mỗi kiện hàng đi qua IFG đều được theo dõi thời gian thực — minh bạch, an toàn và tối ưu dòng tiền.',
+        stats: [
+          { value: '8M+', label: 'Đơn hàng vận hành mỗi năm' },
+          { value: '6+', label: 'Quốc gia & cụm kho bản địa' },
+          { value: 'Thứ 4 & 6', label: 'Chu kỳ đối soát COD cố định' },
+          { value: '0 MOQ', label: 'Không giới hạn đơn tối thiểu' },
+        ],
       },
       faq: {
         subtitle: '(Câu Hỏi Thường Gặp)',
@@ -270,7 +279,7 @@ export const HomePage: React.FC = () => {
             priceUnit: 'payouts / week',
             href: '/dich-vu/van-chuyen',
             img1: '/assets/03-dich-vu-van-chuyen-va-nguyen-lieu/xe-tai-jnt-boc-xep-hang-ifg.jpg',
-            img2: '/assets/03-dich-vu-van-chuyen-va-nguyen-lieu/kho-tap-ket-hang-quoc-te-1.jpg',
+            img2: '/assets/03-dich-vu-van-chuyen-va-nguyen-lieu/new21.jpg',
           },
           {
             title: 'E-Com Sourcing & Packaging',
@@ -284,7 +293,7 @@ export const HomePage: React.FC = () => {
             priceUnit: '30-day storage',
             href: '/dich-vu/nguyen-lieu-ecom',
             img1: '/assets/03-dich-vu-van-chuyen-va-nguyen-lieu/kho-tap-ket-hang-quoc-te-2.jpg',
-            img2: '/assets/02-dich-vu-fulfillment-kho-van/doi-ngu-nhan-su-kho-ban-dia-ifg.jpg',
+            img2: '/assets/02-dich-vu-fulfillment-kho-van/new1.png',
           },
         ],
       },
@@ -328,10 +337,19 @@ export const HomePage: React.FC = () => {
         ],
       },
       brandVideo: {
+        subtitle: '(Live Operations)',
+        titleLine1: 'Smart Warehouse Infrastructure &',
+        titleLine2: 'Real-Time COD Visibility',
         num: '98%',
         topTextLine1: 'Orders fulfilled on schedule',
         topTextLine2: 'across our Asian hubs.',
         bottomText: 'Every shipment leaves with real-time WMS visibility — fast, secure, and built for scale.',
+        stats: [
+          { value: '8M+', label: 'Annual orders fulfilled' },
+          { value: '6+', label: 'Asian markets & local hubs' },
+          { value: 'Wed & Fri', label: 'Fixed COD payout schedule' },
+          { value: '0 MOQ', label: 'Zero minimum order volume' },
+        ],
       },
       faq: {
         subtitle: '(FAQ)',
@@ -444,7 +462,7 @@ export const HomePage: React.FC = () => {
             priceUnit: '每周极速回款',
             href: '/dich-vu/van-chuyen',
             img1: '/assets/03-dich-vu-van-chuyen-va-nguyen-lieu/xe-tai-jnt-boc-xep-hang-ifg.jpg',
-            img2: '/assets/03-dich-vu-van-chuyen-va-nguyen-lieu/kho-tap-ket-hang-quoc-te-1.jpg',
+            img2: '/assets/03-dich-vu-van-chuyen-va-nguyen-lieu/new21.jpg',
           },
           {
             title: '电商货源与包材供应',
@@ -458,7 +476,7 @@ export const HomePage: React.FC = () => {
             priceUnit: '前30天免仓租',
             href: '/dich-vu/nguyen-lieu-ecom',
             img1: '/assets/03-dich-vu-van-chuyen-va-nguyen-lieu/kho-tap-ket-hang-quoc-te-2.jpg',
-            img2: '/assets/02-dich-vu-fulfillment-kho-van/doi-ngu-nhan-su-kho-ban-dia-ifg.jpg',
+            img2: '/assets/02-dich-vu-fulfillment-kho-van/new1.png',
           },
         ],
       },
@@ -502,10 +520,19 @@ export const HomePage: React.FC = () => {
         ],
       },
       brandVideo: {
+        subtitle: '(实景履约体系)',
+        titleLine1: '智能海外仓基础设施与',
+        titleLine2: '全链路实时透明对账',
         num: '98%',
         topTextLine1: '订单准时履约交付率',
         topTextLine2: '覆盖全亚洲核心仓库。',
         bottomText: '每一票货物均由 WMS 系统实时追踪 — 安全、透明，让跨境资金高效回笼。',
+        stats: [
+          { value: '8M+', label: '年处理履约订单总量' },
+          { value: '6+', label: '亚洲核心国家与自营海外仓' },
+          { value: '周三 & 周五', label: '每周固定两次 COD 回款' },
+          { value: '0 MOQ', label: '无最低起发单量门槛' },
+        ],
       },
       faq: {
         subtitle: '(常见问题)',
@@ -558,182 +585,425 @@ export const HomePage: React.FC = () => {
     },
   }[lang];
 
-  /* 16 Alternating Flag + Landmark Items for the 4 Target Countries */
-  const hero3DItems = [
-    // Chu kỳ 1 (4 nước: Phil -> Thái -> Malay -> Myanmar)
-    {
-      src: '/assets/08-co-va-dia-danh/co-philippines.png',
-      isFlag: true,
-      country: 'PHILIPPINES',
-      title: 'Quốc Kỳ Philippines',
-      alt: 'Cờ Philippines',
-    },
-    {
-      src: '/assets/08-co-va-dia-danh/dia-danh-philippines.jpg',
-      isFlag: false,
-      country: 'PHILIPPINES',
-      title: 'El Nido · Palawan',
-      alt: 'Địa danh Philippines - El Nido Palawan',
-    },
-    {
-      src: '/assets/08-co-va-dia-danh/co-thai-lan.png',
-      isFlag: true,
-      country: 'THAILAND',
-      title: 'Quốc Kỳ Thái Lan',
-      alt: 'Cờ Thái Lan',
-    },
-    {
-      src: '/assets/08-co-va-dia-danh/dia-danh-thai-lan.jpg',
-      isFlag: false,
-      country: 'THAILAND',
-      title: 'Wat Arun · Bangkok',
-      alt: 'Địa danh Thái Lan - Wat Arun Bangkok',
-    },
-    {
-      src: '/assets/08-co-va-dia-danh/co-malaysia.png',
-      isFlag: true,
-      country: 'MALAYSIA',
-      title: 'Quốc Kỳ Malaysia',
-      alt: 'Cờ Malaysia',
-    },
-    {
-      src: '/assets/08-co-va-dia-danh/dia-danh-malaysia.jpg',
-      isFlag: false,
-      country: 'MALAYSIA',
-      title: 'Petronas Towers · KL',
-      alt: 'Địa danh Malaysia - Tháp đôi Petronas',
-    },
-    {
-      src: '/assets/08-co-va-dia-danh/co-myanmar.png',
-      isFlag: true,
-      country: 'MYANMAR',
-      title: 'Quốc Kỳ Myanmar',
-      alt: 'Cờ Myanmar',
-    },
-    {
-      src: '/assets/08-co-va-dia-danh/dia-danh-myanmar.jpg',
-      isFlag: false,
-      country: 'MYANMAR',
-      title: 'Bagan · Cố Đô Vàng',
-      alt: 'Địa danh Myanmar - Quần thể di sản Bagan',
-    },
-    // Chu kỳ 2 (Lặp lại để vành khuyên 3D 16 thẻ tròn đều 360 độ)
-    {
-      src: '/assets/08-co-va-dia-danh/co-philippines.png',
-      isFlag: true,
-      country: 'PHILIPPINES',
-      title: 'Quốc Kỳ Philippines',
-      alt: 'Cờ Philippines',
-    },
-    {
-      src: '/assets/08-co-va-dia-danh/dia-danh-philippines.jpg',
-      isFlag: false,
-      country: 'PHILIPPINES',
-      title: 'Manila · Intramuros',
-      alt: 'Địa danh Philippines - Manila',
-    },
-    {
-      src: '/assets/08-co-va-dia-danh/co-thai-lan.png',
-      isFlag: true,
-      country: 'THAILAND',
-      title: 'Quốc Kỳ Thái Lan',
-      alt: 'Cờ Thái Lan',
-    },
-    {
-      src: '/assets/08-co-va-dia-danh/dia-danh-thai-lan.jpg',
-      isFlag: false,
-      country: 'THAILAND',
-      title: 'Grand Palace · Bangkok',
-      alt: 'Địa danh Thái Lan - Cung điện Hoàng Gia',
-    },
-    {
-      src: '/assets/08-co-va-dia-danh/co-malaysia.png',
-      isFlag: true,
-      country: 'MALAYSIA',
-      title: 'Quốc Kỳ Malaysia',
-      alt: 'Cờ Malaysia',
-    },
-    {
-      src: '/assets/08-co-va-dia-danh/dia-danh-malaysia.jpg',
-      isFlag: false,
-      country: 'MALAYSIA',
-      title: 'Batu Caves · Selangor',
-      alt: 'Địa danh Malaysia - Động Batu',
-    },
-    {
-      src: '/assets/08-co-va-dia-danh/co-myanmar.png',
-      isFlag: true,
-      country: 'MYANMAR',
-      title: 'Quốc Kỳ Myanmar',
-      alt: 'Cờ Myanmar',
-    },
-    {
-      src: '/assets/08-co-va-dia-danh/dia-danh-myanmar.jpg',
-      isFlag: false,
-      country: 'MYANMAR',
-      title: 'Shwedagon · Yangon',
-      alt: 'Địa danh Myanmar - Chùa Vàng Shwedagon',
-    },
-  ];
+  const handleToggleFaq = (idx: number) => {
+    setOpenFaq((prev) => (prev === idx ? null : idx));
+    window.setTimeout(() => ScrollTrigger.refresh(), 360);
+  };
 
-  /* GSAP Scroll & Load Animations matching Safeer's Webflow IX3 Choreography */
+  /* Comprehensive GSAP Load & Scroll-Reveal Choreography across all Homepage sections */
   useGSAP(
     () => {
       const mm = gsap.matchMedia();
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        // Hero entrance
+        // 1. Hero entrance on load
         gsap.from('.hero-title, .hero-desc, .hero-button, .hero-cards_wrapper', {
-          y: 45,
+          y: 34,
           opacity: 0,
-          duration: 1,
-          stagger: 0.14,
+          duration: 0.9,
+          stagger: 0.12,
+          delay: 0.1,
           ease: 'power3.out',
+          clearProps: 'opacity,transform',
         });
 
-        // Section subtitles & headings scroll reveal
-        gsap.utils.toArray<HTMLElement>('.section-title_wrapper, .about_left, .about_right').forEach((el) => {
-          gsap.from(el, {
-            y: 40,
+        // 2. Section About: header, animated 4.9 trust block + avatars, and 3 staggered cards
+        gsap.from('.section_about .section-subtitle, .section_about .section-title, .about_title-wrapper.is-mobile', {
+          y: 28,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '.section_about',
+            start: 'top 86%',
+            toggleActions: 'play none none none',
+          },
+        });
+
+        const trustCounter = { val: 0 };
+        const ratingEls = gsap.utils.toArray<HTMLElement>('.about_trust-number .display-5xl');
+        gsap.from('.section_about .about_trust-block', {
+          y: 28,
+          opacity: 0,
+          duration: 0.8,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '.section_about',
+            start: 'top 84%',
+            toggleActions: 'play none none none',
+            onEnter: () => {
+              gsap.to(trustCounter, {
+                val: 4.9,
+                duration: 1.15,
+                ease: 'power2.out',
+                onUpdate: () => {
+                  const formatted = trustCounter.val.toFixed(1);
+                  ratingEls.forEach((el) => {
+                    el.textContent = formatted;
+                  });
+                },
+              });
+            },
+          },
+        });
+
+        gsap.from('.section_about .rating-star-icon', {
+          scale: 0.5,
+          opacity: 0,
+          duration: 0.5,
+          stagger: 0.05,
+          delay: 0.12,
+          ease: 'back.out(1.7)',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '.section_about',
+            start: 'top 84%',
+            toggleActions: 'play none none none',
+          },
+        });
+
+        gsap.from('.section_about .about_trust-client', {
+          x: -14,
+          opacity: 0,
+          duration: 0.65,
+          stagger: 0.08,
+          delay: 0.2,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '.section_about',
+            start: 'top 84%',
+            toggleActions: 'play none none none',
+          },
+        });
+
+        gsap.from('.section_about .about-card', {
+          y: 36,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.12,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '.about-cards_wrapper',
+            start: 'top 86%',
+            toggleActions: 'play none none none',
+          },
+        });
+
+        gsap.from('.section_about .about-card_image', {
+          scale: 1.08,
+          duration: 1.05,
+          stagger: 0.12,
+          ease: 'power2.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: '.about-cards_wrapper',
+            start: 'top 86%',
+            toggleActions: 'play none none none',
+          },
+        });
+
+        // 3. Section Core Services (.section_our-tour): header + CTA together, then staggered cards per row
+        gsap.from('.our-tou_top-row .section-title_wrapper, .our-tou_top-row .tour-home-cta', {
+          y: 30,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.12,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '.section_our-tour',
+            start: 'top 86%',
+            toggleActions: 'play none none none',
+          },
+        });
+
+        gsap.utils.toArray<HTMLElement>('.tour-item').forEach((row) => {
+          const cards = row.querySelectorAll('.tour-card');
+          const images = row.querySelectorAll('.tour-card_image');
+          gsap.from(cards, {
+            y: 38,
             opacity: 0,
-            duration: 0.9,
+            duration: 0.85,
+            stagger: 0.12,
             ease: 'power3.out',
+            clearProps: 'opacity,transform',
             scrollTrigger: {
-              trigger: el,
+              trigger: row,
               start: 'top 86%',
               toggleActions: 'play none none none',
             },
           });
+          if (images.length) {
+            gsap.from(images, {
+              scale: 1.07,
+              duration: 1,
+              stagger: 0.12,
+              ease: 'power2.out',
+              clearProps: 'transform',
+              scrollTrigger: {
+                trigger: row,
+                start: 'top 86%',
+                toggleActions: 'play none none none',
+              },
+            });
+          }
         });
 
-        // Tour rows & Trip cards stagger
-        gsap.utils.toArray<HTMLElement>('.tour-item, .trip-item, .faq_accordion').forEach((item, idx) => {
-          gsap.from(item, {
-            y: 50,
-            opacity: 0,
-            duration: 0.85,
-            delay: (idx % 4) * 0.08,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: item,
-              start: 'top 88%',
-              toggleActions: 'play none none none',
-            },
-          });
+        // 4. Section Explore Markets (.section_explore-trip): header + 4 hub cards staggered
+        gsap.from('.section-title_wrapper.is-trip > *', {
+          y: 28,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '.section_explore-trip',
+            start: 'top 86%',
+            toggleActions: 'play none none none',
+          },
         });
 
-        // Brand video smooth scale/clip reveal
-        gsap.from('.brand-video_wrapper', {
-          scale: 0.93,
-          opacity: 0.85,
-          duration: 1.1,
+        gsap.from('.trip-item', {
+          y: 42,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '.trip_grid',
+            start: 'top 86%',
+            toggleActions: 'play none none none',
+          },
+        });
+
+        gsap.from('.trip-card_image', {
+          scale: 1.08,
+          duration: 1.05,
+          stagger: 0.1,
           ease: 'power2.out',
+          clearProps: 'transform',
+          scrollTrigger: {
+            trigger: '.trip_grid',
+            start: 'top 86%',
+            toggleActions: 'play none none none',
+          },
+        });
+
+        // 5. Section Brand Video + Verified KPI Strip
+        gsap.from('.section-title_wrapper.is-brand-video > *', {
+          y: 28,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
           scrollTrigger: {
             trigger: '.section_brand-video',
-            start: 'top 82%',
+            start: 'top 86%',
+            toggleActions: 'play none none none',
+          },
+        });
+
+        const slaCounter = { val: 0 };
+        const slaEl = rootRef.current?.querySelector<HTMLElement>('.brand-video_number .display-5xl');
+        gsap.from('.brand-video_wrapper', {
+          y: 34,
+          scale: 0.96,
+          opacity: 0,
+          duration: 0.95,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '.brand-video_wrapper',
+            start: 'top 86%',
+            toggleActions: 'play none none none',
+            onEnter: () => {
+              if (slaEl) {
+                gsap.to(slaCounter, {
+                  val: 98,
+                  duration: 1.2,
+                  ease: 'power2.out',
+                  onUpdate: () => {
+                    slaEl.textContent = `${Math.round(slaCounter.val)}%`;
+                  },
+                });
+              }
+            },
+          },
+        });
+
+        gsap.from('.brand-video_top, .brand-video-icon, .brand-video_bottom', {
+          y: 22,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.14,
+          delay: 0.12,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '.brand-video_wrapper',
+            start: 'top 86%',
+            toggleActions: 'play none none none',
+          },
+        });
+
+        gsap.from('.brand-kpi-card', {
+          y: 28,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.09,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '.brand-kpi-grid',
+            start: 'top 90%',
+            toggleActions: 'play none none none',
+          },
+        });
+
+        // 6. Section FAQ: header, left sticky image + support card, and right accordions
+        gsap.from('.section-title_wrapper.is-faq > *', {
+          y: 28,
+          opacity: 0,
+          duration: 0.8,
+          stagger: 0.1,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '.section_faq',
+            start: 'top 86%',
+            toggleActions: 'play none none none',
+          },
+        });
+
+        gsap.from('.faq_left', {
+          y: 36,
+          opacity: 0,
+          duration: 0.85,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '.faq-content_wrapper',
+            start: 'top 86%',
+            toggleActions: 'play none none none',
+          },
+        });
+
+        gsap.from('.faq_featured-card', {
+          y: 22,
+          opacity: 0,
+          duration: 0.75,
+          delay: 0.16,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '.faq-content_wrapper',
+            start: 'top 86%',
+            toggleActions: 'play none none none',
+          },
+        });
+
+        gsap.from('.faq_accordion', {
+          y: 26,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.07,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '.faq_right',
+            start: 'top 86%',
+            toggleActions: 'play none none none',
+          },
+        });
+
+        // 7. Footer: heading + tilted photos + quote input, 4 contact blocks, nav columns & watermark
+        gsap.from('.footer_heading, .footer_email-block', {
+          y: 30,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.12,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '.footer',
+            start: 'top 86%',
+            toggleActions: 'play none none none',
+          },
+        });
+
+        gsap.from('.footer_image', {
+          scale: 0.88,
+          opacity: 0,
+          duration: 0.85,
+          stagger: 0.12,
+          ease: 'power3.out',
+          clearProps: 'opacity',
+          scrollTrigger: {
+            trigger: '.footer',
+            start: 'top 86%',
+            toggleActions: 'play none none none',
+          },
+        });
+
+        gsap.from('.footer_contact-item', {
+          y: 24,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '.footer_top-right',
+            start: 'top 88%',
+            toggleActions: 'play none none none',
+          },
+        });
+
+        gsap.from('.footer_copyright, .footer_nav-single-group', {
+          y: 22,
+          opacity: 0,
+          duration: 0.75,
+          stagger: 0.08,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '.footer_bottom',
+            start: 'top 92%',
+            toggleActions: 'play none none none',
+          },
+        });
+
+        gsap.from('.footer_logo-text', {
+          y: 24,
+          opacity: 0,
+          duration: 0.9,
+          delay: 0.15,
+          ease: 'power3.out',
+          clearProps: 'opacity,transform',
+          scrollTrigger: {
+            trigger: '.footer_bottom',
+            start: 'top 95%',
             toggleActions: 'play none none none',
           },
         });
       });
+
+      const refreshTimer = window.setTimeout(() => ScrollTrigger.refresh(), 350);
+      const onLoad = () => ScrollTrigger.refresh();
+      window.addEventListener('load', onLoad);
+      document.fonts?.ready.then(() => ScrollTrigger.refresh());
+
+      return () => {
+        window.clearTimeout(refreshTimer);
+        window.removeEventListener('load', onLoad);
+      };
     },
     { scope: rootRef, dependencies: [lang] }
   );
@@ -1104,14 +1374,7 @@ export const HomePage: React.FC = () => {
 
                               <div className="trip-card_content-wrapper">
                                 <div className="trip-name">
-                                  <div
-                                    style={{
-                                      fontSize: '11px',
-                                      color: 'rgba(255,255,255,0.82)',
-                                      marginBottom: '4px',
-                                      letterSpacing: '0.02em',
-                                    }}
-                                  >
+                                  <div className="trip-carrier-badge">
                                     {market.badge}
                                   </div>
                                   <h3 className="display-2xl text-color-white">{market.name}</h3>
@@ -1151,11 +1414,23 @@ export const HomePage: React.FC = () => {
           </section>
 
           {/* =====================================================================
-              SECTION 5: .section_brand-video (638px Rounded Visual Banner + Play Lightbox)
+              SECTION 5: .section_brand-video (Operations Showcase + Play Lightbox + Verified KPI Strip)
           ===================================================================== */}
           <section className="section_brand-video">
             <div className="padding-global">
               <div className="w-layout-blockcontainer container-large w-container">
+                <div className="section-title_wrapper is-brand-video">
+                  <div className="section-subtitle">
+                    <div className="text-size-regular">{copy.brandVideo.subtitle}</div>
+                  </div>
+                  <div className="section-title">
+                    <h2 className="display-6xl">
+                      {copy.brandVideo.titleLine1} <br />
+                      {copy.brandVideo.titleLine2}
+                    </h2>
+                  </div>
+                </div>
+
                 <div className="brand-video_wrapper">
                   <div className="brand-video_lightbox">
                     <div
@@ -1164,7 +1439,7 @@ export const HomePage: React.FC = () => {
                       style={{ cursor: 'pointer' }}
                     >
                       <img
-                        src="/assets/02-dich-vu-fulfillment-kho-van/hero-banner.jpeg"
+                        src="/assets/02-dich-vu-fulfillment-kho-van/new3.png"
                         loading="lazy"
                         alt="IFG Fulfillment Global Network"
                         className="brand-video_image"
@@ -1212,6 +1487,15 @@ export const HomePage: React.FC = () => {
                       <div className="black-overlay is-brand-video" />
                     </div>
                   </div>
+                </div>
+
+                <div className="brand-kpi-grid">
+                  {copy.brandVideo.stats.map((stat, idx) => (
+                    <div key={idx} className="brand-kpi-card">
+                      <div className="brand-kpi-value">{stat.value}</div>
+                      <div className="brand-kpi-label">{stat.label}</div>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -1285,7 +1569,7 @@ export const HomePage: React.FC = () => {
                           <div
                             key={idx}
                             className={`faq_accordion ${isOpen ? 'is-open' : ''}`}
-                            onClick={() => setOpenFaq(isOpen ? null : idx)}
+                            onClick={() => handleToggleFaq(idx)}
                           >
                             <div className="faq_question-wrapper">
                               <div className="faq_question">
@@ -1297,12 +1581,12 @@ export const HomePage: React.FC = () => {
                               </div>
                             </div>
 
-                            {isOpen && (
-                              <div className="faq_content-wrapper">
-                                <div className="padding-top-16" style={{ paddingTop: '16px' }} />
+                            <div className="faq_answer-grid" aria-hidden={!isOpen}>
+                              <div className="faq_answer-inner">
+                                <div className="padding-top-16" style={{ paddingTop: '14px' }} />
                                 <p className="text-size-regular text-color-neutral-secondary">{item.a}</p>
                               </div>
-                            )}
+                            </div>
                           </div>
                         );
                       })}
@@ -1323,22 +1607,24 @@ export const HomePage: React.FC = () => {
                   <div className="footer_top">
                     {/* Top Left: Heading + 2 Overlapping Tilted Photos + Quick Quote Input */}
                     <div className="footer_top-left">
-                      <div className="footer_heading">
-                        <h2 className="display-6xl text-color-white">{copy.footer.heading}</h2>
-                      </div>
+                      <div className="footer_hero-row">
+                        <div className="footer_heading">
+                          <h2 className="display-6xl text-color-white">{copy.footer.heading}</h2>
+                        </div>
 
-                      <div className="footer_images-block">
-                        <div className="footer_images">
-                          <img
-                            alt="IFG Warehouse"
-                            src="/assets/02-dich-vu-fulfillment-kho-van/van-hanh-dong-goi-kho-quoc-te.jpg"
-                            className="footer_image _01"
-                          />
-                          <img
-                            alt="IFG Fleet"
-                            src="/assets/03-dich-vu-van-chuyen-va-nguyen-lieu/xe-tai-jnt-boc-xep-hang-ifg.jpg"
-                            className="footer_image _02"
-                          />
+                        <div className="footer_images-block">
+                          <div className="footer_images">
+                            <img
+                              alt="IFG Warehouse"
+                              src="/assets/02-dich-vu-fulfillment-kho-van/van-hanh-dong-goi-kho-quoc-te.jpg"
+                              className="footer_image _01"
+                            />
+                            <img
+                              alt="IFG Fleet"
+                              src="/assets/03-dich-vu-van-chuyen-va-nguyen-lieu/xe-tai-jnt-boc-xep-hang-ifg.jpg"
+                              className="footer_image _02"
+                            />
+                          </div>
                         </div>
                       </div>
 
@@ -1537,23 +1823,29 @@ export const HomePage: React.FC = () => {
             </div>
 
             {/* Safeer Giant Full-Width Brand Watermark at the Very Bottom */}
-            <div className="footer_logo-text" style={{ marginTop: '24px', lineHeight: 0 }}>
+            <div className="footer_logo-text" style={{ marginTop: '12px', lineHeight: 0 }}>
               <div className="footer_logo-image-wrapper">
                 <svg
-                  viewBox="0 0 1440 230"
+                  viewBox="0 0 1440 220"
                   fill="none"
                   xmlns="http://www.w3.org/2000/svg"
                   className="footer_logo-image"
                   style={{ width: '100%', height: 'auto', display: 'block' }}
                 >
+                  <defs>
+                    <linearGradient id="ifgFooterWatermarkGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.88" />
+                      <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.16" />
+                    </linearGradient>
+                  </defs>
                   <text
                     x="50%"
-                    y="195"
+                    y="182"
                     textAnchor="middle"
-                    fill="#FFFFFF"
-                    fontFamily="Saprona, 'Be Vietnam Pro', sans-serif"
+                    fill="url(#ifgFooterWatermarkGrad)"
+                    fontFamily="'Be Vietnam Pro', Saprona, sans-serif"
                     fontWeight="700"
-                    fontSize="215"
+                    fontSize="205"
                     letterSpacing="-6"
                   >
                     IFG GLOBAL

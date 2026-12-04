@@ -1,4 +1,4 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useRef, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
@@ -43,6 +43,9 @@ const QuestionMarkIcon: React.FC = () => (
 export const AboutUsPage: React.FC = () => {
   const { lang, setLang, languages } = useLanguage();
   const rootRef = useRef<HTMLDivElement>(null);
+  const cultureActRef = useRef<HTMLElement>(null);
+  const cueCardRefs = useRef<(HTMLElement | null)[]>([]);
+  const valChipRefs = useRef<(HTMLButtonElement | null)[]>([]);
 
   const [videoModalOpen, setVideoModalOpen] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
@@ -172,6 +175,13 @@ export const AboutUsPage: React.FC = () => {
       culture: {
         subtitle: '(Văn Hóa & Giá Trị Cốt Lõi)',
         title: '5 Giá Trị Cốt Lõi Định Hình Bản Sắc Người IFG',
+        heading: 'Tầm nhìn & 5 giá trị cốt lõi',
+        visionLead:
+          'IFG tiên phong kiến tạo hệ sinh thái kho vận, logistics và fulfillment thông minh, kết nối tinh hoa sản phẩm Việt Nam với thị trường Châu Á và vươn tầm toàn cầu. Chúng tôi đồng hành cùng doanh nghiệp biến chuỗi hậu cần xuyên biên giới phức tạp thành lợi thế cạnh tranh bền vững.',
+        visionSub:
+          'Tầm nhìn của chúng tôi là xóa bỏ mọi rào cản vận hành thông qua một nền tảng dữ liệu thời gian thực duy nhất (All-in-One WMS/OMS), nơi mọi biến động nhập kho, tồn kho, xử lý đơn hàng, giao vận và đối soát dòng tiền COD Thứ 4 & Thứ 6 đều minh bạch, chính xác và sẵn sàng mở rộng quy mô tức thì.',
+        valPrefix: 'GIÁ TRỊ',
+        chips: ['1. Khách hàng', '2. Bảo mật', '3. Đổi mới', '4. Chính trực', '5. Trách nhiệm'],
         values: [
           {
             num: '01',
@@ -453,6 +463,13 @@ export const AboutUsPage: React.FC = () => {
       culture: {
         subtitle: '(Culture & Values)',
         title: '5 Core Values Defining IFG Culture',
+        heading: 'Vision & 5 Core Values',
+        visionLead:
+          'IFG pioneers an intelligent cross-border warehousing, logistics, and fulfillment ecosystem, connecting premier products with Asian markets and scaling globally. Across 6+ local warehouse hubs, we turn complex cross-border supply chains into a durable competitive advantage.',
+        visionSub:
+          'Our vision is to remove operational friction through a single real-time WMS/OMS platform—where inbound stock, live inventory, native telesales, dispatch, returns, and twice-weekly Wednesday & Friday COD payouts stay transparent, accurate, and ready to scale on demand.',
+        valPrefix: 'VALUE',
+        chips: ['1. Client-First', '2. Security', '3. Innovation', '4. Integrity', '5. Accountability'],
         values: [
           {
             num: '01',
@@ -734,6 +751,13 @@ export const AboutUsPage: React.FC = () => {
       culture: {
         subtitle: '(企业文化)',
         title: '塑造 IFG 精神的五大核心价值观',
+        heading: '战略愿景与五大核心价值观',
+        visionLead:
+          'IFG 致力于打造智能化跨境物流与本土海外仓生态体系，连接优质商品与亚洲各大市场并迈向全球。依托多国自营海外仓网络，我们将复杂的跨境供应链转化为卖家持久的竞争优势。',
+        visionSub:
+          '我们的愿景是通过统一的实时 WMS/OMS 数据平台消除一切运营壁垒——让入库质检、实时库存、本土审单、尾程派送及每周三与周五固定 COD 对账回款全程透明、精准且随时弹性扩容。',
+        valPrefix: '核心价值',
+        chips: ['1. 客户至上', '2. 安全保密', '3. 技术创新', '4. 正直审慎', '5. 责任担当'],
         values: [
           {
             num: '01',
@@ -934,7 +958,7 @@ export const AboutUsPage: React.FC = () => {
         });
 
         // Cards stagger animation
-        gsap.utils.toArray<HTMLElement>('.wc-card, .timeline-card, .culture-card, .faq_accordion, .network-card').forEach((item, idx) => {
+        gsap.utils.toArray<HTMLElement>('.wc-card, .timeline-card, .faq_accordion, .network-card').forEach((item, idx) => {
           gsap.from(item, {
             y: 45,
             opacity: 0,
@@ -952,6 +976,108 @@ export const AboutUsPage: React.FC = () => {
     },
     { scope: rootRef, dependencies: [lang] }
   );
+
+  // ScrollCraft Pinned Cue Deck engine for Section 6 (Vision & 5 Core Values)
+  useEffect(() => {
+    const actEl = cultureActRef.current;
+    if (!actEl) return;
+
+    const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const CUE_WINDOWS: [number, number, number, number][] = [
+      [0.0, 0.24, 0.0, 0.25],
+      [0.18, 0.43, 0.22, 0.22],
+      [0.37, 0.62, 0.22, 0.22],
+      [0.56, 0.80, 0.22, 0.22],
+      [0.74, 1.0, 0.22, 0.0],
+    ];
+    const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
+    const smooth = (x: number) => {
+      const t = clamp01(x);
+      return t * t * (3 - 2 * t);
+    };
+
+    const updateCues = () => {
+      const reduce = reduceMQ.matches;
+      const rect = actEl.getBoundingClientRect();
+      const top = rect.top + window.scrollY;
+      const travel = Math.max(actEl.offsetHeight - window.innerHeight, 1);
+      const p = clamp01((window.scrollY - top) / travel);
+      actEl.style.setProperty('--sc-p', p.toFixed(4));
+
+      cueCardRefs.current.forEach((card, idx) => {
+        if (!card) return;
+        if (reduce) {
+          card.style.opacity = '1';
+          card.style.transform = 'none';
+          card.style.pointerEvents = 'auto';
+          return;
+        }
+        const [from, to, rIn, rOut] = CUE_WINDOWS[idx] || [0, 1, 0.2, 0.2];
+        const win = Math.max(to - from, 0.001);
+        const inEnd = from + win * rIn;
+        const outStart = to - win * rOut;
+        let vis = 0;
+        if (p < inEnd) {
+          vis = smooth((p - from) / Math.max(inEnd - from, 0.001));
+        } else if (p <= outStart) {
+          vis = 1;
+        } else {
+          vis = smooth(1 - (p - outStart) / Math.max(to - outStart, 0.001));
+        }
+        vis = clamp01(vis);
+        card.style.opacity = vis.toFixed(3);
+        card.style.transform = `translate3d(0,${((1 - vis) * 2.4).toFixed(2)}vh,0)`;
+        card.style.pointerEvents = vis > 0.5 ? 'auto' : 'none';
+      });
+
+      const activeIdx = p < 0.20 ? 0 : p < 0.39 ? 1 : p < 0.58 ? 2 : p < 0.76 ? 3 : 4;
+      valChipRefs.current.forEach((chip, idx) => {
+        if (!chip) return;
+        const isAct = idx === activeIdx;
+        chip.classList.toggle('is-active', isAct);
+        chip.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+      });
+    };
+
+    let rafId = 0;
+    const schedule = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        updateCues();
+      });
+    };
+
+    const onResize = () => {
+      schedule();
+      ScrollTrigger.refresh();
+    };
+
+    window.addEventListener('scroll', schedule, { passive: true });
+    window.addEventListener('resize', onResize, { passive: true });
+    updateCues();
+
+    return () => {
+      if (rafId) window.cancelAnimationFrame(rafId);
+      window.removeEventListener('scroll', schedule);
+      window.removeEventListener('resize', onResize);
+    };
+  }, [lang]);
+
+  const handleSelectValueChip = (idx: number) => {
+    const actEl = cultureActRef.current;
+    if (!actEl) return;
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      cueCardRefs.current[idx]?.scrollIntoView({ behavior: 'auto', block: 'center' });
+      return;
+    }
+    const rect = actEl.getBoundingClientRect();
+    const top = rect.top + window.scrollY;
+    const travel = Math.max(actEl.offsetHeight - window.innerHeight, 1);
+    const targets = [0.06, 0.30, 0.50, 0.68, 0.88];
+    const targetP = targets[idx] ?? 0;
+    window.scrollTo({ top: Math.round(top + travel * targetP), behavior: 'smooth' });
+  };
 
   return (
     <div ref={rootRef} className="safeer-home-root">
@@ -1381,81 +1507,58 @@ export const AboutUsPage: React.FC = () => {
           </section>
 
           {/* =====================================================================
-              SECTION 6: .section_culture (150% EXPANSION: 5 Core Values Bento in Safeer Style)
+              SECTION 6: .section_culture (Pinned Split Vision & 5 Core Values — ScrollCraft)
           ===================================================================== */}
-          <section className="section_culture" style={{ marginTop: '100px', backgroundColor: '#0f0a01', padding: '96px 0', borderRadius: '40px', color: '#fff' }}>
-            <div className="padding-global">
-              <div className="w-layout-blockcontainer container-large w-container">
-                <div className="section-title_wrapper" style={{ textAlign: 'center', maxWidth: '800px', margin: '0 auto 60px auto' }}>
-                  <div className="section-subtitle" style={{ color: '#E73F32' }}>
-                    <div className="text-size-regular">{c.culture.subtitle}</div>
-                  </div>
-                  <div className="section-title" style={{ marginTop: '12px' }}>
-                    <h2 className="display-6xl text-color-white" style={{ color: '#fff' }}>
-                      {c.culture.title}
-                    </h2>
+          <section
+            id="van-hoa"
+            ref={cultureActRef}
+            className="section_culture ifg-tw-pin-act"
+            aria-label={c.culture.heading}
+          >
+            <div className="ifg-tw-culture-stage">
+              <div className="ifg-tw-grain" aria-hidden="true" />
+              <div className="ifg-tw-culture-grid">
+                <div className="ifg-tw-vision-panel">
+                  <h2 className="ifg-tw-display">{c.culture.heading}</h2>
+                  <p className="ifg-tw-vision-quote">{c.culture.visionLead}</p>
+                  <p className="ifg-tw-vision-quote">{c.culture.visionSub}</p>
+                  <div className="ifg-tw-val-index" role="group" aria-label={c.culture.heading}>
+                    {c.culture.chips.map((label, idx) => (
+                      <button
+                        key={idx}
+                        type="button"
+                        ref={(el) => {
+                          valChipRefs.current[idx] = el;
+                        }}
+                        className={`ifg-tw-val-chip${idx === 0 ? ' is-active' : ''}`}
+                        aria-pressed={idx === 0 ? 'true' : 'false'}
+                        onClick={() => handleSelectValueChip(idx)}
+                      >
+                        {label}
+                      </button>
+                    ))}
                   </div>
                 </div>
 
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))',
-                    gap: '24px',
-                  }}
-                >
+                <div className="ifg-tw-cue-deck">
                   {c.culture.values.map((v, idx) => (
-                    <div
-                      key={idx}
-                      className="culture-card"
+                    <article
+                      key={v.num}
+                      ref={(el) => {
+                        cueCardRefs.current[idx] = el;
+                      }}
+                      className="ifg-tw-value-card"
                       style={{
-                        backgroundColor: 'rgba(255, 255, 255, 0.04)',
-                        border: '1px solid rgba(255, 255, 255, 0.1)',
-                        borderRadius: '24px',
-                        padding: '36px 32px',
-                        display: 'flex',
-                        flexDirection: 'column',
-                        justifyContent: 'space-between',
-                        transition: 'all 0.3s ease',
-                      }}
-                      onMouseEnter={(e) => {
-                        e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.08)';
-                        e.currentTarget.style.borderColor = 'rgba(231, 63, 50, 0.5)';
-                        e.currentTarget.style.transform = 'translateY(-6px)';
-                      }}
-                      onMouseLeave={(e) => {
-                        e.currentTarget.style.backgroundColor = 'rgba(255, 255, 255, 0.04)';
-                        e.currentTarget.style.borderColor = 'rgba(255, 255, 255, 0.1)';
-                        e.currentTarget.style.transform = 'translateY(0)';
+                        opacity: idx === 0 ? 1 : 0,
+                        pointerEvents: idx === 0 ? 'auto' : 'none',
                       }}
                     >
-                      <div>
-                        <div
-                          style={{
-                            fontSize: '18px',
-                            fontWeight: 800,
-                            color: '#E73F32',
-                            fontFamily: '"JetBrains Mono", monospace',
-                            letterSpacing: '0.1em',
-                          }}
-                        >
-                          ({v.num})
-                        </div>
-                        <h3 style={{ fontSize: '22px', fontWeight: 800, marginTop: '14px', color: '#fff', lineHeight: 1.3 }}>
-                          {v.name}
-                        </h3>
-                        <p style={{ marginTop: '14px', fontSize: '15px', lineHeight: 1.6, color: '#cbd5e1' }}>
-                          {v.text}
-                        </p>
+                      <div className="ifg-tw-value-num">
+                        {c.culture.valPrefix} {v.num}
                       </div>
-
-                      <div style={{ marginTop: '24px', display: 'flex', alignItems: 'center', gap: '6px' }}>
-                        <div style={{ width: '28px', height: '2px', backgroundColor: '#E73F32' }} />
-                        <span style={{ fontSize: '11px', fontWeight: 700, color: '#94a3b8', textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                          IFG CORE VALUE
-                        </span>
-                      </div>
-                    </div>
+                      <h3>{v.name}</h3>
+                      <p>{v.text}</p>
+                    </article>
                   ))}
                 </div>
               </div>

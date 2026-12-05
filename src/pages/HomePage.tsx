@@ -1843,7 +1843,7 @@ export const HomePage: React.FC = () => {
                     y="182"
                     textAnchor="middle"
                     fill="url(#ifgFooterWatermarkGrad)"
-                    fontFamily="'Be Vietnam Pro', Saprona, sans-serif"
+                    fontFamily="Saprona, 'Noto Sans SC', sans-serif"
                     fontWeight="700"
                     fontSize="205"
                     letterSpacing="-6"

@@ -1,0 +1,1543 @@
+/* ============================================================================
+   IFG FULFILLMENT SERVICE PAGE — SAFEER 1-WINDOW-VIEW DESIGN SYSTEM
+   Strictly scoped under .safeer-fulfillment-page so other routes stay untouched.
+   Primary font: Saprona (Vietnamese-localized Safeer display/body font).
+   Zero Be Vietnam Pro anywhere.
+   ============================================================================ */
+
+.safeer-fulfillment-page {
+  --ff-bg: #FFFFFF;
+  --ff-offwhite: #F8F8F8;
+  --ff-obsidian: #0F0A01;
+  --ff-obsidian-deep: #08070C;
+  --ff-ink: #0F0A01;
+  --ff-ink-muted: #5A5A5A;
+  --ff-hairline: rgba(15, 10, 1, 0.1);
+  --ff-hairline-strong: rgba(15, 10, 1, 0.18);
+  --ff-red: #E73F32;
+  --ff-gold: #FEBD1A;
+  --ff-blue: #0537C6;
+  --ff-slide-vh: calc(100vh - 20px);
+  --ff-slide-svh: calc(100svh - 20px);
+  --ff-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  font-family: 'Saprona', 'Noto Sans SC', Arial, sans-serif;
+  color: var(--ff-ink);
+  background: #ECEFF3;
+}
+
+.safeer-fulfillment-page .page-wrapper {
+  padding: 10px 12px !important;
+  overflow-x: clip !important;
+}
+
+.safeer-fulfillment-page .main-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ============================================================================
+   RIGHT-EDGE SAFEER PRESENTATION SLIDE DOT RAIL (DESKTOP)
+   ============================================================================ */
+.safeer-fulfillment-page .ff-slide-rail {
+  position: fixed;
+  right: 18px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 7px;
+  border-radius: 999px;
+  background: rgba(15, 10, 1, 0.44);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+}
+
+.safeer-fulfillment-page .ff-rail-dot {
+  position: relative;
+  width: 9px;
+  height: 9px;
+  border-radius: 999px;
+  border: none;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.48);
+  cursor: pointer;
+  transition: transform 0.25s var(--ff-ease), height 0.25s var(--ff-ease), background-color 0.25s ease;
+}
+
+.safeer-fulfillment-page .ff-rail-dot:hover {
+  background: #FFFFFF;
+  transform: scale(1.22);
+}
+
+.safeer-fulfillment-page .ff-rail-dot.is-active {
+  height: 22px;
+  background: var(--ff-gold);
+}
+
+.safeer-fulfillment-page .ff-rail-tooltip {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  background: var(--ff-obsidian);
+  color: #FFFFFF;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  padding: 5px 11px;
+  border-radius: 8px;
+  pointer-events: none;
+  opacity: 0;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+  transition: opacity 0.2s ease, transform 0.2s var(--ff-ease);
+}
+
+.safeer-fulfillment-page .ff-rail-dot:hover .ff-rail-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+/* ============================================================================
+   SHARED 1-WINDOW-VIEW SAFEER SLIDE FRAME & TYPOGRAPHY
+   ============================================================================ */
+.safeer-fulfillment-page .ff-slide {
+  position: relative;
+  width: 100%;
+  min-height: var(--ff-slide-vh);
+  min-height: var(--ff-slide-svh);
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: clamp(24px, 3.2vh, 42px) 0;
+  overflow: clip;
+  box-sizing: border-box;
+}
+
+.safeer-fulfillment-page .ff-slide--white {
+  background: var(--ff-bg);
+  border: 1px solid var(--ff-hairline);
+}
+
+.safeer-fulfillment-page .ff-slide--offwhite {
+  background: var(--ff-offwhite);
+  border: 1px solid var(--ff-hairline);
+}
+
+.safeer-fulfillment-page .ff-slide-stage {
+  width: 100%;
+  will-change: transform, opacity, filter;
+  transform-origin: center center;
+}
+
+.safeer-fulfillment-page .ff-slide-inner {
+  width: 100%;
+  max-width: min(96vw, 1500px);
+  margin-inline: auto;
+  padding-inline: clamp(22px, 3vw, 52px);
+  box-sizing: border-box;
+}
+
+@media screen and (min-width: 1200px) {
+  .safeer-fulfillment-page .ff-slide-inner {
+    padding-right: clamp(56px, 4.6vw, 76px);
+  }
+}
+
+/* Safeer Editorial Section Top Row */
+.safeer-fulfillment-page .ff-top-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(18px, 2.5vh, 30px);
+}
+
+.safeer-fulfillment-page .ff-heading-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+  min-width: 0;
+}
+
+.safeer-fulfillment-page .ff-subtitle {
+  font-size: 15.5px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: var(--ff-ink-muted);
+  letter-spacing: -0.006em;
+}
+
+.safeer-fulfillment-page .ff-title {
+  margin: 0;
+  font-family: 'Saprona', 'Noto Sans SC', Arial, sans-serif;
+  font-size: clamp(1.55rem, 1rem + 1.42vw, 2.48rem);
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.032em;
+  color: var(--ff-obsidian);
+}
+
+@media screen and (min-width: 1120px) {
+  .safeer-fulfillment-page .ff-title {
+    white-space: nowrap;
+  }
+}
+
+/* Safeer Circular Dual-Slide Diagonal Arrow Badge */
+.safeer-fulfillment-page .ff-arrow-badge {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 10, 1, 0.14);
+  background: var(--ff-offwhite);
+  color: var(--ff-obsidian);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.safeer-fulfillment-page .ff-arrow-icon {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  transition: transform 0.35s var(--ff-ease);
+}
+
+.safeer-fulfillment-page .ff-arrow-icon.is-default {
+  transform: translate(0, 0);
+}
+
+.safeer-fulfillment-page .ff-arrow-icon.is-hover {
+  transform: translate(-150%, 150%);
+}
+
+/* ============================================================================
+   SLIDE 2: OVERVIEW & PROVEN BENCHMARKS (#fulfillment-overview)
+   ============================================================================ */
+.safeer-fulfillment-page .ff-overview-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 4.7fr) minmax(0, 7.3fr);
+  gap: clamp(20px, 2.4vw, 36px);
+  align-items: stretch;
+}
+
+.safeer-fulfillment-page .ff-kpi-panel {
+  background: var(--ff-offwhite);
+  border: 1px solid var(--ff-hairline);
+  border-radius: 16px;
+  padding: clamp(20px, 2vw, 30px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.safeer-fulfillment-page .ff-kpi-row {
+  padding: clamp(12px, 1.5vh, 18px) 0;
+  border-bottom: 1px solid var(--ff-hairline);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.safeer-fulfillment-page .ff-kpi-row:first-child {
+  padding-top: 0;
+}
+
+.safeer-fulfillment-page .ff-kpi-row:last-child {
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.safeer-fulfillment-page .ff-kpi-num {
+  font-size: clamp(1.75rem, 1.35rem + 1.35vw, 2.55rem);
+  font-weight: 500;
+  line-height: 1.08;
+  letter-spacing: -0.03em;
+  color: var(--ff-obsidian);
+  font-variant-numeric: tabular-nums;
+}
+
+.safeer-fulfillment-page .ff-kpi-label {
+  font-size: clamp(13.5px, 0.96vw, 15px);
+  line-height: 1.45;
+  color: var(--ff-ink-muted);
+}
+
+.safeer-fulfillment-page .ff-overview-right {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(14px, 1.8vh, 22px);
+}
+
+.safeer-fulfillment-page .ff-overview-media {
+  position: relative;
+  width: 100%;
+  height: clamp(220px, 31vh, 305px);
+  border-radius: 16px;
+  overflow: hidden;
+  border: 1px solid var(--ff-hairline);
+  background: #ECECEC;
+}
+
+.safeer-fulfillment-page .ff-overview-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+  transition: transform 0.65s var(--ff-ease);
+}
+
+.safeer-fulfillment-page .ff-overview-media:hover img {
+  transform: scale(1.04);
+}
+
+.safeer-fulfillment-page .ff-overview-lead {
+  margin: 0;
+  font-size: clamp(15px, 1.08vw, 17px);
+  line-height: 1.62;
+  color: #333333;
+}
+
+.safeer-fulfillment-page .ff-check-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px 14px;
+}
+
+.safeer-fulfillment-page .ff-check-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 14px;
+  border-radius: 12px;
+  background: var(--ff-offwhite);
+  border: 1px solid var(--ff-hairline);
+  font-size: clamp(13px, 0.92vw, 14.5px);
+  font-weight: 500;
+  color: var(--ff-obsidian);
+  line-height: 1.35;
+}
+
+.safeer-fulfillment-page .ff-check-index {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ff-red);
+  flex-shrink: 0;
+}
+
+/* ============================================================================
+   SLIDE 3: 6-STEP CLOSED-LOOP WORKFLOW (#workflow)
+   ============================================================================ */
+.safeer-fulfillment-page .ff-wf-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.safeer-fulfillment-page .ff-wf-counter {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ff-ink-muted);
+  margin-right: 4px;
+}
+
+.safeer-fulfillment-page .ff-icon-btn {
+  width: 42px;
+  height: 42px;
+  border-radius: 999px;
+  border: 1px solid var(--ff-hairline-strong);
+  background: #FFFFFF;
+  color: var(--ff-obsidian);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, transform 0.2s ease;
+}
+
+.safeer-fulfillment-page .ff-icon-btn:hover {
+  background: var(--ff-obsidian);
+  border-color: var(--ff-obsidian);
+  color: #FFFFFF;
+}
+
+.safeer-fulfillment-page .ff-wf-tabs {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 10px;
+  margin-bottom: clamp(16px, 2.2vh, 24px);
+}
+
+.safeer-fulfillment-page .ff-wf-tab {
+  appearance: none;
+  text-align: left;
+  background: #FFFFFF;
+  border: 1px solid var(--ff-hairline);
+  border-radius: 12px;
+  padding: 12px 14px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: background-color 0.24s ease, border-color 0.24s ease, transform 0.22s var(--ff-ease), box-shadow 0.24s ease;
+}
+
+.safeer-fulfillment-page .ff-wf-tab:hover {
+  border-color: var(--ff-hairline-strong);
+  transform: translateY(-2px);
+}
+
+.safeer-fulfillment-page .ff-wf-tab.is-active {
+  background: var(--ff-obsidian);
+  border-color: var(--ff-obsidian);
+  box-shadow: 0 14px 28px -16px rgba(15, 10, 1, 0.45);
+}
+
+.safeer-fulfillment-page .ff-wf-tab-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  color: var(--ff-red);
+}
+
+.safeer-fulfillment-page .ff-wf-tab.is-active .ff-wf-tab-num {
+  color: var(--ff-gold);
+}
+
+.safeer-fulfillment-page .ff-wf-tab-label {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ff-obsidian);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.safeer-fulfillment-page .ff-wf-tab.is-active .ff-wf-tab-label {
+  color: #FFFFFF;
+}
+
+.safeer-fulfillment-page .ff-wf-stage-card {
+  background: #FFFFFF;
+  border: 1px solid var(--ff-hairline);
+  border-radius: 18px;
+  padding: clamp(22px, 2.6vw, 36px);
+  display: grid;
+  grid-template-columns: minmax(0, 6.4fr) minmax(0, 5.6fr);
+  gap: clamp(22px, 2.8vw, 40px);
+  align-items: center;
+  min-height: clamp(390px, 49vh, 470px);
+  box-shadow: 0 18px 42px -24px rgba(15, 10, 1, 0.14);
+}
+
+.safeer-fulfillment-page .ff-wf-body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.6vh, 18px);
+}
+
+.safeer-fulfillment-page .ff-wf-pill-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.safeer-fulfillment-page .ff-wf-stage-badge {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--ff-obsidian);
+  color: var(--ff-gold);
+}
+
+.safeer-fulfillment-page .ff-wf-kpi-pill {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11.5px;
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 999px;
+  background: var(--ff-offwhite);
+  border: 1px solid var(--ff-hairline);
+  color: var(--ff-obsidian);
+}
+
+.safeer-fulfillment-page .ff-wf-title {
+  margin: 0;
+  font-size: clamp(1.45rem, 1.1rem + 1.1vw, 2.15rem);
+  font-weight: 500;
+  line-height: 1.2;
+  letter-spacing: -0.028em;
+  color: var(--ff-obsidian);
+}
+
+.safeer-fulfillment-page .ff-wf-desc {
+  margin: 0;
+  font-size: clamp(14.5px, 1.04vw, 16.5px);
+  line-height: 1.64;
+  color: var(--ff-ink-muted);
+}
+
+.safeer-fulfillment-page .ff-wf-points {
+  margin: 4px 0 0;
+  padding: 14px 0 0;
+  border-top: 1px solid var(--ff-hairline);
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.safeer-fulfillment-page .ff-wf-points li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  font-size: clamp(13.5px, 0.96vw, 15px);
+  line-height: 1.48;
+  color: var(--ff-obsidian);
+}
+
+.safeer-fulfillment-page .ff-wf-point-mark {
+  color: var(--ff-red);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.safeer-fulfillment-page .ff-wf-media {
+  width: 100%;
+  height: clamp(300px, 41vh, 405px);
+  border-radius: 14px;
+  overflow: hidden;
+  border: 1px solid var(--ff-hairline);
+  background: var(--ff-offwhite);
+}
+
+.safeer-fulfillment-page .ff-wf-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--ff-ease);
+}
+
+.safeer-fulfillment-page .ff-wf-stage-card:hover .ff-wf-media img {
+  transform: scale(1.04);
+}
+
+/* ============================================================================
+   SLIDE 4: INTEGRATED 3-PILLAR OMS SYSTEM (#integrated-ops)
+   Safeer Signature 3-Column Light — Obsidian Dark — Light Grid
+   ============================================================================ */
+.safeer-fulfillment-page .ff-pillars-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.55vw, 24px);
+  align-items: stretch;
+}
+
+.safeer-fulfillment-page .ff-pillar-card {
+  background: var(--ff-offwhite);
+  color: var(--ff-obsidian);
+  border-radius: 16px;
+  border: 1px solid var(--ff-hairline);
+  padding: clamp(20px, 1.8vw, 26px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(12px, 1.5vh, 16px);
+  box-sizing: border-box;
+  transition: transform 0.35s var(--ff-ease), border-color 0.25s ease, box-shadow 0.35s ease;
+}
+
+.safeer-fulfillment-page .ff-pillar-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(15, 10, 1, 0.24);
+  box-shadow: 0 22px 44px -22px rgba(15, 10, 1, 0.16);
+}
+
+.safeer-fulfillment-page .ff-pillar-card:hover .ff-arrow-badge {
+  background: var(--ff-obsidian);
+  border-color: var(--ff-obsidian);
+  color: #FFFFFF;
+}
+
+.safeer-fulfillment-page .ff-pillar-card:hover .ff-arrow-icon.is-default {
+  transform: translate(150%, -150%);
+}
+
+.safeer-fulfillment-page .ff-pillar-card:hover .ff-arrow-icon.is-hover {
+  transform: translate(0, 0);
+}
+
+.safeer-fulfillment-page .ff-pillar-card.is-dark {
+  background: var(--ff-obsidian);
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.safeer-fulfillment-page .ff-pillar-card.is-dark:hover {
+  border-color: rgba(254, 189, 26, 0.44);
+  box-shadow: 0 26px 50px -22px rgba(8, 7, 12, 0.45);
+}
+
+.safeer-fulfillment-page .ff-pillar-card.is-dark .ff-arrow-badge {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+}
+
+.safeer-fulfillment-page .ff-pillar-card.is-dark:hover .ff-arrow-badge {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: var(--ff-obsidian);
+}
+
+.safeer-fulfillment-page .ff-pillar-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.safeer-fulfillment-page .ff-pillar-num {
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ff-ink-muted);
+}
+
+.safeer-fulfillment-page .ff-pillar-card.is-dark .ff-pillar-num {
+  color: var(--ff-gold);
+}
+
+.safeer-fulfillment-page .ff-pillar-media {
+  width: 100%;
+  height: clamp(190px, 24vh, 238px);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #E5E7EB;
+  flex-shrink: 0;
+}
+
+.safeer-fulfillment-page .ff-pillar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s var(--ff-ease);
+}
+
+.safeer-fulfillment-page .ff-pillar-card:hover .ff-pillar-img {
+  transform: scale(1.06);
+}
+
+.safeer-fulfillment-page .ff-pillar-title {
+  margin: 0;
+  font-size: clamp(19.5px, 1.42vw, 24px);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.024em;
+  color: var(--ff-obsidian);
+}
+
+.safeer-fulfillment-page .ff-pillar-card.is-dark .ff-pillar-title {
+  color: #FFFFFF;
+}
+
+.safeer-fulfillment-page .ff-pillar-desc {
+  margin: 0;
+  font-size: clamp(13.8px, 0.96vw, 15px);
+  line-height: 1.56;
+  color: var(--ff-ink-muted);
+  flex: 1;
+}
+
+.safeer-fulfillment-page .ff-pillar-card.is-dark .ff-pillar-desc {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+.safeer-fulfillment-page .ff-pillar-spec {
+  margin-top: auto;
+  padding-top: 13px;
+  border-top: 1px solid rgba(15, 10, 1, 0.12);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.safeer-fulfillment-page .ff-pillar-card.is-dark .ff-pillar-spec {
+  border-top-color: rgba(255, 255, 255, 0.16);
+}
+
+.safeer-fulfillment-page .ff-pillar-spec-lbl {
+  font-size: 13px;
+  color: var(--ff-ink-muted);
+}
+
+.safeer-fulfillment-page .ff-pillar-card.is-dark .ff-pillar-spec-lbl {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.safeer-fulfillment-page .ff-pillar-spec-val {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--ff-obsidian);
+  text-align: right;
+}
+
+.safeer-fulfillment-page .ff-pillar-card.is-dark .ff-pillar-spec-val {
+  color: var(--ff-gold);
+}
+
+/* ============================================================================
+   SLIDE 5: INTERACTIVE SOUTHEAST ASIA MAP & 4-MARKET DOSSIERS (#market-intelligence)
+   Safeer Minimalist Luxury Cartography + Synchronized Right Dossier Panel
+   ============================================================================ */
+.safeer-fulfillment-page .ff-dossier-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5.5fr) minmax(0, 6.5fr);
+  gap: clamp(18px, 2.2vw, 30px);
+  align-items: stretch;
+  height: clamp(500px, 65vh, 615px);
+}
+
+/* Left Column: Safeer Editorial Interactive SEA Map Card */
+.safeer-fulfillment-page .ff-sea-map-card {
+  background: #F4F3EF;
+  border: 1px solid var(--ff-hairline);
+  border-radius: 18px;
+  padding: clamp(14px, 1.5vw, 20px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 18px 40px -26px rgba(15, 10, 1, 0.14);
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.safeer-fulfillment-page .ff-sea-map-topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid rgba(15, 10, 1, 0.08);
+  flex-shrink: 0;
+}
+
+.safeer-fulfillment-page .ff-sea-map-hint {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ff-ink-muted);
+}
+
+.safeer-fulfillment-page .ff-sea-map-legend {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  flex-shrink: 0;
+}
+
+.safeer-fulfillment-page .ff-sea-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 12px;
+  color: var(--ff-ink-muted);
+}
+
+.safeer-fulfillment-page .ff-sea-legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 999px;
+  display: inline-block;
+}
+
+.safeer-fulfillment-page .ff-sea-legend-swatch.is-active {
+  background: var(--ff-obsidian);
+  box-shadow: 0 0 0 2px var(--ff-gold);
+}
+
+.safeer-fulfillment-page .ff-sea-legend-swatch.is-focus {
+  background: #D0CBC0;
+  border: 1px solid rgba(15, 10, 1, 0.2);
+}
+
+.safeer-fulfillment-page .ff-sea-map-canvas {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.safeer-fulfillment-page .ff-sea-svg {
+  width: 100%;
+  height: 100%;
+  max-height: 490px;
+  display: block;
+  overflow: visible;
+  user-select: none;
+}
+
+.safeer-fulfillment-page .ff-sea-grid line {
+  stroke: rgba(15, 10, 1, 0.045);
+  stroke-width: 1;
+}
+
+/* Surrounding Context Countries (Whisper-quiet Warm Alabaster) */
+.safeer-fulfillment-page .ff-sea-context-path {
+  fill: #E7E5DF;
+  stroke: #F4F3EF;
+  stroke-width: 1.2;
+  stroke-linejoin: round;
+}
+
+.safeer-fulfillment-page .ff-sea-context-path.is-vietnam {
+  fill: #DFDDD6;
+}
+
+/* 4 Interactive Clickable Territories */
+.safeer-fulfillment-page .ff-sea-territory {
+  cursor: pointer;
+  outline: none;
+}
+
+.safeer-fulfillment-page .ff-sea-territory-path {
+  fill: #D1CCC0;
+  stroke: #FFFFFF;
+  stroke-width: 1.75;
+  stroke-linejoin: round;
+  transition: fill 0.28s var(--ff-ease), stroke 0.28s ease, stroke-width 0.25s ease;
+}
+
+.safeer-fulfillment-page .ff-sea-territory.is-hovered .ff-sea-territory-path,
+.safeer-fulfillment-page .ff-sea-territory:focus-visible .ff-sea-territory-path {
+  fill: #B6AFA0;
+  stroke: #0F0A01;
+  stroke-width: 1.6;
+}
+
+.safeer-fulfillment-page .ff-sea-territory.is-active .ff-sea-territory-path {
+  fill: var(--ff-obsidian);
+  stroke: var(--ff-gold);
+  stroke-width: 1.9;
+}
+
+/* Subtle Hanoi HQ -> Active Hub Corridor Arc */
+.safeer-fulfillment-page .ff-sea-route-arc {
+  fill: none;
+  stroke: var(--ff-red);
+  stroke-width: 1.6;
+  stroke-dasharray: 5 5;
+  stroke-linecap: round;
+  opacity: 0.78;
+  animation: ffSeaRouteDash 14s linear infinite;
+}
+
+@keyframes ffSeaRouteDash {
+  from {
+    stroke-dashoffset: 100;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+.safeer-fulfillment-page .ff-sea-hq-dot {
+  fill: var(--ff-red);
+  stroke: #FFFFFF;
+  stroke-width: 1.6;
+}
+
+.safeer-fulfillment-page .ff-sea-hq-label {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  fill: #5A5A5A;
+}
+
+/* Hub City Pins & Editorial Saprona Country Labels */
+.safeer-fulfillment-page .ff-sea-pin-group {
+  cursor: pointer;
+}
+
+.safeer-fulfillment-page .ff-sea-hub-dot {
+  fill: var(--ff-obsidian);
+  stroke: #FFFFFF;
+  stroke-width: 1.6;
+  transition: fill 0.25s ease, r 0.25s ease;
+}
+
+.safeer-fulfillment-page .ff-sea-pin-group.is-hovered .ff-sea-hub-dot {
+  fill: var(--ff-red);
+}
+
+.safeer-fulfillment-page .ff-sea-pin-group.is-active .ff-sea-hub-dot {
+  fill: var(--ff-gold);
+  stroke: var(--ff-obsidian);
+  stroke-width: 2;
+}
+
+.safeer-fulfillment-page .ff-sea-hub-pulse {
+  fill: rgba(254, 189, 26, 0.28);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: ffSeaHubPulse 2.2s ease-out infinite;
+}
+
+@keyframes ffSeaHubPulse {
+  0% {
+    transform: scale(0.7);
+    opacity: 0.9;
+  }
+  100% {
+    transform: scale(1.9);
+    opacity: 0;
+  }
+}
+
+.safeer-fulfillment-page .ff-sea-country-label {
+  font-family: 'Saprona', 'Noto Sans SC', Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  fill: #2E2B25;
+  paint-order: stroke;
+  stroke: #F4F3EF;
+  stroke-width: 4px;
+  stroke-linejoin: round;
+  transition: fill 0.25s ease;
+}
+
+.safeer-fulfillment-page .ff-sea-pin-group.is-hovered .ff-sea-country-label {
+  fill: var(--ff-obsidian);
+}
+
+.safeer-fulfillment-page .ff-sea-pin-group.is-active .ff-sea-country-label {
+  font-size: 14px;
+  font-weight: 700;
+  fill: var(--ff-obsidian);
+  stroke: #FFFFFF;
+  stroke-width: 4.5px;
+}
+
+.safeer-fulfillment-page .ff-sea-city-sublabel {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 10px;
+  font-weight: 700;
+  fill: var(--ff-red);
+  paint-order: stroke;
+  stroke: #F4F3EF;
+  stroke-width: 3.5px;
+}
+
+/* Bottom Synced Country Tabs inside Map Card */
+.safeer-fulfillment-page .ff-sea-map-footer {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(15, 10, 1, 0.08);
+  flex-shrink: 0;
+}
+
+.safeer-fulfillment-page .ff-sea-tab {
+  appearance: none;
+  padding: 9px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--ff-hairline-strong);
+  background: #FFFFFF;
+  color: var(--ff-obsidian);
+  font-family: 'Saprona', 'Noto Sans SC', Arial, sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease;
+}
+
+.safeer-fulfillment-page .ff-sea-tab:hover {
+  border-color: var(--ff-obsidian);
+}
+
+.safeer-fulfillment-page .ff-sea-tab.is-active {
+  background: var(--ff-obsidian);
+  border-color: var(--ff-obsidian);
+  color: #FFFFFF;
+}
+
+/* Right Column: Synchronized Market Dossier Panel */
+.safeer-fulfillment-page .ff-dossier-panel {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(11px, 1.4vh, 15px);
+  min-height: 0;
+  animation: ffDossierReveal 0.42s var(--ff-ease) both;
+}
+
+@keyframes ffDossierReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(14px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.safeer-fulfillment-page .ff-dossier-summary {
+  background: var(--ff-obsidian);
+  color: #FFFFFF;
+  border-radius: 16px;
+  padding: clamp(16px, 1.65vw, 22px) clamp(18px, 1.8vw, 24px);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.safeer-fulfillment-page .ff-dossier-summary-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 14px;
+}
+
+.safeer-fulfillment-page .ff-dossier-country {
+  margin: 0;
+  font-size: clamp(1.35rem, 1.05rem + 0.8vw, 1.8rem);
+  font-weight: 500;
+  line-height: 1.15;
+  color: #FFFFFF;
+  letter-spacing: -0.025em;
+}
+
+.safeer-fulfillment-page .ff-dossier-scale {
+  margin: 5px 0 0;
+  font-size: 13.5px;
+  line-height: 1.45;
+  color: rgba(255, 255, 255, 0.76);
+}
+
+.safeer-fulfillment-page .ff-dossier-code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: rgba(254, 189, 26, 0.16);
+  border: 1px solid rgba(254, 189, 26, 0.4);
+  color: var(--ff-gold);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.safeer-fulfillment-page .ff-dossier-kpis {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr 0.85fr 0.9fr;
+  gap: 12px;
+  padding-top: 11px;
+  border-top: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.safeer-fulfillment-page .ff-dossier-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  min-width: 0;
+}
+
+.safeer-fulfillment-page .ff-dossier-kpi-lbl {
+  font-size: 11.5px;
+  color: rgba(255, 255, 255, 0.58);
+}
+
+.safeer-fulfillment-page .ff-dossier-kpi-val {
+  font-size: 13px;
+  font-weight: 600;
+  color: #FFFFFF;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.safeer-fulfillment-page .ff-dossier-kpi-val.is-gold {
+  color: var(--ff-gold);
+}
+
+.safeer-fulfillment-page .ff-dossier-cards {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(10px, 1.25vh, 14px);
+}
+
+.safeer-fulfillment-page .ff-dossier-card {
+  flex: 1;
+  background: #FFFFFF;
+  border: 1px solid var(--ff-hairline);
+  border-radius: 15px;
+  padding: clamp(14px, 1.45vw, 20px) clamp(18px, 1.7vw, 22px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  transition: border-color 0.25s ease, transform 0.25s var(--ff-ease), box-shadow 0.25s ease;
+}
+
+.safeer-fulfillment-page .ff-dossier-card:hover {
+  transform: translateX(4px);
+  border-color: var(--ff-hairline-strong);
+  box-shadow: 0 14px 30px -18px rgba(15, 10, 1, 0.14);
+}
+
+.safeer-fulfillment-page .ff-dossier-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.safeer-fulfillment-page .ff-dossier-card-title {
+  margin: 0;
+  font-size: clamp(15.5px, 1.12vw, 18px);
+  font-weight: 500;
+  color: var(--ff-obsidian);
+}
+
+.safeer-fulfillment-page .ff-dossier-card-meta {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--ff-red);
+  background: rgba(231, 63, 50, 0.08);
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.safeer-fulfillment-page .ff-dossier-card-desc {
+  margin: 0;
+  font-size: clamp(13px, 0.94vw, 14.5px);
+  line-height: 1.5;
+  color: var(--ff-ink-muted);
+}
+
+/* ============================================================================
+   SLIDE 6: ENTERPRISE SETUP — BALANCED FULL-WIDTH 2x2 ARCHITECTURAL GRID
+   ============================================================================ */
+.safeer-fulfillment-page .ff-enterprise-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 28px);
+  min-height: clamp(460px, 58vh, 570px);
+}
+
+.safeer-fulfillment-page .ff-ent-card {
+  background: var(--ff-offwhite);
+  border: 1px solid var(--ff-hairline);
+  border-radius: 18px;
+  padding: clamp(26px, 2.6vw, 38px) clamp(26px, 2.8vw, 40px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 20px;
+  transition: transform 0.28s var(--ff-ease), border-color 0.24s ease, background-color 0.24s ease, box-shadow 0.28s ease;
+}
+
+.safeer-fulfillment-page .ff-ent-card:hover {
+  background: #FFFFFF;
+  transform: translateY(-4px);
+  border-color: rgba(15, 10, 1, 0.22);
+  box-shadow: 0 22px 44px -22px rgba(15, 10, 1, 0.14);
+}
+
+.safeer-fulfillment-page .ff-ent-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--ff-hairline);
+}
+
+.safeer-fulfillment-page .ff-ent-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 14px;
+  font-weight: 700;
+  color: var(--ff-obsidian);
+}
+
+.safeer-fulfillment-page .ff-ent-tag {
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--ff-ink-muted);
+}
+
+.safeer-fulfillment-page .ff-ent-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.safeer-fulfillment-page .ff-ent-title {
+  margin: 0;
+  font-size: clamp(21px, 1.55vw, 27px);
+  font-weight: 500;
+  line-height: 1.22;
+  letter-spacing: -0.025em;
+  color: var(--ff-obsidian);
+}
+
+.safeer-fulfillment-page .ff-ent-desc {
+  margin: 0;
+  font-size: clamp(14.5px, 1.05vw, 16.5px);
+  line-height: 1.62;
+  color: var(--ff-ink-muted);
+}
+
+/* ============================================================================
+   SLIDE 7: ASIA 6-HUB MATRIX (#asia-network)
+   ============================================================================ */
+.safeer-fulfillment-page .ff-hub-matrix {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.8vw, 24px);
+}
+
+.safeer-fulfillment-page .ff-hub-card {
+  background: #FFFFFF;
+  border: 1px solid var(--ff-hairline);
+  border-radius: 16px;
+  padding: clamp(22px, 2.2vw, 30px);
+  min-height: clamp(190px, 24vh, 240px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: transform 0.25s var(--ff-ease), border-color 0.24s ease, box-shadow 0.25s ease;
+}
+
+.safeer-fulfillment-page .ff-hub-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--ff-hairline-strong);
+  box-shadow: 0 18px 34px -18px rgba(15, 10, 1, 0.14);
+}
+
+.safeer-fulfillment-page .ff-hub-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.safeer-fulfillment-page .ff-hub-name {
+  margin: 0;
+  font-size: clamp(17.5px, 1.25vw, 20.5px);
+  font-weight: 500;
+  color: var(--ff-obsidian);
+}
+
+.safeer-fulfillment-page .ff-hub-code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--ff-offwhite);
+  border: 1px solid var(--ff-hairline);
+  color: var(--ff-obsidian);
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.safeer-fulfillment-page .ff-hub-addr {
+  margin: 0;
+  font-size: clamp(14px, 0.98vw, 15.5px);
+  line-height: 1.54;
+  color: var(--ff-ink-muted);
+}
+
+.safeer-fulfillment-page .ff-hub-foot {
+  padding-top: 12px;
+  border-top: 1px solid var(--ff-hairline);
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ff-obsidian);
+}
+
+/* ============================================================================
+   STANDALONE INDEPENDENT CARRIER PARTNER MARQUEE BANNER (#carrier-partners)
+   ============================================================================ */
+.safeer-fulfillment-page .ff-partners-band {
+  position: relative;
+  width: 100%;
+  margin: clamp(32px, 4.5vh, 52px) 0;
+  border-radius: 22px;
+  background: #FFFFFF;
+  border: 1px solid var(--ff-hairline);
+  padding: clamp(54px, 7.2vh, 84px) 0 clamp(48px, 6.2vh, 74px);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.safeer-fulfillment-page .ff-partners-band-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  margin-bottom: clamp(28px, 3.8vh, 44px);
+}
+
+.safeer-fulfillment-page .ff-carrier-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 14px 0 8px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+}
+
+.safeer-fulfillment-page .ff-carrier-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: ffCarrierMarquee 24s linear infinite;
+}
+
+.safeer-fulfillment-page .ff-carrier-marquee:hover .ff-carrier-track {
+  animation-play-state: paused;
+}
+
+@keyframes ffCarrierMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.safeer-fulfillment-page .ff-carrier-group {
+  display: flex;
+  align-items: center;
+  gap: clamp(48px, 5vw, 76px);
+  padding-right: clamp(48px, 5vw, 76px);
+  flex-shrink: 0;
+}
+
+.safeer-fulfillment-page .ff-carrier-logo {
+  height: clamp(50px, 5.8vh, 66px);
+  width: auto;
+  max-width: 220px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  transition: transform 0.25s var(--ff-ease);
+}
+
+.safeer-fulfillment-page .ff-carrier-logo:hover {
+  transform: scale(1.06);
+}
+
+/* ============================================================================
+   SLIDE 8: SAFEER OBSIDIAN FOOTER (NO QUOTE FORM, GIANT IFG GLOBAL WATERMARK)
+   ============================================================================ */
+.safeer-fulfillment-page #footer-ifg.footer {
+  margin-top: 0 !important;
+}
+
+.safeer-fulfillment-page .ff-footer-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.safeer-fulfillment-page .ff-footer-direct-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 22px;
+  border-radius: 999px;
+  background: var(--ff-gold);
+  color: var(--ff-obsidian);
+  font-size: 14.5px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: transform 0.22s var(--ff-ease), background-color 0.22s ease;
+}
+
+.safeer-fulfillment-page .ff-footer-direct-btn:hover {
+  transform: translateY(-2px);
+  background: #FFD053;
+}
+
+.safeer-fulfillment-page .ff-footer-direct-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+.safeer-fulfillment-page .ff-footer-outline-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #FFFFFF;
+  font-size: 14.5px;
+  font-weight: 500;
+  text-decoration: none;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
+}
+
+.safeer-fulfillment-page .ff-footer-outline-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: rgba(255, 255, 255, 0.45);
+}
+
+/* ============================================================================
+   RESPONSIVE BREAKPOINTS (TABLET <= 1024px, MOBILE <= 767px)
+   ============================================================================ */
+@media screen and (max-width: 1199px) {
+  .safeer-fulfillment-page .ff-slide-rail {
+    display: none;
+  }
+}
+
+@media screen and (max-width: 991px) {
+  .safeer-fulfillment-page .ff-slide {
+    min-height: auto;
+    padding: 40px 0;
+  }
+
+  .safeer-fulfillment-page .ff-top-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .safeer-fulfillment-page .ff-overview-grid,
+  .safeer-fulfillment-page .ff-wf-stage-card,
+  .safeer-fulfillment-page .ff-pillars-grid,
+  .safeer-fulfillment-page .ff-dossier-grid,
+  .safeer-fulfillment-page .ff-enterprise-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .safeer-fulfillment-page .ff-dossier-grid {
+    height: auto;
+  }
+
+  .safeer-fulfillment-page .ff-wf-tabs {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .safeer-fulfillment-page .ff-wf-stage-card {
+    min-height: auto;
+  }
+
+  .safeer-fulfillment-page .ff-hub-matrix {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .safeer-fulfillment-page .page-wrapper {
+    padding: 8px !important;
+  }
+
+  .safeer-fulfillment-page .ff-slide {
+    border-radius: 16px;
+    padding: 32px 0;
+  }
+
+  .safeer-fulfillment-page .ff-check-grid,
+  .safeer-fulfillment-page .ff-enterprise-cards,
+  .safeer-fulfillment-page .ff-hub-matrix {
+    grid-template-columns: 1fr;
+  }
+
+  .safeer-fulfillment-page .ff-wf-tabs,
+  .safeer-fulfillment-page .ff-dossier-kpis,
+  .safeer-fulfillment-page .ff-sea-map-footer {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* ============================================================================
+   REDUCED MOTION ACCESSIBILITY
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .safeer-fulfillment-page .ff-slide-stage,
+  .safeer-fulfillment-page .ff-pillar-card,
+  .safeer-fulfillment-page .ff-ent-card,
+  .safeer-fulfillment-page .ff-hub-card,
+  .safeer-fulfillment-page .ff-dossier-panel {
+    transform: none !important;
+    opacity: 1 !important;
+    filter: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+
+  .safeer-fulfillment-page .ff-sea-route-arc,
+  .safeer-fulfillment-page .ff-sea-hub-pulse {
+    animation: none !important;
+  }
+
+  .safeer-fulfillment-page .ff-carrier-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .safeer-fulfillment-page .ff-carrier-track {
+    animation: none !important;
+    width: 100% !important;
+    justify-content: center;
+  }
+
+  .safeer-fulfillment-page .ff-carrier-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .safeer-fulfillment-page .ff-carrier-group[aria-hidden='true'] {
+    display: none !important;
+  }
+}

@@ -20,9 +20,9 @@ export default {
         },
       },
       fontFamily: {
-        saprona: ['Saprona', '"Be Vietnam Pro"', '"Noto Sans SC"', 'sans-serif'],
-        display: ['Saprona', '"Barlow Condensed"', '"Noto Sans SC"', 'sans-serif'],
-        sans: ['"Be Vietnam Pro"', '"Noto Sans SC"', 'sans-serif'],
+        saprona: ['Saprona', '"Noto Sans SC"', 'sans-serif'],
+        display: ['Saprona', '"Noto Sans SC"', 'sans-serif'],
+        sans: ['Saprona', '"Noto Sans SC"', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
     },

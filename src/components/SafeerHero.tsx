@@ -281,7 +281,7 @@ export const SafeerHero: React.FC<SafeerHeroProps> = ({
                                     letterSpacing: '0.04em',
                                     color: '#ffffff',
                                     lineHeight: 1.15,
-                                    fontFamily: 'Saprona, "Be Vietnam Pro", sans-serif',
+                                    fontFamily: 'Saprona, "Noto Sans SC", sans-serif',
                                   }}
                                 >
                                   IFG GLOBAL

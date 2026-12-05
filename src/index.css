@@ -4,7 +4,7 @@
 
 @font-face {
   font-family: 'Saprona';
-  src: url('/fonts/Saprona-Light.woff2?v=native') format('woff2');
+  src: url('/fonts/Saprona-Light.woff2?v=20261205') format('woff2');
   font-weight: 300;
   font-style: normal;
   font-display: swap;
@@ -12,7 +12,7 @@
 
 @font-face {
   font-family: 'Saprona';
-  src: url('/fonts/Saprona-Regular.woff2?v=native') format('woff2');
+  src: url('/fonts/Saprona-Regular.woff2?v=20261205') format('woff2');
   font-weight: 400;
   font-style: normal;
   font-display: swap;
@@ -20,7 +20,7 @@
 
 @font-face {
   font-family: 'Saprona';
-  src: url('/fonts/Saprona-Regular.woff2?v=native') format('woff2');
+  src: url('/fonts/Saprona-Regular.woff2?v=20261205') format('woff2');
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -28,7 +28,7 @@
 
 @font-face {
   font-family: 'Saprona';
-  src: url('/fonts/Saprona-Regular.woff2?v=native') format('woff2');
+  src: url('/fonts/Saprona-Regular.woff2?v=20261205') format('woff2');
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -36,7 +36,7 @@
 
 @font-face {
   font-family: 'Saprona';
-  src: url('/fonts/Saprona-Regular.woff2?v=native') format('woff2');
+  src: url('/fonts/Saprona-Regular.woff2?v=20261205') format('woff2');
   font-weight: 700;
   font-style: normal;
   font-display: swap;
@@ -44,7 +44,7 @@
 
 @font-face {
   font-family: 'Saprona';
-  src: url('/fonts/Saprona-Regular.woff2?v=native') format('woff2');
+  src: url('/fonts/Saprona-Regular.woff2?v=20261205') format('woff2');
   font-weight: 800;
   font-style: normal;
   font-display: swap;
@@ -52,7 +52,7 @@
 
 @font-face {
   font-family: 'Saprona';
-  src: url('/fonts/Saprona-Regular.woff2?v=native') format('woff2');
+  src: url('/fonts/Saprona-Regular.woff2?v=20261205') format('woff2');
   font-weight: 900;
   font-style: normal;
   font-display: swap;
@@ -70,14 +70,14 @@
 
   html {
     scroll-behavior: smooth;
-    font-family: 'Be Vietnam Pro', 'Noto Sans SC', sans-serif;
+    font-family: 'Saprona', 'Noto Sans SC', sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
   }
 
   html[lang="zh"] {
-    font-family: 'Noto Sans SC', 'Be Vietnam Pro', sans-serif;
+    font-family: 'Noto Sans SC', 'Saprona', sans-serif;
   }
 }
 

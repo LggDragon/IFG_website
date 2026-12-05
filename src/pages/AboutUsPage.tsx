@@ -3,53 +3,55 @@ import { Link } from 'react-router-dom';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { useGSAP } from '@gsap/react';
+import {
+  Play,
+  Plus,
+} from 'lucide-react';
 import { useLanguage } from '../i18n/LanguageContext';
 import '../safeer-home.css';
+import '../about-ifg.css';
 import { SafeerNavbar, SafeerDiagonalArrow } from '../components/SafeerNavbar';
-import { SafeerHero, SafeerGooeyFilter } from '../components/SafeerHero';
 
 gsap.registerPlugin(ScrollTrigger);
 
-/* Play Icon SVG for About Video Lightbox */
-const SafeerPlayIcon: React.FC = () => (
-  <svg width="100%" height="100%" viewBox="0 0 13 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-    <path
-      d="M11.6556 5.81253C12.4784 6.28626 12.4798 7.47303 11.6581 7.94872L1.86492 13.6185C1.04326 14.0942 0.0147783 13.502 0.0136423 12.5526L0.000102185 1.23653C-0.00103383 0.287115 1.02603 -0.307501 1.84882 0.166226L11.6556 5.81253Z"
-      fill="currentColor"
-    />
-  </svg>
-);
+const SLIDE_IDS = [
+  'about-hero',
+  'our-story',
+  'warehouse-video',
+  'why-choose',
+  'mission',
+  'our-journey',
+  'van-hoa',
+  'partners',
+  'faq',
+  'explore-markets',
+  'footer-quote',
+] as const;
 
-/* Star Icon for Testimonials */
-const SafeerStarIcon: React.FC = () => (
-  <svg width="18" height="18" viewBox="0 0 20 20" fill="#E73F32" xmlns="http://www.w3.org/2000/svg">
-    <path
-      fillRule="evenodd"
-      clipRule="evenodd"
-      d="M8.9896 2.67313C9.36293 1.77562 10.6363 1.77562 11.0096 2.67313L12.7446 6.84479L17.2479 7.20646C18.2179 7.28396 18.6113 8.49396 17.8721 9.12729L14.4413 12.0665L15.4888 16.4606C15.7146 17.4073 14.6854 18.1548 13.8554 17.6481L9.9996 15.2931L6.14376 17.6481C5.31376 18.1548 4.2846 17.4065 4.51043 16.4606L5.55793 12.0665L2.1271 9.12729C1.38793 8.49396 1.78126 7.28396 2.75126 7.20646L7.2546 6.84479L8.9896 2.67313Z"
-    />
-  </svg>
-);
+const PARTNER_LOGOS = [
+  { name: 'J&T Express', src: '/assets/01-logo-va-doi-tac/jnt.webp' },
+  { name: 'Flash Express', src: '/assets/01-logo-va-doi-tac/flash.webp' },
+  { name: 'Ninja Van', src: '/assets/01-logo-va-doi-tac/ninja.webp' },
+  { name: 'Royal Express', src: '/assets/01-logo-va-doi-tac/royal.png' },
+  { name: 'Qicheng Yuntong Logistics', src: '/assets/01-logo-va-doi-tac/qicheng.svg' },
+  { name: 'Lazada Express (LEX)', src: '/assets/01-logo-va-doi-tac/lex.svg' },
+  { name: 'Shopee Express (SPX)', src: '/assets/01-logo-va-doi-tac/spx.svg' },
+] as const;
 
-/* Question Mark Icon for FAQ */
-const QuestionMarkIcon: React.FC = () => (
-  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="12" cy="12" r="10" />
-    <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
-    <line x1="12" y1="17" x2="12.01" y2="17" />
-  </svg>
-);
+const HUB_CODES = ['VN', 'TH-01', 'TH-02', 'MM', 'MY', 'PK'] as const;
 
 export const AboutUsPage: React.FC = () => {
-  const { lang, setLang, languages } = useLanguage();
+  const { lang } = useLanguage();
   const rootRef = useRef<HTMLDivElement>(null);
-  const cultureActRef = useRef<HTMLElement>(null);
-  const cueCardRefs = useRef<(HTMLElement | null)[]>([]);
-  const valChipRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const railDotRefs = useRef<(HTMLButtonElement | null)[]>([]);
+  const panActRef = useRef<HTMLElement>(null);
+  const panStageRef = useRef<HTMLDivElement>(null);
+  const panRailRef = useRef<HTMLDivElement>(null);
+  const panMapRef = useRef<HTMLDivElement>(null);
+  const panCardRefs = useRef<(HTMLElement | null)[]>([]);
 
   const [videoModalOpen, setVideoModalOpen] = useState(false);
   const [openFaqIndex, setOpenFaqIndex] = useState<number | null>(0);
-  const [activeTestimonialIdx, setActiveTestimonialIdx] = useState(0);
   const [quickQuoteSent, setQuickQuoteSent] = useState(false);
   const [quickQuoteInput, setQuickQuoteInput] = useState('');
 
@@ -174,7 +176,7 @@ export const AboutUsPage: React.FC = () => {
       },
       culture: {
         subtitle: '(Văn Hóa & Giá Trị Cốt Lõi)',
-        title: '5 Giá Trị Cốt Lõi Định Hình Bản Sắc Người IFG',
+        title: '5 Giá Trị Cốt Lõi Định Hình Bản Sắc IFG',
         heading: 'Tầm nhìn & 5 giá trị cốt lõi',
         visionLead:
           'IFG tiên phong kiến tạo hệ sinh thái kho vận, logistics và fulfillment thông minh, kết nối tinh hoa sản phẩm Việt Nam với thị trường Châu Á và vươn tầm toàn cầu. Chúng tôi đồng hành cùng doanh nghiệp biến chuỗi hậu cần xuyên biên giới phức tạp thành lợi thế cạnh tranh bền vững.',
@@ -336,16 +338,19 @@ export const AboutUsPage: React.FC = () => {
         ],
       },
       footer: {
-        heading: 'Sẵn Sàng Khai Phá Thị Trường Châu Á Cùng IFG?',
-        inputPlaceholder: 'Nhập SĐT / Zalo để nhận bảng giá...',
-        contact1Label: 'Trụ Sở Điều Hành',
-        contact1Val: 'Liền kề B9-23, Khu B Gleximco, Đ. Lê Trọng Tấn, P. Dương Nội, Q. Hà Đông, Hà Nội',
-        contact2Label: 'Email B2B Desk',
+        heading: 'Khởi Đầu Hành Trình Bán Hàng Xuyên Biên Giới',
+        inputPlaceholder: 'Số điện thoại / Email nhận báo giá...',
+        contact1Label: 'Trụ sở chính Hà Nội',
+        contact1Val: '31 Lê Văn Lương, Thanh Xuân, HN',
+        contact2Label: 'Email:',
         contact2Val: 'ifg.contact.services@gmail.com',
-        contact3Label: 'Hotline / Zalo 24/7',
+        contact3Label: 'Hotline / Zalo B2B:',
         contact3Val: '0977.587.736',
-        contact4Label: 'Lịch Đối Soát COD',
+        contact4Label: 'Chu kỳ đối soát COD:',
         contact4Val: 'Thứ 4 & Thứ 6 hàng tuần',
+        col1Title: 'Trang Chính',
+        col2Title: 'Dịch Vụ IFG',
+        col3Title: 'Kết Nối',
       },
     },
     en: {
@@ -624,16 +629,19 @@ export const AboutUsPage: React.FC = () => {
         ],
       },
       footer: {
-        heading: 'Ready to Expand Your Cross-Border Footprint?',
-        inputPlaceholder: 'Enter Phone / Email for rate card...',
-        contact1Label: 'Executive Headquarters',
-        contact1Val: 'B9-23 Geleximco B, Le Trong Tan St, Duong Noi, Ha Dong, Hanoi',
-        contact2Label: 'B2B Email Desk',
+        heading: 'Discover Your Next Cross-Border Growth',
+        inputPlaceholder: 'Phone / Email for B2B Rate Card...',
+        contact1Label: 'Hanoi Headquarters',
+        contact1Val: '31 Le Van Luong, Thanh Xuan, Hanoi',
+        contact2Label: 'Email:',
         contact2Val: 'ifg.contact.services@gmail.com',
-        contact3Label: 'Hotline / Zalo 24/7',
-        contact3Val: '0977.587.736',
-        contact4Label: 'COD Settlement Schedule',
+        contact3Label: 'Call Us / Zalo:',
+        contact3Val: '+84 977.587.736',
+        contact4Label: 'COD Payout Schedule:',
         contact4Val: 'Every Wednesday & Friday',
+        col1Title: 'Main Pages',
+        col2Title: 'IFG Services',
+        col3Title: 'Social Links',
       },
     },
     zh: {
@@ -912,130 +920,247 @@ export const AboutUsPage: React.FC = () => {
         ],
       },
       footer: {
-        heading: '准备好与 IFG 携手开启跨境新征程了吗？',
-        inputPlaceholder: '输入手机号 / 邮箱获取报价表...',
+        heading: '立即开启您的跨境业务增长之旅',
+        inputPlaceholder: '输入电话或邮箱获取报价表...',
         contact1Label: '河内总部地址',
-        contact1Val: '河内市河东区杨内坊黎仲迅路 Gleximco B 区 B9-23',
-        contact2Label: 'B2B 业务邮箱',
+        contact1Val: '河内市青春郡黎文良路 31 号',
+        contact2Label: '电子邮箱:',
         contact2Val: 'ifg.contact.services@gmail.com',
-        contact3Label: '热线 / Zalo 24/7',
-        contact3Val: '0977.587.736',
-        contact4Label: 'COD 对账回款周期',
-        contact4Val: '每周固定周三与周五两次',
+        contact3Label: '热线 / Zalo:',
+        contact3Val: '+84 977.587.736',
+        contact4Label: 'COD 回款周期:',
+        contact4Val: '每周三 & 周五定期回款',
+        col1Title: '主要页面',
+        col2Title: '核心服务',
+        col3Title: '官方社媒',
       },
     },
   };
 
   const c = copy[lang] || copy.vi;
 
-  /* GSAP Scroll & Entrance Animations matching Safeer Webflow IX3 */
-  useGSAP(
-    () => {
-      const mm = gsap.matchMedia();
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        // Hero entrance
-        gsap.from('.hero-title, .hero-desc, .hero-button, .hero-cards_wrapper', {
-          y: 45,
-          opacity: 0,
-          duration: 1,
-          stagger: 0.14,
-          ease: 'power3.out',
-        });
-
-        // Section subtitles & headings scroll reveal
-        gsap.utils.toArray<HTMLElement>('.section-title_wrapper, .story_left, .story_right').forEach((el) => {
-          gsap.from(el, {
-            y: 40,
-            opacity: 0,
-            duration: 0.9,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: el,
-              start: 'top 86%',
-              toggleActions: 'play none none none',
-            },
-          });
-        });
-
-        // Cards stagger animation
-        gsap.utils.toArray<HTMLElement>('.wc-card, .timeline-card, .faq_accordion, .network-card').forEach((item, idx) => {
-          gsap.from(item, {
-            y: 45,
-            opacity: 0,
-            duration: 0.85,
-            delay: (idx % 3) * 0.08,
-            ease: 'power3.out',
-            scrollTrigger: {
-              trigger: item,
-              start: 'top 88%',
-              toggleActions: 'play none none none',
-            },
-          });
-        });
-      });
+  const uiMeta = {
+    vi: {
+      storyCaption: 'Tập thể ban lãnh đạo & đội ngũ vận hành IFG Việt Nam',
+      missionKicker: '(Sứ Mệnh)',
+      missionTitle: 'Sứ Mệnh Của IFG',
+      missionPhotoTag: 'Cửa khẩu Quốc tế Lào Cai · Hành trình xuyên biên giới',
+      partnersKicker: '(Đối Tác Chiến Lược)',
+      partnersTitle: 'Đối Tác Đồng Hành Cùng IFG',
+      missionPillars: [
+        'Tối ưu hóa chuỗi cung ứng, cung cấp dịch vụ logistics toàn diện, hiệu quả và đáng tin cậy.',
+        'Đồng hành cùng doanh nghiệp Việt Nam, mở rộng cơ hội kinh doanh, chinh phục thị trường Châu Á và vươn ra thế giới.',
+        'Không ngừng đổi mới, ứng dụng công nghệ tiên tiến, nâng cao chất lượng dịch vụ.',
+      ],
+      milestonesKicker: 'Hành trình mở rộng đa quốc gia · 7 cột mốc',
+      milestonesTitle: 'Những Cột Mốc Đáng Nhớ',
+      milestonesLead:
+        'Từ bước chân đầu tiên tại Nam Mỹ năm 2021 đến mạng lưới kho vận xuyên biên giới phủ khắp Đông Nam Á, Trung Quốc và Nam Á — mỗi cột mốc là một dấu ấn thực chiến của IFG.',
+      milestoneStepPrefix: 'MỐC',
+      milestoneMeta: [
+        { short: 'Brazil', tags: ['São Paulo', 'Mercado Libre', 'Kho bản địa'], foot: 'MỐC 01 · KHỞI ĐẦU NAM MỸ' },
+        { short: 'Myanmar', tags: ['Yangon', 'Star City', 'Royal Express'], foot: 'MỐC 02 · MỞ RỘNG ĐÔNG NAM Á' },
+        { short: 'Malaysia', tags: ['Johor Bahru', 'Kho thông minh', 'Tây & Đông Mã'], foot: 'MỐC 03 · TRUNG TÂM MIỀN NAM MALAYSIA' },
+        { short: 'Trung Quốc', tags: ['Thâm Quyến', 'Qicheng Yuntong', 'Vận tải quốc tế'], foot: 'MỐC 04 · ĐỐI TÁC CHIẾN LƯỢC THÂM QUYẾN' },
+        { short: 'Indonesia', tags: ['Kho bản địa', 'Telesales bản xứ', 'Đa nền tảng'], foot: 'MỐC 05 · THIẾT LẬP HẠ TẦNG INDONESIA' },
+        { short: 'Thái Lan & CPC', tags: ['Bangkok ×2', 'Bangchak & BangNa', 'Campuchia'], foot: 'MỐC 06 · CỤM KHO KÉP BANGKOK & CAMPUCHIA' },
+        { short: 'Nam Á', tags: ['Lahore · Pakistan', 'Dhaka · Bangladesh', 'Telesales Urdu'], foot: 'MỐC 07 · VƯƠN TẦM THỊ TRƯỜNG NAM Á' },
+      ],
+      networkSummary: '6 Trung tâm vận hành chiến lược tại Việt Nam, Thái Lan, Myanmar, Malaysia & Pakistan',
+      hotlineLabel: 'Hotline / Zalo 24/7: 0977.587.736',
+      railLabels: [
+        'Mở đầu · Về IFG',
+        'Câu chuyện IFG',
+        'Vận hành thực tế',
+        '3 Cam kết vàng',
+        'Sứ mệnh IFG',
+        '7 Cột mốc đáng nhớ',
+        '5 Giá trị cốt lõi',
+        'Đối tác đồng hành',
+        'Câu hỏi thường gặp',
+        'Mạng lưới kho vận',
+        'Liên hệ báo giá',
+      ],
     },
-    { scope: rootRef, dependencies: [lang] }
-  );
+    en: {
+      storyCaption: 'IFG Vietnam leadership and cross-border operations team',
+      missionKicker: '(Our Mission)',
+      missionTitle: 'IFG Mission',
+      missionPhotoTag: 'Lao Cai International Border Gate · Cross-Border Expansion',
+      partnersKicker: '(Strategic Partners)',
+      partnersTitle: 'Logistics & Ecosystem Partners',
+      missionPillars: [
+        'Optimize end-to-end supply chains with comprehensive, efficient, and reliable logistics.',
+        'Empower Vietnamese enterprises to expand across Asia and scale onto the global stage.',
+        'Continuously innovate through WMS technology and analytics to elevate service quality.',
+      ],
+      milestonesKicker: 'Cross-border expansion corridor · 7 milestones',
+      milestonesTitle: 'Strategic Milestones That Defined IFG',
+      milestonesLead:
+        'From our first international warehouse in São Paulo in 2021 to a unified fulfillment corridor spanning Southeast Asia, Shenzhen, and South Asia.',
+      milestoneStepPrefix: 'STEP',
+      milestoneMeta: [
+        { short: 'Brazil', tags: ['São Paulo', 'Mercado Libre', 'Local Hub'], foot: 'MILESTONE 01 · SOUTH AMERICA LAUNCH' },
+        { short: 'Myanmar', tags: ['Yangon', 'Star City', 'Royal Express'], foot: 'MILESTONE 02 · MYANMAR OPERATIONS HUB' },
+        { short: 'Malaysia', tags: ['Johor Bahru', 'Smart Fulfillment', 'East & West MY'], foot: 'MILESTONE 03 · SOUTHERN MALAYSIA GATEWAY' },
+        { short: 'China', tags: ['Shenzhen', 'Qicheng Yuntong', 'Freight Line'], foot: 'MILESTONE 04 · SHENZHEN FREIGHT ALLIANCE' },
+        { short: 'Indonesia', tags: ['Local Warehouse', 'Native Telesales', 'Omnichannel'], foot: 'MILESTONE 05 · INDONESIA NETWORK' },
+        { short: 'Thailand & KH', tags: ['Bangkok ×2', 'Bangchak & BangNa', 'Cambodia'], foot: 'MILESTONE 06 · DUAL BANGKOK HUBS & CAMBODIA' },
+        { short: 'South Asia', tags: ['Lahore · PK', 'Dhaka · BD', 'Urdu Telesales'], foot: 'MILESTONE 07 · SOUTH ASIA EXPANSION' },
+      ],
+      networkSummary: '6 strategic operational hubs across Vietnam, Thailand, Myanmar, Malaysia & Pakistan',
+      hotlineLabel: '24/7 Hotline / Zalo: 0977.587.736',
+      railLabels: [
+        'Overview · About IFG',
+        'Our Story',
+        'Live Operations',
+        '3 Core Commitments',
+        'Our Mission',
+        '7 Milestones',
+        '5 Core Values',
+        'Strategic Partners',
+        'FAQ',
+        'Global Network',
+        'Get a Quote',
+      ],
+    },
+    zh: {
+      storyCaption: 'IFG 越南总部管理层与跨境履约运营团队',
+      missionKicker: '(企业使命)',
+      missionTitle: 'IFG 企业使命',
+      missionPhotoTag: '老街国际口岸 · 跨境出海征程',
+      partnersKicker: '(战略合作伙伴)',
+      partnersTitle: '携手同行的全球物流伙伴',
+      missionPillars: [
+        '全面优化跨境供应链，提供透明、高效、值得信赖的一站式履约服务。',
+        '陪伴品牌与卖家深耕东南亚与南亚市场，拓展全球化增长新空间。',
+        '持续投入数智仓储与数据分析创新，全面提升妥投与服务标准。',
+      ],
+      milestonesKicker: '全球海外仓拓展走廊 · 七大里程碑',
+      milestonesTitle: '发展征程与七大战略里程碑',
+      milestonesLead:
+        '从 2021 年巴西圣保罗首座海外仓起步，逐步构建起覆盖东南亚、中国深圳与南亚新兴市场的跨国智慧履约网络。',
+      milestoneStepPrefix: '节点',
+      milestoneMeta: [
+        { short: '巴西', tags: ['圣保罗', 'Mercado Libre', '海外仓'], foot: '里程碑 01 · 南美首站落地' },
+        { short: '缅甸', tags: ['仰光', 'Star City', 'Royal Express'], foot: '里程碑 02 · 缅甸核心仓网' },
+        { short: '马来西亚', tags: ['柔佛新山', '智能分拨仓', '东西马覆盖'], foot: '里程碑 03 · 马来南部枢纽' },
+        { short: '中国深圳', tags: ['启诚运通', '跨境干线', '战略合作'], foot: '里程碑 04 · 深圳专线联盟' },
+        { short: '印度尼西亚', tags: ['本地仓储', '母语电销', '全渠道'], foot: '里程碑 05 · 印尼本土化运营' },
+        { short: '泰国与柬埔寨', tags: ['曼谷双仓', 'Bangchak/BangNa', '柬埔寨'], foot: '里程碑 06 · 曼谷双仓与柬埔寨' },
+        { short: '南亚市场', tags: ['拉合尔', '达卡', '乌尔都语坐席'], foot: '里程碑 07 · 挺进南亚新高地' },
+      ],
+      networkSummary: '覆盖越南、泰国、缅甸、马来西亚与巴基斯坦的 6 大核心海外仓枢纽',
+      hotlineLabel: '24/7 热线 / Zalo：0977.587.736',
+      railLabels: [
+        '关于 IFG',
+        '品牌故事',
+        '实景仓储',
+        '三大承诺',
+        '企业使命',
+        '七大里程碑',
+        '核心价值观',
+        '合作伙伴',
+        '常见问题',
+        '全球仓网',
+        '获取报价',
+      ],
+    },
+  }[lang] || {
+    storyCaption: 'Tập thể ban lãnh đạo & đội ngũ vận hành IFG Việt Nam',
+    missionKicker: '(Sứ Mệnh)',
+    missionTitle: 'Sứ Mệnh Của IFG',
+    missionPhotoTag: 'Cửa khẩu Quốc tế Lào Cai · Hành trình xuyên biên giới',
+    partnersKicker: '(Đối Tác Chiến Lược)',
+    partnersTitle: 'Đối Tác Đồng Hành Cùng IFG',
+    missionPillars: [
+      'Tối ưu hóa chuỗi cung ứng, cung cấp dịch vụ logistics toàn diện, hiệu quả và đáng tin cậy.',
+      'Đồng hành cùng doanh nghiệp Việt Nam, mở rộng cơ hội kinh doanh, chinh phục thị trường Châu Á và vươn ra thế giới.',
+      'Không ngừng đổi mới, ứng dụng công nghệ tiên tiến, nâng cao chất lượng dịch vụ.',
+    ],
+    milestonesKicker: 'Hành trình mở rộng đa quốc gia · 7 cột mốc',
+    milestonesTitle: 'Những Cột Mốc Đáng Nhớ',
+    milestonesLead:
+      'Từ bước chân đầu tiên tại Nam Mỹ năm 2021 đến mạng lưới kho vận xuyên biên giới phủ khắp Đông Nam Á, Trung Quốc và Nam Á — mỗi cột mốc là một dấu ấn thực chiến của IFG.',
+    milestoneStepPrefix: 'MỐC',
+    milestoneMeta: [
+      { short: 'Brazil', tags: ['São Paulo', 'Mercado Libre', 'Kho bản địa'], foot: 'MỐC 01 · KHỞI ĐẦU NAM MỸ' },
+      { short: 'Myanmar', tags: ['Yangon', 'Star City', 'Royal Express'], foot: 'MỐC 02 · MỞ RỘNG ĐÔNG NAM Á' },
+      { short: 'Malaysia', tags: ['Johor Bahru', 'Kho thông minh', 'Tây & Đông Mã'], foot: 'MỐC 03 · TRUNG TÂM MIỀN NAM MALAYSIA' },
+      { short: 'Trung Quốc', tags: ['Thâm Quyến', 'Qicheng Yuntong', 'Vận tải quốc tế'], foot: 'MỐC 04 · ĐỐI TÁC CHIẾN LƯỢC THÂM QUYẾN' },
+      { short: 'Indonesia', tags: ['Kho bản địa', 'Telesales bản xứ', 'Đa nền tảng'], foot: 'MỐC 05 · THIẾT LẬP HẠ TẦNG INDONESIA' },
+      { short: 'Thái Lan & CPC', tags: ['Bangkok ×2', 'Bangchak & BangNa', 'Campuchia'], foot: 'MỐC 06 · CỤM KHO KÉP BANGKOK & CAMPUCHIA' },
+      { short: 'Nam Á', tags: ['Lahore · Pakistan', 'Dhaka · Bangladesh', 'Telesales Urdu'], foot: 'MỐC 07 · VƯƠN TẦM THỊ TRƯỜNG NAM Á' },
+    ],
+    networkSummary: '6 Trung tâm vận hành chiến lược tại Việt Nam, Thái Lan, Myanmar, Malaysia & Pakistan',
+    hotlineLabel: 'Hotline / Zalo 24/7: 0977.587.736',
+    railLabels: [
+      'Mở đầu · Về IFG',
+      'Câu chuyện IFG',
+      'Vận hành thực tế',
+      '3 Cam kết vàng',
+      'Sứ mệnh IFG',
+      '7 Cột mốc đáng nhớ',
+      '5 Giá trị cốt lõi',
+      'Đối tác đồng hành',
+      'Câu hỏi thường gặp',
+      'Mạng lưới kho vận',
+      'Liên hệ báo giá',
+    ],
+  };
 
-  // ScrollCraft Pinned Cue Deck engine for Section 6 (Vision & 5 Core Values)
+  const handlePillarSpotlight = (e: React.MouseEvent<HTMLDivElement>) => {
+    const rect = e.currentTarget.getBoundingClientRect();
+    e.currentTarget.style.setProperty('--mx', `${Math.round(e.clientX - rect.left)}px`);
+    e.currentTarget.style.setProperty('--my', `${Math.round(e.clientY - rect.top)}px`);
+  };
+
+  // Lateral Corridor Pan Engine for Slide 6 (#our-journey) — exact ladipage pan mechanics adapted to 7 IFG milestones
   useEffect(() => {
-    const actEl = cultureActRef.current;
-    if (!actEl) return;
+    const actEl = panActRef.current;
+    const stageEl = panStageRef.current;
+    const railEl = panRailRef.current;
+    if (!actEl || !stageEl || !railEl) return;
 
     const reduceMQ = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const CUE_WINDOWS: [number, number, number, number][] = [
-      [0.0, 0.24, 0.0, 0.25],
-      [0.18, 0.43, 0.22, 0.22],
-      [0.37, 0.62, 0.22, 0.22],
-      [0.56, 0.80, 0.22, 0.22],
-      [0.74, 1.0, 0.22, 0.0],
-    ];
+    const fineMQ = window.matchMedia('(hover: hover) and (pointer: fine)');
     const clamp01 = (x: number) => (x < 0 ? 0 : x > 1 ? 1 : x);
-    const smooth = (x: number) => {
-      const t = clamp01(x);
-      return t * t * (3 - 2 * t);
-    };
 
-    const updateCues = () => {
+    const updatePan = () => {
       const reduce = reduceMQ.matches;
+      if (reduce) {
+        railEl.style.transform = 'none';
+        if (panMapRef.current) panMapRef.current.style.transform = 'none';
+        panCardRefs.current.forEach((card) => {
+          if (!card) return;
+          card.style.opacity = '1';
+          card.style.transform = 'none';
+        });
+        return;
+      }
+
       const rect = actEl.getBoundingClientRect();
       const top = rect.top + window.scrollY;
       const travel = Math.max(actEl.offsetHeight - window.innerHeight, 1);
       const p = clamp01((window.scrollY - top) / travel);
       actEl.style.setProperty('--sc-p', p.toFixed(4));
 
-      cueCardRefs.current.forEach((card, idx) => {
-        if (!card) return;
-        if (reduce) {
-          card.style.opacity = '1';
-          card.style.transform = 'none';
-          card.style.pointerEvents = 'auto';
-          return;
-        }
-        const [from, to, rIn, rOut] = CUE_WINDOWS[idx] || [0, 1, 0.2, 0.2];
-        const win = Math.max(to - from, 0.001);
-        const inEnd = from + win * rIn;
-        const outStart = to - win * rOut;
-        let vis = 0;
-        if (p < inEnd) {
-          vis = smooth((p - from) / Math.max(inEnd - from, 0.001));
-        } else if (p <= outStart) {
-          vis = 1;
-        } else {
-          vis = smooth(1 - (p - outStart) / Math.max(to - outStart, 0.001));
-        }
-        vis = clamp01(vis);
-        card.style.opacity = vis.toFixed(3);
-        card.style.transform = `translate3d(0,${((1 - vis) * 2.4).toFixed(2)}vh,0)`;
-        card.style.pointerEvents = vis > 0.5 ? 'auto' : 'none';
-      });
+      const maxX = Math.max(railEl.scrollWidth - stageEl.clientWidth + 24, 0);
+      railEl.style.transform = `translate3d(${(-p * maxX).toFixed(2)}px, 0, 0)`;
+      if (panMapRef.current) {
+        panMapRef.current.style.transform = `translate3d(${(-p * 84).toFixed(2)}px, 0, 0)`;
+      }
 
-      const activeIdx = p < 0.20 ? 0 : p < 0.39 ? 1 : p < 0.58 ? 2 : p < 0.76 ? 3 : 4;
-      valChipRefs.current.forEach((chip, idx) => {
-        if (!chip) return;
-        const isAct = idx === activeIdx;
-        chip.classList.toggle('is-active', isAct);
-        chip.setAttribute('aria-pressed', isAct ? 'true' : 'false');
+      const activeStep =
+        p < 0.16 ? 0 : p < 0.30 ? 1 : p < 0.44 ? 2 : p < 0.58 ? 3 : p < 0.72 ? 4 : p < 0.86 ? 5 : 6;
+
+      const total = panCardRefs.current.length || 7;
+      panCardRefs.current.forEach((card, idx) => {
+        if (!card) return;
+        card.classList.toggle('is-active', idx === activeStep);
+        const start = Math.max(0, ((idx - 0.5) / total) * 0.78);
+        const local = clamp01((p - start) / 0.22);
+        card.style.opacity = (0.62 + 0.38 * local).toFixed(3);
       });
     };
 
@@ -1044,7 +1169,7 @@ export const AboutUsPage: React.FC = () => {
       if (rafId) return;
       rafId = window.requestAnimationFrame(() => {
         rafId = 0;
-        updateCues();
+        updatePan();
       });
     };
 
@@ -1053,511 +1178,531 @@ export const AboutUsPage: React.FC = () => {
       ScrollTrigger.refresh();
     };
 
+    // Subtle 3D Pointer Tilt (data-sc-tilt="5" mechanic) on desktop fine pointers
+    const onPointerMove = (e: PointerEvent) => {
+      if (reduceMQ.matches || !fineMQ.matches || e.pointerType !== 'mouse') return;
+      const vh = window.innerHeight;
+      panCardRefs.current.forEach((card) => {
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        if (r.bottom < -120 || r.top > vh + 120) {
+          card.style.transform = 'none';
+          return;
+        }
+        const nx = (e.clientX - (r.left + r.width / 2)) / (r.width / 2);
+        const ny = (e.clientY - (r.top + r.height / 2)) / (r.height / 2);
+        const inside = Math.abs(nx) < 1.15 && Math.abs(ny) < 1.15;
+        if (inside) {
+          const rx = Math.max(-1, Math.min(1, ny)) * -4.2;
+          const ry = Math.max(-1, Math.min(1, nx)) * 4.2;
+          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+        } else {
+          card.style.transform = 'none';
+        }
+      });
+    };
+
     window.addEventListener('scroll', schedule, { passive: true });
     window.addEventListener('resize', onResize, { passive: true });
-    updateCues();
+    window.addEventListener('pointermove', onPointerMove, { passive: true });
+    updatePan();
 
     return () => {
       if (rafId) window.cancelAnimationFrame(rafId);
       window.removeEventListener('scroll', schedule);
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('pointermove', onPointerMove);
     };
   }, [lang]);
 
-  const handleSelectValueChip = (idx: number) => {
-    const actEl = cultureActRef.current;
-    if (!actEl) return;
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      cueCardRefs.current[idx]?.scrollIntoView({ behavior: 'auto', block: 'center' });
-      return;
-    }
-    const rect = actEl.getBoundingClientRect();
-    const top = rect.top + window.scrollY;
-    const travel = Math.max(actEl.offsetHeight - window.innerHeight, 1);
-    const targets = [0.06, 0.30, 0.50, 0.68, 0.88];
-    const targetP = targets[idx] ?? 0;
-    window.scrollTo({ top: Math.round(top + travel * targetP), behavior: 'smooth' });
+  const scrollToSlide = (slideId: string) => {
+    const target = document.getElementById(slideId);
+    if (!target) return;
+    const prefersReduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    target.scrollIntoView({ behavior: prefersReduce ? 'auto' : 'smooth', block: 'start' });
   };
 
+  /* GSAP Presentation-Slide Entrance Choreography + Hero Dimensional Depth */
+  useGSAP(
+    () => {
+      const mm = gsap.matchMedia();
+
+      // Always keep right-edge slide dot rail synced with viewport (even on reduced motion)
+      SLIDE_IDS.forEach((id, idx) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        ScrollTrigger.create({
+          trigger: el,
+          start: 'top 52%',
+          end: 'bottom 52%',
+          onToggle: (self) => {
+            if (!self.isActive) return;
+            railDotRefs.current.forEach((dot, dIdx) => {
+              if (!dot) return;
+              const active = dIdx === idx;
+              dot.classList.toggle('is-active', active);
+              dot.setAttribute('aria-current', active ? 'true' : 'false');
+            });
+          },
+        });
+      });
+
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        // SLIDE 1: Minimalist Hero Camera Settle + Title Reveal
+        const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        heroTl
+          .fromTo('.about-hero-bg-img', { scale: 1.08 }, { scale: 1, duration: 1.35 })
+          .from(
+            '.about-hero-title',
+            {
+              y: 34,
+              opacity: 0,
+              duration: 0.95,
+            },
+            0.16
+          );
+
+        // Hero Scroll-Linked Dimensional Parallax (background & title move at distinct depth rates)
+        gsap.to('.about-hero-bg-plane', {
+          yPercent: 10,
+          scale: 1.04,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#about-hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.5,
+          },
+        });
+
+        gsap.to('.about-hero-center', {
+          yPercent: -22,
+          opacity: 0.35,
+          ease: 'none',
+          scrollTrigger: {
+            trigger: '#about-hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 0.5,
+          },
+        });
+
+        const slideTrigger = (selector: string) => ({
+          trigger: selector,
+          start: 'top 78%',
+          end: 'bottom 8%',
+          toggleActions: 'play none none reset',
+        });
+
+        // SLIDE 2: Our Story — Curtain Photo Wipe + Right Narrative & KPI Rise
+        gsap
+          .timeline({ scrollTrigger: slideTrigger('#our-story'), defaults: { ease: 'power3.out' } })
+          .from('#our-story .about-slide-header', { y: 26, opacity: 0, duration: 0.65 })
+          .fromTo(
+            '#our-story .about-story-media',
+            { clipPath: 'inset(0 100% 0 0 round 18px)', opacity: 0.2 },
+            { clipPath: 'inset(0 0% 0 0 round 18px)', opacity: 1, duration: 0.88 },
+            0.12
+          )
+          .from('#our-story .about-story-lead, #our-story .about-story-copy', { x: 34, opacity: 0, duration: 0.72, stagger: 0.1 }, 0.2)
+          .from('#our-story .about-stat-tile', { y: 24, scale: 0.96, opacity: 0, duration: 0.6, stagger: 0.07 }, 0.34);
+
+        // SLIDE 3: Live Warehouse Video — Scale-In Theater Stage
+        gsap
+          .timeline({ scrollTrigger: slideTrigger('#warehouse-video'), defaults: { ease: 'power3.out' } })
+          .from('#warehouse-video .about-video-topbar > *', { y: 24, opacity: 0, duration: 0.65, stagger: 0.1 })
+          .from('#warehouse-video .about-video-stage', { scale: 0.94, y: 26, opacity: 0, duration: 0.82 }, 0.14)
+          .from('#warehouse-video .about-video-play-btn', { scale: 0.86, opacity: 0, duration: 0.55 }, 0.42);
+
+        // SLIDE 4: Why Choose IFG — Safeer Editorial Header + 3 Staggered Architectural Cards + Image Settle
+        gsap
+          .timeline({ scrollTrigger: slideTrigger('#why-choose'), defaults: { ease: 'power3.out' } })
+          .from('#why-choose .safeer-why-top > *', { y: 26, opacity: 0, duration: 0.72, stagger: 0.1 })
+          .from(
+            '#why-choose .safeer-why-card',
+            { y: 38, opacity: 0, duration: 0.82, stagger: 0.12, clearProps: 'transform,opacity' },
+            0.14
+          )
+          .from(
+            '#why-choose .safeer-why-img',
+            { scale: 1.08, duration: 1.0, stagger: 0.12, ease: 'power2.out', clearProps: 'transform' },
+            0.16
+          );
+
+        // SLIDE 5: Dedicated Mission Section — Route Bar + Field Photo Reveal + 3 Spotlight Mission Pillars
+        gsap
+          .timeline({ scrollTrigger: slideTrigger('#mission'), defaults: { ease: 'power3.out' } })
+          .from('#mission .about-slide-header > span, #mission .about-slide-header > h2', {
+            y: 26,
+            opacity: 0,
+            duration: 0.65,
+            stagger: 0.08,
+          })
+          .from('#mission .about-mv-route-fill', { scaleX: 0, duration: 0.9, ease: 'power2.out' }, 0.14)
+          .fromTo(
+            '#mission .about-mission-photo-card',
+            { clipPath: 'inset(0 100% 0 0 round 22px)', opacity: 0.2 },
+            { clipPath: 'inset(0 0% 0 0 round 22px)', opacity: 1, duration: 0.85 },
+            0.18
+          )
+          .from(
+            '#mission .about-mission-pillar',
+            { x: 56, opacity: 0, duration: 0.66, stagger: 0.12, clearProps: 'transform,opacity' },
+            0.22
+          );
+
+        // SLIDE 6: 7 Milestones Lateral Corridor — Arrival Reveal on Lead Block
+        gsap
+          .timeline({ scrollTrigger: slideTrigger('#our-journey'), defaults: { ease: 'power3.out' } })
+          .from('#our-journey .ifg-rail-lead > *', { y: 24, opacity: 0, duration: 0.65, stagger: 0.08 });
+
+        // SLIDE 7: 5 Core Values — Left Elevated Vision Panel + Right 5 Cards Gliding In From Right
+        gsap
+          .timeline({ scrollTrigger: slideTrigger('#van-hoa'), defaults: { ease: 'power3.out' } })
+          .from('#van-hoa .ifg-values-vision-panel', { y: 24, opacity: 0, duration: 0.72 })
+          .from(
+            '#van-hoa .ifg-val-card',
+            {
+              x: 92,
+              opacity: 0,
+              duration: 0.72,
+              stagger: 0.11,
+              clearProps: 'transform,opacity',
+            },
+            0.14
+          );
+
+        // SLIDE 8: Infinite Horizontal Partner Marquee Banner — Subtle Header Reveal
+        gsap
+          .timeline({ scrollTrigger: slideTrigger('#partners'), defaults: { ease: 'power3.out' } })
+          .from('#partners .ifg-partners-header > *', { y: 20, opacity: 0, duration: 0.6, stagger: 0.08 })
+          .from('#partners .ifg-partner-marquee', { opacity: 0, y: 18, duration: 0.7 }, 0.16);
+
+        // SLIDE 8: FAQ — Support Left + 6 Rows Sequential Cascade
+        gsap
+          .timeline({ scrollTrigger: slideTrigger('#faq'), defaults: { ease: 'power3.out' } })
+          .from('#faq .about-slide-header', { y: 24, opacity: 0, duration: 0.6 })
+          .from('#faq .about-faq-card', { x: -36, opacity: 0, duration: 0.78 }, 0.14)
+          .from('#faq .about-faq-item', { y: 20, opacity: 0, duration: 0.55, stagger: 0.055 }, 0.18);
+
+        // SLIDE 9: Global Network — 3x2 Hub Matrix Wave
+        gsap
+          .timeline({ scrollTrigger: slideTrigger('#explore-markets'), defaults: { ease: 'power3.out' } })
+          .from('#explore-markets .about-slide-header', { y: 24, opacity: 0, duration: 0.6 })
+          .from('#explore-markets .about-hub-card', { y: 30, scale: 0.96, opacity: 0, duration: 0.65, stagger: 0.065 }, 0.14);
+
+        // SLIDE 10: Executive Footer Close
+        gsap
+          .timeline({ scrollTrigger: slideTrigger('#footer-quote'), defaults: { ease: 'power3.out' } })
+          .from('#footer-quote .footer_top-left', { x: -30, opacity: 0, duration: 0.72 })
+          .from('#footer-quote .footer_top-right', { x: 30, opacity: 0, duration: 0.72 }, 0.08)
+          .from('#footer-quote .footer_bottom, #footer-quote .footer_logo-text', { y: 24, opacity: 0, duration: 0.7, stagger: 0.1 }, 0.22);
+
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => ScrollTrigger.refresh());
+        }
+      });
+    },
+    { scope: rootRef, dependencies: [lang] }
+  );
+
   return (
-    <div ref={rootRef} className="safeer-home-root">
+    <div ref={rootRef} className="safeer-home-root about-ifg-page">
+      {/* Right-Edge Presentation Slide Dot Rail (Desktop) */}
+      <nav className="about-slide-rail" aria-label="Slide navigation">
+        {SLIDE_IDS.map((id, idx) => (
+          <button
+            key={id}
+            type="button"
+            ref={(el) => {
+              railDotRefs.current[idx] = el;
+            }}
+            className={`about-rail-dot${idx === 0 ? ' is-active' : ''}`}
+            aria-label={uiMeta.railLabels[idx]}
+            aria-current={idx === 0 ? 'true' : 'false'}
+            onClick={() => scrollToSlide(id)}
+          >
+            <span className="about-rail-tooltip">{uiMeta.railLabels[idx]}</span>
+          </button>
+        ))}
+      </nav>
+
       <div className="page-wrapper">
         <div className="main-wrapper">
           {/* =====================================================================
-              TOP OVERLAID NAVBAR: 100% UNIFIED & CONSISTENT (SAFEER STYLE)
+              TOP OVERLAID NAVBAR (SAFEER STYLE — UNIFIED ACROSS SITE)
           ===================================================================== */}
           <SafeerNavbar />
 
           {/* =====================================================================
-              HERO SECTION: 100% UNIFIED & CONSISTENT (SAFEER STYLE)
-              (3D Rotating ring removed as requested on About page)
+              SLIDE 1: FULL-VIEWPORT MINIMALIST DOCUMENTARY HERO (TITLE ONLY)
           ===================================================================== */}
-          <SafeerHero
-            title={c.hero.title}
-            desc={c.hero.desc}
-            ctaText={c.hero.cta}
-            ctaHref="#our-story"
-            show3DRing={false}
-          />
+          <section id="about-hero" className="about-hero-slide" aria-label={c.hero.title}>
+            {/* Layer 0: Bright Clear-Daylight Minimalist Logistics Terminal Photograph */}
+            <div className="about-hero-bg-plane" aria-hidden="true">
+              <img
+                src="/assets/04-about-us-van-hoa-va-cot-moc/about-hero-ifg-daylight.jpg"
+                alt="Trung tâm kho vận và logistics quốc tế IFG Fulfillment Global"
+                className="about-hero-bg-img"
+                loading="eager"
+              />
+            </div>
 
-          {/* =====================================================================
-              SECTION 2: .section_our-story (Exact Safeer Split Story + Stats Block)
-          ===================================================================== */}
-          <section id="our-story" className="section_our-story">
-            <div className="padding-global">
-              <div className="w-layout-blockcontainer container-large w-container">
-                <div className="story-wrapper">
-                  <div className="story_title-wrapper is-story">
-                    <div className="section-subtitle">
-                      <div className="text-size-regular">{c.ourStory.subtitle}</div>
-                    </div>
-                    <div className="section-title">
-                      <h2 className="display-6xl">{c.ourStory.title}</h2>
-                    </div>
-                  </div>
+            {/* Layer 1: Light Sky-Matched Top Readability Scrim (Zero Darkening on Building) */}
+            <div className="about-hero-scrim" aria-hidden="true" />
 
-                  <div className="black-divider is-story" />
-
-                  <div className="story_content-wrapper">
-                    {/* Left: Featured Image */}
-                    <div className="story_left">
-                      <div className="story_left-image-wrapper">
-                        <img
-                          className="story_left-image"
-                          src="/assets/04-about-us-van-hoa-va-cot-moc/su-kien-gala-tap-the-ifg-viet-nam.jpg"
-                          alt="Tập thể ban lãnh đạo và cán bộ nhân viên IFG Gala"
-                          sizes="100vw"
-                          loading="lazy"
-                        />
-                      </div>
-                    </div>
-
-                    <div className="story_line" />
-
-                    {/* Right: Narrative Details + Key Metric Counters */}
-                    <div className="story_right" style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '24px' }}>
-                      <div className="story_content-details">
-                        <p className="story-text" style={{ fontSize: '18px', lineHeight: 1.6, color: '#334155', marginBottom: '16px' }}>
-                          {c.ourStory.leadText}
-                        </p>
-                        <p className="story-text" style={{ fontSize: '16px', lineHeight: 1.6, color: '#64748b' }}>
-                          {c.ourStory.bodyText}
-                        </p>
-                      </div>
-
-                      <div className="black-divider is-story _02" />
-
-                      <div className="story_stats-block">
-                        {c.ourStory.stats.map((s, idx) => (
-                          <div key={idx} className="story_stats-item" style={{ minWidth: '130px' }}>
-                            <div className="story_stats-number">
-                              <div className="display-5xl text-color-white" style={{ color: '#0A1633', fontWeight: 800 }}>
-                                {s.num}
-                              </div>
-                            </div>
-                            <div className="story_stats-item-text">
-                              <p className="text-size-regular text-color-secondary" style={{ fontSize: '13px', lineHeight: 1.4 }}>
-                                {s.label}
-                              </p>
-                            </div>
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-                </div>
+            {/* Layer 2: Sole Monumental Hero Title anchored in open sky negative space */}
+            <div className="about-hero-inner">
+              <div className="about-hero-center">
+                <h1 className="about-hero-title">{c.hero.title}</h1>
               </div>
             </div>
           </section>
 
           {/* =====================================================================
-              SECTION 3: .section_about-video (Exact Safeer Cinematic Lightbox Video)
+              SLIDE 2: OUR STORY (1 WINDOW VIEW — SPLIT PHOTO + NARRATIVE + KPI)
           ===================================================================== */}
-          <div className="section_about-video" style={{ marginTop: '72px' }}>
-            <div className="padding-global">
-              <div className="w-layout-blockcontainer container-large w-container">
-                <div className="about_video-wrapper" style={{ position: 'relative', borderRadius: '24px', overflow: 'hidden' }}>
-                  <div
-                    onClick={() => setVideoModalOpen(true)}
-                    className="about-video_lightbox"
-                    style={{ cursor: 'pointer', display: 'block', position: 'relative' }}
-                    role="button"
-                    tabIndex={0}
-                  >
-                    <img
-                      src="/assets/02-dich-vu-fulfillment-kho-van/van-hanh-dong-goi-kho-quoc-te.jpg"
-                      loading="lazy"
-                      alt="Quy trình đóng gói và vận hành kho thông minh IFG"
-                      className="about-video_image"
-                      style={{ width: '100%', height: '520px', objectFit: 'cover' }}
-                    />
-
-                    <div className="about-video_icon-wrapper">
-                      <div className="about-video-icon">
-                        <div className="play-icon w-embed">
-                          <SafeerPlayIcon />
-                        </div>
-                      </div>
-                    </div>
-
-                    <div
-                      style={{
-                        position: 'absolute',
-                        bottom: '28px',
-                        left: '28px',
-                        zIndex: 2,
-                        background: 'rgba(15, 10, 1, 0.72)',
-                        backdropFilter: 'blur(12px)',
-                        padding: '14px 24px',
-                        borderRadius: '999px',
-                        border: '1px solid rgba(255, 255, 255, 0.2)',
-                        color: '#fff',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '12px',
-                      }}
-                    >
-                      <span
-                        style={{
-                          width: '10px',
-                          height: '10px',
-                          borderRadius: '50%',
-                          backgroundColor: '#E73F32',
-                          boxShadow: '0 0 12px #E73F32',
-                          display: 'inline-block',
-                        }}
-                      />
-                      <span style={{ fontSize: '13px', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase' }}>
-                        {c.video.badge}
-                      </span>
-                    </div>
-
-                    <div className="black-overlay is-brand-video" />
-                  </div>
-                </div>
+          <section id="our-story" className="about-slide about-slide--light">
+            <div className="about-slide-inner">
+              <div className="about-slide-header">
+                <span className="about-kicker">{c.ourStory.subtitle}</span>
+                <h2 className="about-slide-title">{c.ourStory.title}</h2>
               </div>
-            </div>
-          </div>
 
-          {/* =====================================================================
-              SECTION 4: .section_why-choose (Exact Safeer 3-Card Commitment Bento)
-          ===================================================================== */}
-          <section className="section_why-choose" style={{ marginTop: '96px' }}>
-            <div className="padding-global">
-              <div className="w-layout-blockcontainer container-medium w-container">
-                <div className="why-choose_wrapper">
-                  <div className="section-title_wrapper is-why-choose">
-                    <div className="section-subtitle">
-                      <div className="text-size-regular">{c.whyChoose.subtitle}</div>
-                    </div>
-                    <div className="section-title is-why-choose">
-                      <h2 className="display-6xl">{c.whyChoose.title}</h2>
-                    </div>
-                  </div>
-
-                  <div className="wc-cards_wrapper">
-                    {/* Large Left Card: 01 */}
-                    <div className="wc-cards_col _01">
-                      <div className="wc-card _01" style={{ height: '512px', position: 'relative', borderRadius: '24px', overflow: 'hidden' }}>
-                        <div className="wc-card_image-wrapper _01" style={{ width: '100%', height: '100%' }}>
-                          <img
-                            src="/assets/02-dich-vu-fulfillment-kho-van/doi-ngu-nhan-su-kho-ban-dia-ifg.jpg"
-                            loading="lazy"
-                            alt="Đội ngũ nhân sự kho bản địa IFG"
-                            className="wc-card_image is-01"
-                            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                          />
-                          <div className="black-overlay is-wc-card is-01" style={{ opacity: 0.7 }} />
-                          <div className="wc-card_content" style={{ position: 'absolute', bottom: '32px', left: '32px', right: '32px', zIndex: 2 }}>
-                            <div className="wc-card_number">
-                              <div className="text-size-regular text-color-white" style={{ fontSize: '18px', fontWeight: 700, color: '#E73F32' }}>
-                                {c.whyChoose.card1.num}
-                              </div>
-                            </div>
-                            <div className="wc-card_details" style={{ marginTop: '12px' }}>
-                              <div className="wc-card_title">
-                                <div className="display-2xl text-color-white" style={{ fontSize: '26px', fontWeight: 800 }}>
-                                  {c.whyChoose.card1.title}
-                                </div>
-                              </div>
-                              <div className="wc-card_desc" style={{ marginTop: '10px' }}>
-                                <p className="text-size-regular text-color-white" style={{ fontSize: '15px', lineHeight: 1.6, opacity: 0.9 }}>
-                                  {c.whyChoose.card1.desc}
-                                </p>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Right Stacked 2 Cards: 02 & 03 */}
-                    <div className="wc-cards_col _02">
-                      {/* Card 02 */}
-                      <div className="wc-card _02" style={{ flex: 1, position: 'relative', borderRadius: '20px', overflow: 'hidden' }}>
-                        <div className="wc-card_image-wrapper" style={{ width: '100%', height: '100%' }}>
-                          <img
-                            src="/assets/03-dich-vu-van-chuyen-va-nguyen-lieu/xe-tai-jnt-boc-xep-hang-ifg.jpg"
-                            loading="lazy"
-                            alt="Xe tải bốc xếp hàng hóa IFG"
-                            className="wc-card_image"
-                            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                          />
-                          <div className="black-overlay is-wc-card" style={{ opacity: 0.75 }} />
-                          <div className="wc-card_content" style={{ position: 'absolute', bottom: '24px', left: '24px', right: '24px', zIndex: 2 }}>
-                            <div className="wc-card_number">
-                              <div className="text-size-regular text-color-white" style={{ fontSize: '16px', fontWeight: 700, color: '#E73F32' }}>
-                                {c.whyChoose.card2.num}
-                              </div>
-                            </div>
-                            <div className="wc-card_details" style={{ marginTop: '8px' }}>
-                              <div className="wc-card_title">
-                                <div className="display-2xl text-color-white" style={{ fontSize: '20px', fontWeight: 800 }}>
-                                  {c.whyChoose.card2.title}
-                                </div>
-                              </div>
-                              <div className="wc-card_desc" style={{ marginTop: '6px' }}>
-                                <p className="text-size-regular text-color-white" style={{ fontSize: '14px', lineHeight: 1.5, opacity: 0.9 }}>
-                                  {c.whyChoose.card2.desc}
-                                </p>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Card 03 */}
-                      <div className="wc-card _02" style={{ flex: 1, position: 'relative', borderRadius: '20px', overflow: 'hidden' }}>
-                        <div className="wc-card_image-wrapper" style={{ width: '100%', height: '100%' }}>
-                          <img
-                            src="/assets/04-about-us-van-hoa-va-cot-moc/doi-ngu-ban-dia-pakistan-nam-a.jpg"
-                            loading="lazy"
-                            alt="Đội ngũ nhân sự bản địa Pakistan Nam Á IFG"
-                            className="wc-card_image"
-                            style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                          />
-                          <div className="black-overlay is-wc-card" style={{ opacity: 0.75 }} />
-                          <div className="wc-card_content" style={{ position: 'absolute', bottom: '24px', left: '24px', right: '24px', zIndex: 2 }}>
-                            <div className="wc-card_number">
-                              <div className="text-size-regular text-color-white" style={{ fontSize: '16px', fontWeight: 700, color: '#E73F32' }}>
-                                {c.whyChoose.card3.num}
-                              </div>
-                            </div>
-                            <div className="wc-card_details" style={{ marginTop: '8px' }}>
-                              <div className="wc-card_title">
-                                <div className="display-2xl text-color-white" style={{ fontSize: '20px', fontWeight: 800 }}>
-                                  {c.whyChoose.card3.title}
-                                </div>
-                              </div>
-                              <div className="wc-card_desc" style={{ marginTop: '6px' }}>
-                                <p className="text-size-regular text-color-white" style={{ fontSize: '14px', lineHeight: 1.5, opacity: 0.9 }}>
-                                  {c.whyChoose.card3.desc}
-                                </p>
-                              </div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
+              <div className="about-story-grid">
+                <div className="about-story-media">
+                  <img
+                    src="/assets/04-about-us-van-hoa-va-cot-moc/su-kien-gala-tap-the-ifg-viet-nam.jpg"
+                    alt="Tập thể ban lãnh đạo và cán bộ nhân viên IFG Gala"
+                    loading="lazy"
+                  />
+                  <div className="about-story-caption">{uiMeta.storyCaption}</div>
                 </div>
-              </div>
-            </div>
-          </section>
 
-          {/* =====================================================================
-              SECTION 5: .section_our-journey (Exact Safeer Journey: Left Mission/Vision + Right 7 Milestones)
-          ===================================================================== */}
-          <section className="section_our-journey" style={{ marginTop: '96px' }}>
-            <div className="padding-global">
-              <div className="w-layout-blockcontainer container-large w-container">
-                <div className="our-journey_wrapper" style={{ alignItems: 'flex-start' }}>
-                  {/* Left Column: Featured Image & Mission / Vision Box */}
-                  <div className="journey_featured" style={{ flex: '0 0 380px', position: 'sticky', top: '100px' }}>
-                    <div className="journey_featured-image-wrapper" style={{ borderRadius: '24px', overflow: 'hidden' }}>
-                      <img
-                        className="journey_featured-image"
-                        src="/assets/04-about-us-van-hoa-va-cot-moc/tap-the-ifg-cua-khau-quoc-te-lao-cai.jpg"
-                        alt="Tập thể IFG tại Cửa khẩu Quốc tế Lào Cai - Hà Khẩu"
-                        sizes="100vw"
-                        loading="lazy"
-                        style={{ width: '100%', height: '320px', objectFit: 'cover' }}
-                      />
-                    </div>
-
-                    <div style={{ marginTop: '24px', display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                      <div
-                        style={{
-                          backgroundColor: '#0f0a01',
-                          padding: '24px',
-                          borderRadius: '20px',
-                          color: '#fff',
-                          border: '1px solid rgba(255,255,255,0.12)',
-                        }}
-                      >
-                        <div style={{ color: '#E73F32', fontSize: '13px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                          MISSION
-                        </div>
-                        <h3 style={{ fontSize: '18px', fontWeight: 800, marginTop: '6px', color: '#fff' }}>
-                          {c.journey.missionTitle}
-                        </h3>
-                        <p style={{ fontSize: '14px', lineHeight: 1.6, color: '#94a3b8', marginTop: '8px' }}>
-                          {c.journey.missionDesc}
-                        </p>
-                      </div>
-
-                      <div
-                        style={{
-                          backgroundColor: '#0f0a01',
-                          padding: '24px',
-                          borderRadius: '20px',
-                          color: '#fff',
-                          border: '1px solid rgba(255,255,255,0.12)',
-                        }}
-                      >
-                        <div style={{ color: '#0537C6', fontSize: '13px', fontWeight: 800, textTransform: 'uppercase', letterSpacing: '0.1em' }}>
-                          VISION
-                        </div>
-                        <h3 style={{ fontSize: '18px', fontWeight: 800, marginTop: '6px', color: '#fff' }}>
-                          {c.journey.visionTitle}
-                        </h3>
-                        <p style={{ fontSize: '14px', lineHeight: 1.6, color: '#94a3b8', marginTop: '8px' }}>
-                          {c.journey.visionDesc}
-                        </p>
-                      </div>
-                    </div>
+                <div className="about-story-body">
+                  <div>
+                    <p className="about-story-lead">{c.ourStory.leadText}</p>
+                    <p className="about-story-copy">{c.ourStory.bodyText}</p>
                   </div>
 
-                  {/* Right Column: Title + 7 Historic Expansion Milestones */}
-                  <div className="journey_content-wrapper" style={{ flex: 1 }}>
-                    <div className="section-title_wrapper">
-                      <div className="section-subtitle">
-                        <div className="text-size-regular">{c.journey.subtitle}</div>
+                  <div className="about-story-divider" />
+
+                  <div className="about-story-stats">
+                    {c.ourStory.stats.map((s, idx) => (
+                      <div key={idx} className="about-stat-tile">
+                        <div className="about-stat-num">{s.num}</div>
+                        <div className="about-stat-lbl">{s.label}</div>
                       </div>
-                      <div className="section-title">
-                        <h2 className="display-6xl">{c.journey.title}</h2>
-                      </div>
-                    </div>
-
-                    <div className="black-divider is-journey" style={{ margin: '24px 0 36px 0' }} />
-
-                    {/* Timeline Cards Container */}
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
-                      {c.journey.milestones.map((m, idx) => (
-                        <div
-                          key={idx}
-                          className="timeline-card"
-                          style={{
-                            display: 'flex',
-                            gap: '24px',
-                            backgroundColor: '#ffffff',
-                            borderRadius: '20px',
-                            padding: '24px',
-                            border: '1px solid #e2e8f0',
-                            boxShadow: '0 4px 20px rgba(0,0,0,0.04)',
-                            transition: 'transform 0.25s ease, box-shadow 0.25s ease',
-                          }}
-                          onMouseEnter={(e) => {
-                            e.currentTarget.style.transform = 'translateY(-4px)';
-                            e.currentTarget.style.boxShadow = '0 12px 30px rgba(0,0,0,0.08)';
-                          }}
-                          onMouseLeave={(e) => {
-                            e.currentTarget.style.transform = 'translateY(0)';
-                            e.currentTarget.style.boxShadow = '0 4px 20px rgba(0,0,0,0.04)';
-                          }}
-                        >
-                          <div style={{ flex: '0 0 160px', height: '120px', borderRadius: '14px', overflow: 'hidden' }}>
-                            <img
-                              src={m.img}
-                              alt={m.market}
-                              style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                              loading="lazy"
-                            />
-                          </div>
-
-                          <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'center' }}>
-                            <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                              <span
-                                style={{
-                                  backgroundColor: '#0f0a01',
-                                  color: '#fff',
-                                  fontSize: '12px',
-                                  fontWeight: 800,
-                                  padding: '4px 10px',
-                                  borderRadius: '999px',
-                                }}
-                              >
-                                {m.year}
-                              </span>
-                              <span style={{ color: '#E73F32', fontWeight: 800, fontSize: '14px', letterSpacing: '0.04em' }}>
-                                {m.market}
-                              </span>
-                            </div>
-                            <p style={{ marginTop: '10px', fontSize: '15px', lineHeight: 1.6, color: '#334155' }}>
-                              {m.desc}
-                            </p>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* =====================================================================
-              SECTION 6: .section_culture (Pinned Split Vision & 5 Core Values — ScrollCraft)
-          ===================================================================== */}
-          <section
-            id="van-hoa"
-            ref={cultureActRef}
-            className="section_culture ifg-tw-pin-act"
-            aria-label={c.culture.heading}
-          >
-            <div className="ifg-tw-culture-stage">
-              <div className="ifg-tw-grain" aria-hidden="true" />
-              <div className="ifg-tw-culture-grid">
-                <div className="ifg-tw-vision-panel">
-                  <h2 className="ifg-tw-display">{c.culture.heading}</h2>
-                  <p className="ifg-tw-vision-quote">{c.culture.visionLead}</p>
-                  <p className="ifg-tw-vision-quote">{c.culture.visionSub}</p>
-                  <div className="ifg-tw-val-index" role="group" aria-label={c.culture.heading}>
-                    {c.culture.chips.map((label, idx) => (
-                      <button
-                        key={idx}
-                        type="button"
-                        ref={(el) => {
-                          valChipRefs.current[idx] = el;
-                        }}
-                        className={`ifg-tw-val-chip${idx === 0 ? ' is-active' : ''}`}
-                        aria-pressed={idx === 0 ? 'true' : 'false'}
-                        onClick={() => handleSelectValueChip(idx)}
-                      >
-                        {label}
-                      </button>
                     ))}
                   </div>
                 </div>
+              </div>
+            </div>
+          </section>
 
-                <div className="ifg-tw-cue-deck">
-                  {c.culture.values.map((v, idx) => (
-                    <article
-                      key={v.num}
-                      ref={(el) => {
-                        cueCardRefs.current[idx] = el;
-                      }}
-                      className="ifg-tw-value-card"
+          {/* =====================================================================
+              SLIDE 3: LIVE WAREHOUSE OPERATIONS VIDEO STAGE (1 WINDOW VIEW)
+          ===================================================================== */}
+          <section id="warehouse-video" className="about-slide about-slide--dark">
+            <div className="about-slide-inner">
+              <div className="about-video-topbar">
+                <h2 className="about-slide-title" style={{ maxWidth: '24ch' }}>
+                  {c.video.title}
+                </h2>
+                <div className="about-video-pill">
+                  <span
+                    style={{
+                      width: '8px',
+                      height: '8px',
+                      borderRadius: '50%',
+                      backgroundColor: '#E73F32',
+                      display: 'inline-block',
+                    }}
+                    aria-hidden="true"
+                  />
+                  <span>{c.video.badge}</span>
+                </div>
+              </div>
+
+              <div
+                onClick={() => setVideoModalOpen(true)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setVideoModalOpen(true);
+                  }
+                }}
+                className="about-video-stage"
+                role="button"
+                tabIndex={0}
+                aria-label={c.video.ctaPlay}
+              >
+                <img
+                  src="/assets/02-dich-vu-fulfillment-kho-van/van-hanh-dong-goi-kho-quoc-te.jpg"
+                  loading="lazy"
+                  alt="Quy trình đóng gói và vận hành kho thông minh IFG"
+                />
+                <div className="about-video-scrim" aria-hidden="true" />
+
+                <div className="about-video-play-btn" aria-hidden="true">
+                  <Play size={26} fill="currentColor" style={{ marginLeft: '3px' }} />
+                </div>
+
+                <div className="about-video-bottombar">
+                  <div className="about-video-cta-label">
+                    <span
                       style={{
-                        opacity: idx === 0 ? 1 : 0,
-                        pointerEvents: idx === 0 ? 'auto' : 'none',
+                        width: '8px',
+                        height: '8px',
+                        borderRadius: '50%',
+                        backgroundColor: '#E73F32',
+                        display: 'inline-block',
                       }}
+                      aria-hidden="true"
+                    />
+                    <span>{c.video.ctaPlay}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* =====================================================================
+              SLIDE 4: WHY CHOOSE IFG — SAFEER 3-COLUMN ARCHITECTURAL COMMITMENT CARDS
+          ===================================================================== */}
+          <section id="why-choose" className="about-slide about-slide--safeer-why" aria-label={c.whyChoose.title}>
+            <div className="about-slide-inner">
+              {/* Safeer Top Header Row: Left Subtitle + Display Title | Right Pill CTA */}
+              <div className="safeer-why-top">
+                <div className="safeer-why-heading-wrap">
+                  <div className="safeer-why-subtitle">{c.whyChoose.subtitle}</div>
+                  <h2 className="safeer-why-title">{c.whyChoose.title}</h2>
+                </div>
+
+                <a href="#footer-quote" className="button-primary safeer-why-cta w-inline-block">
+                  <div className="button-primary_text-block">
+                    <div className="button-primary_text">{c.nav.bookNow}</div>
+                  </div>
+                  <div className="button-primary_icon-block">
+                    <div className="button-primary_icon w-embed">
+                      <SafeerDiagonalArrow />
+                    </div>
+                  </div>
+                </a>
+              </div>
+
+              {/* Safeer 3-Column Architectural Grid (Light — Obsidian Dark — Light) */}
+              <div className="safeer-why-grid">
+                {[
+                  {
+                    card: c.whyChoose.card1,
+                    img: '/assets/02-dich-vu-fulfillment-kho-van/doi-ngu-nhan-su-kho-ban-dia-ifg.jpg',
+                    alt: 'Đội ngũ nhân sự kho bản địa IFG',
+                    pos: 'center 22%',
+                    dark: false,
+                    spec:
+                      lang === 'en'
+                        ? { label: 'Security Standard', val: '100% NDA Protected' }
+                        : lang === 'zh'
+                        ? { label: '保密合规标准', val: '100% 严密保护' }
+                        : { label: 'Tiêu chuẩn bảo mật', val: '100% Cam Kết NDA' },
+                  },
+                  {
+                    card: c.whyChoose.card2,
+                    img: '/assets/03-dich-vu-van-chuyen-va-nguyen-lieu/xe-tai-jnt-boc-xep-hang-ifg.jpg',
+                    alt: 'Xe tải bốc xếp hàng hóa IFG',
+                    pos: 'center 46%',
+                    dark: true,
+                    spec:
+                      lang === 'en'
+                        ? { label: 'COD Settlement', val: 'Every Wed & Fri' }
+                        : lang === 'zh'
+                        ? { label: 'COD 回款周期', val: '每周三 & 周五固定' }
+                        : { label: 'Chu kỳ đối soát COD', val: 'Thứ 4 & Thứ 6 Cố Định' },
+                  },
+                  {
+                    card: c.whyChoose.card3,
+                    img: '/assets/04-about-us-van-hoa-va-cot-moc/doi-ngu-ban-dia-pakistan-nam-a.jpg',
+                    alt: 'Đội ngũ nhân sự bản địa Pakistan Nam Á IFG',
+                    pos: 'center 22%',
+                    dark: false,
+                    spec:
+                      lang === 'en'
+                        ? { label: 'Local Operations', val: '10+ Native Markets' }
+                        : lang === 'zh'
+                        ? { label: '本土运营团队', val: '覆盖 10+ 国家节点' }
+                        : { label: 'Mạng lưới vận hành', val: 'Nhân Sự Bản Địa 10+ Quốc Gia' },
+                  },
+                ].map((item, idx) => (
+                  <article
+                    key={idx}
+                    className={`safeer-why-card${item.dark ? ' is-dark' : ''}`}
+                  >
+                    <div className="safeer-why-card-top">
+                      <span className="safeer-why-num">{item.card.num}</span>
+                    </div>
+
+                    <div className="safeer-why-media">
+                      <img
+                        src={item.img}
+                        loading="lazy"
+                        alt={item.alt}
+                        className="safeer-why-img"
+                        style={{ objectPosition: item.pos }}
+                      />
+                    </div>
+
+                    <div className="safeer-why-body">
+                      <h3 className="safeer-why-card-title">{item.card.title}</h3>
+                      <p className="safeer-why-card-desc">{item.card.desc}</p>
+                    </div>
+
+                    <div className="safeer-why-spec">
+                      <span className="safeer-why-spec-label">{item.spec.label}</span>
+                      <span className="safeer-why-spec-val">{item.spec.val}</span>
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* =====================================================================
+              SLIDE 5: DEDICATED MISSION SECTION (1 WINDOW VIEW)
+          ===================================================================== */}
+          <section id="mission" className="about-slide about-slide--light" aria-label={uiMeta.missionTitle}>
+            <div className="about-slide-inner">
+              <div className="about-slide-header">
+                <span className="about-kicker">{uiMeta.missionKicker}</span>
+                <h2 className="about-slide-title">{uiMeta.missionTitle}</h2>
+                <div className="about-mv-route-bar" aria-hidden="true">
+                  <div className="about-mv-route-fill" />
+                </div>
+              </div>
+
+              <div className="about-mission-stage">
+                {/* Left Column: Authentic IFG Field Showcase Photograph */}
+                <div className="about-mission-photo-card">
+                  <img
+                    src="/assets/04-about-us-van-hoa-va-cot-moc/tap-the-ifg-cua-khau-quoc-te-lao-cai.jpg"
+                    alt="Tập thể IFG tại Cửa khẩu Quốc tế Lào Cai - Hà Khẩu"
+                    loading="lazy"
+                  />
+                  <div className="about-mission-photo-caption">{uiMeta.missionPhotoTag}</div>
+                </div>
+
+                {/* Right Column: 3 Interactive Spotlight Mission Pillars */}
+                <div className="about-mission-pillars">
+                  {uiMeta.missionPillars.map((pillar, idx) => (
+                    <article
+                      key={idx}
+                      className="about-mission-pillar"
+                      onMouseMove={handlePillarSpotlight}
                     >
-                      <div className="ifg-tw-value-num">
-                        {c.culture.valPrefix} {v.num}
+                      <div className="about-mission-pillar-body">
+                        <div className="about-mission-pillar-num">0{idx + 1}</div>
+                        <p className="about-mission-pillar-text">{pillar}</p>
                       </div>
-                      <h3>{v.name}</h3>
-                      <p>{v.text}</p>
                     </article>
                   ))}
                 </div>
@@ -1566,326 +1711,100 @@ export const AboutUsPage: React.FC = () => {
           </section>
 
           {/* =====================================================================
-              SECTION 7: .section_testimonial (Exact Safeer Testimonials + Carrier Partners)
+              SLIDE 6: 7 HISTORIC MILESTONES — PINNED LATERAL CORRIDOR RAIL
+              (Applies ladipage 6-step fulfillment workflow layout & scroll-pan motion in IFG style)
           ===================================================================== */}
-          <section className="section_testimonial" style={{ marginTop: '96px' }}>
-            <div className="padding-global">
-              <div className="w-layout-blockcontainer container-medium w-container">
-                <div className="testimonial_wrapper">
-                  <div className="section-title_wrapper is-testimonial">
-                    <div className="section-subtitle">
-                      <div className="text-size-regular">{c.testimonials.subtitle}</div>
-                    </div>
-                    <div className="section-title is-testimonial">
-                      <h2 className="display-6xl">{c.testimonials.title}</h2>
-                    </div>
-                  </div>
-
-                  <div className="testimonail_content-wrapper" style={{ marginTop: '48px' }}>
-                    {/* Left Column: Featured Image with Trust Stats & Avatars */}
-                    <div className="testimonial_left" style={{ flex: '0 0 380px' }}>
-                      <div className="testimonail_featured-image-wrapper" style={{ position: 'relative', borderRadius: '24px', overflow: 'hidden', height: '440px' }}>
-                        <img
-                          loading="lazy"
-                          src="/assets/02-dich-vu-fulfillment-kho-van/kho-thong-minh-a-warehouse-hero.jpg"
-                          alt="Kho thông minh IFG Fulfillment"
-                          className="testimonial_featured-image"
-                          style={{ width: '100%', height: '100%', objectFit: 'cover' }}
-                        />
-                        <div className="black-overlay is-testimonial" style={{ opacity: 0.65 }} />
-
-                        <div style={{ position: 'absolute', bottom: '32px', left: '28px', right: '28px', zIndex: 2 }}>
-                          <div style={{ display: 'flex', alignItems: 'center', gap: '-8px', marginBottom: '16px' }}>
-                            {c.testimonials.cases.map((cs, idx) => (
-                              <img
-                                key={idx}
-                                src={cs.avatar}
-                                alt={cs.author}
-                                style={{
-                                  width: '42px',
-                                  height: '42px',
-                                  borderRadius: '50%',
-                                  border: '2px solid #fff',
-                                  marginLeft: idx > 0 ? '-10px' : 0,
-                                  objectFit: 'cover',
-                                }}
-                              />
-                            ))}
-                          </div>
-
-                          <div style={{ fontSize: '36px', fontWeight: 800, color: '#fff', lineHeight: 1 }}>
-                            {c.testimonials.satStat}
-                          </div>
-                          <div style={{ fontSize: '14px', color: '#e2e8f0', marginTop: '6px' }}>
-                            {c.testimonials.satLabel}
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-
-                    {/* Right Column: Interactive Testimonial Cards */}
-                    <div className="testimonial_right" style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
-                      {/* Active Testimonial Card */}
-                      <div
-                        style={{
-                          backgroundColor: '#ffffff',
-                          borderRadius: '24px',
-                          padding: '36px',
-                          border: '1px solid #e2e8f0',
-                          boxShadow: '0 10px 30px rgba(0,0,0,0.05)',
-                        }}
-                      >
-                        <div style={{ display: 'flex', gap: '4px', marginBottom: '20px' }}>
-                          {[...Array(5)].map((_, i) => (
-                            <SafeerStarIcon key={i} />
-                          ))}
-                        </div>
-
-                        <p style={{ fontSize: '18px', lineHeight: 1.6, color: '#1e293b', fontStyle: 'italic' }}>
-                          "{c.testimonials.cases[activeTestimonialIdx].quote}"
-                        </p>
-
-                        <div style={{ marginTop: '28px', display: 'flex', alignItems: 'center', gap: '16px' }}>
-                          <img
-                            src={c.testimonials.cases[activeTestimonialIdx].avatar}
-                            alt={c.testimonials.cases[activeTestimonialIdx].author}
-                            style={{ width: '56px', height: '56px', borderRadius: '50%', objectFit: 'cover' }}
-                          />
-                          <div>
-                            <div style={{ fontSize: '18px', fontWeight: 800, color: '#0A1633' }}>
-                              {c.testimonials.cases[activeTestimonialIdx].author}
-                            </div>
-                            <div style={{ fontSize: '13px', fontWeight: 700, color: '#E73F32', letterSpacing: '0.04em' }}>
-                              {c.testimonials.cases[activeTestimonialIdx].role}
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Client Selector Buttons */}
-                      <div style={{ display: 'flex', gap: '10px', marginTop: '24px', flexWrap: 'wrap' }}>
-                        {c.testimonials.cases.map((cs, idx) => (
-                          <button
-                            key={idx}
-                            type="button"
-                            onClick={() => setActiveTestimonialIdx(idx)}
-                            style={{
-                              padding: '8px 16px',
-                              borderRadius: '999px',
-                              border: '1px solid',
-                              borderColor: activeTestimonialIdx === idx ? '#0A1633' : '#e2e8f0',
-                              backgroundColor: activeTestimonialIdx === idx ? '#0A1633' : '#ffffff',
-                              color: activeTestimonialIdx === idx ? '#ffffff' : '#475569',
-                              fontSize: '13px',
-                              fontWeight: 700,
-                              cursor: 'pointer',
-                              transition: 'all 0.2s ease',
-                            }}
-                          >
-                            {cs.author}
-                          </button>
-                        ))}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Strategic Carrier Partners Strip */}
-                  <div
-                    style={{
-                      marginTop: '60px',
-                      padding: '32px',
-                      backgroundColor: '#f8fafc',
-                      borderRadius: '20px',
-                      border: '1px solid #e2e8f0',
-                      display: 'flex',
-                      flexWrap: 'wrap',
-                      alignItems: 'center',
-                      justifyContent: 'space-around',
-                      gap: '28px',
-                    }}
-                  >
-                    <img src="/assets/01-logo-va-doi-tac/jnt.webp" alt="J&T Express" style={{ height: '36px', width: 'auto', filter: 'grayscale(20%)' }} />
-                    <img src="/assets/01-logo-va-doi-tac/flash.webp" alt="Flash Express" style={{ height: '32px', width: 'auto', filter: 'grayscale(20%)' }} />
-                    <img src="/assets/01-logo-va-doi-tac/ninja.webp" alt="Ninja Van" style={{ height: '34px', width: 'auto', filter: 'grayscale(20%)' }} />
-                    <img src="/assets/01-logo-va-doi-tac/royal.png" alt="Royal Mail / Royal Express" style={{ height: '36px', width: 'auto' }} />
-                    <img src="/assets/01-logo-va-doi-tac/qicheng.svg" alt="Qicheng Yuntong Logistics" style={{ height: '32px', width: 'auto' }} />
-                  </div>
-                </div>
+          <section
+            id="our-journey"
+            ref={panActRef}
+            className="ifg-pan-act"
+            aria-label={uiMeta.milestonesTitle}
+          >
+            <div ref={panStageRef} className="ifg-pan-stage">
+              {/* Subtle Monochrome Tone-on-Tone World Map Backdrop */}
+              <div ref={panMapRef} className="ifg-pan-map-bg" aria-hidden="true">
+                <img
+                  src="/assets/04-about-us-van-hoa-va-cot-moc/world-map-minimal.png"
+                  alt=""
+                  className="ifg-pan-map-img"
+                  loading="lazy"
+                />
               </div>
-            </div>
-          </section>
 
-          {/* =====================================================================
-              SECTION 8: .section_faq (Exact Safeer FAQ Accordion)
-          ===================================================================== */}
-          <section className="section_faq" style={{ marginTop: '96px' }}>
-            <div className="padding-global">
-              <div className="w-layout-blockcontainer container-large w-container">
-                <div className="faq_wrapper">
-                  <div className="section-title_wrapper is-faq">
-                    <div className="section-subtitle">
-                      <div className="text-size-regular">{c.faq.subtitle}</div>
-                    </div>
-                    <div className="section-title">
-                      <h2 className="display-6xl">{c.faq.title}</h2>
-                    </div>
-                  </div>
-
-                  <div className="faq-content_wrapper" style={{ marginTop: '48px' }}>
-                    {/* Left Question Card */}
-                    <div className="faq_left" style={{ flex: '0 0 340px' }}>
-                      <div
-                        className="faq_featured-card"
-                        style={{
-                          backgroundColor: '#0f0a01',
-                          color: '#fff',
-                          borderRadius: '24px',
-                          padding: '36px',
-                          display: 'flex',
-                          flexDirection: 'column',
-                          gap: '16px',
-                        }}
-                      >
-                        <div style={{ color: '#E73F32' }}>
-                          <QuestionMarkIcon />
-                        </div>
-                        <div className="display-2xl" style={{ fontSize: '22px', fontWeight: 800 }}>
-                          {c.faq.leftCardTitle}
-                        </div>
-                        <p style={{ fontSize: '14px', lineHeight: 1.6, color: '#94a3b8' }}>
-                          {c.faq.leftCardDesc}
-                        </p>
-                        <a
-                          href="#footer-quote"
-                          className="button-primary w-inline-block"
-                          style={{ marginTop: '12px', display: 'inline-flex' }}
-                        >
-                          <div className="button-primary_text-block">
-                            <div className="button-primary_text">{c.faq.leftCardBtn}</div>
-                          </div>
-                          <div className="button-primary_icon-block">
-                            <div className="button-primary_icon w-embed">
-                              <SafeerDiagonalArrow />
-                            </div>
-                          </div>
-                        </a>
-                      </div>
-                    </div>
-
-                    {/* Right Accordion Items */}
-                    <div className="faq_right" style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: '16px' }}>
-                      {c.faq.items.map((item, idx) => {
-                        const isOpen = openFaqIndex === idx;
-                        return (
-                          <div
-                            key={idx}
-                            className="faq_accordion"
-                            style={{
-                              backgroundColor: '#ffffff',
-                              borderRadius: '16px',
-                              border: '1px solid #e2e8f0',
-                              padding: '20px 24px',
-                              cursor: 'pointer',
-                              transition: 'all 0.2s ease',
-                            }}
-                            onClick={() => toggleFaq(idx)}
-                          >
-                            <div
-                              style={{
-                                display: 'flex',
-                                justifyContent: 'space-between',
-                                alignItems: 'center',
-                                gap: '16px',
-                              }}
-                            >
-                              <div style={{ fontSize: '17px', fontWeight: 700, color: '#0A1633' }}>
-                                {item.q}
-                              </div>
-                              <div
-                                style={{
-                                  width: '28px',
-                                  height: '28px',
-                                  borderRadius: '50%',
-                                  backgroundColor: isOpen ? '#0A1633' : '#f1f5f9',
-                                  color: isOpen ? '#ffffff' : '#0A1633',
-                                  display: 'flex',
-                                  alignItems: 'center',
-                                  justifyContent: 'center',
-                                  fontSize: '18px',
-                                  fontWeight: 600,
-                                  flexShrink: 0,
-                                  transition: 'all 0.2s ease',
-                                }}
-                              >
-                                {isOpen ? '−' : '+'}
-                              </div>
-                            </div>
-
-                            {isOpen && (
-                              <div style={{ marginTop: '14px', paddingTop: '14px', borderTop: '1px solid #f1f5f9' }}>
-                                <p style={{ fontSize: '15px', lineHeight: 1.6, color: '#475569' }}>
-                                  {item.a}
-                                </p>
-                              </div>
-                            )}
-                          </div>
-                        );
-                      })}
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-
-          {/* =====================================================================
-              SECTION 9: .section_network (150% EXPANSION: International Hubs Grid)
-          ===================================================================== */}
-          <section id="explore-markets" className="section_network" style={{ marginTop: '96px', padding: '80px 0', backgroundColor: '#f8fafc' }}>
-            <span id="network-hubs" style={{ position: 'relative', top: '-80px' }} />
-            <div className="padding-global">
-              <div className="w-layout-blockcontainer container-large w-container">
-                <div className="section-title_wrapper" style={{ textAlign: 'center', maxWidth: '750px', margin: '0 auto 48px auto' }}>
-                  <div className="section-subtitle">
-                    <div className="text-size-regular">{c.network.subtitle}</div>
-                  </div>
-                  <div className="section-title" style={{ marginTop: '10px' }}>
-                    <h2 className="display-6xl">{c.network.title}</h2>
-                  </div>
+              {/* Horizontal Scroll-Driven Rail */}
+              <div ref={panRailRef} className="ifg-pan-rail">
+                {/* Lead Intro Block at Head of Rail */}
+                <div className="ifg-rail-lead">
+                  <span className="about-kicker">{uiMeta.milestonesKicker}</span>
+                  <h2 className="ifg-rail-lead-title">{uiMeta.milestonesTitle}</h2>
+                  <p className="ifg-rail-lead-desc">{uiMeta.milestonesLead}</p>
+                  <img
+                    src="/assets/02-dich-vu-fulfillment-kho-van/doi-ngu-nhan-su-kho-ban-dia-ifg.jpg"
+                    alt="Đội ngũ vận hành kho bản địa IFG quốc tế"
+                    className="ifg-rail-lead-img"
+                    loading="lazy"
+                  />
                 </div>
 
-                <div
-                  style={{
-                    display: 'grid',
-                    gridTemplateColumns: 'repeat(auto-fit, minmax(340px, 1fr))',
-                    gap: '24px',
-                  }}
-                >
-                  {c.network.hubs.map((h, idx) => (
-                    <div
+                {/* 7 Milestone Cards (Lateral Corridor + Opacity Settle + 3D Pointer Tilt) */}
+                {c.journey.milestones.map((m, idx) => {
+                  const isFlagship = idx === c.journey.milestones.length - 1;
+                  return (
+                    <article
                       key={idx}
-                      className="network-card"
-                      style={{
-                        backgroundColor: '#ffffff',
-                        padding: '28px',
-                        borderRadius: '20px',
-                        border: '1px solid #e2e8f0',
-                        boxShadow: '0 4px 16px rgba(0,0,0,0.03)',
+                      ref={(el) => {
+                        panCardRefs.current[idx] = el;
                       }}
+                      className={`ifg-ms-card${idx === 0 ? ' is-active' : ''}${isFlagship ? ' ifg-ms-card--flagship' : ''}`}
                     >
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '10px' }}>
-                        <span style={{ fontSize: '24px' }}>{h.flag}</span>
-                        <h3 style={{ fontSize: '16px', fontWeight: 800, color: '#0A1633', letterSpacing: '0.02em' }}>
-                          {h.country}
-                        </h3>
+                      <div className="ifg-ms-head">
+                        <span className="ifg-ms-date">{m.year}</span>
                       </div>
-                      <div style={{ marginTop: '14px', fontSize: '14px', fontWeight: 600, color: '#334155' }}>
-                        📍 {h.address}
+
+                      <div className="ifg-ms-photo">
+                        <img src={m.img} alt={m.market} loading="lazy" />
                       </div>
-                      <p style={{ marginTop: '8px', fontSize: '13px', lineHeight: 1.5, color: '#64748b' }}>
-                        {h.role}
-                      </p>
-                    </div>
+
+                      <div className="ifg-ms-body">
+                        <h3 className="ifg-ms-title">{m.market}</h3>
+                        <p className="ifg-ms-desc">{m.desc}</p>
+                      </div>
+                    </article>
+                  );
+                })}
+              </div>
+            </div>
+          </section>
+
+          {/* =====================================================================
+              SLIDE 7: 5 CORE VALUES — ELEVATED SPLIT (LEFT VISION + RIGHT 5 CARDS)
+          ===================================================================== */}
+          <section id="van-hoa" className="about-slide about-slide--values" aria-label={c.culture.title}>
+            <div className="about-slide-inner">
+              <div className="ifg-values-split">
+                {/* Left Half: Prominent 5 Core Values Title + Original Vision Narrative */}
+                <div className="ifg-values-vision-panel">
+                  <span className="about-kicker">{c.culture.subtitle}</span>
+                  <h2 className="ifg-values-title">{c.culture.title}</h2>
+                  <div className="ifg-values-accent-bar" aria-hidden="true" />
+                  <p className="ifg-values-vision-lead">{c.culture.visionLead}</p>
+                  <p className="ifg-values-vision-sub">{c.culture.visionSub}</p>
+                </div>
+
+                {/* Right Half: 5 Elevated Core Value Cards Gliding In From Right */}
+                <div className="ifg-values-list">
+                  {c.culture.values.map((v, idx) => (
+                    <article key={v.num} className={`ifg-val-card ifg-val-card--${idx + 1}`}>
+                      <div className="ifg-val-card-body">
+                        <div className="ifg-val-card-head">
+                          <h3 className="ifg-val-card-title">{v.name}</h3>
+                          <span className="ifg-val-card-num">
+                            {c.culture.valPrefix} {v.num}
+                          </span>
+                        </div>
+                        <p className="ifg-val-card-desc">{v.text}</p>
+                      </div>
+                    </article>
                   ))}
                 </div>
               </div>
@@ -1893,63 +1812,225 @@ export const AboutUsPage: React.FC = () => {
           </section>
 
           {/* =====================================================================
-              SECTION 10: .footer (Exact Safeer Footer + Fast Quote Submission)
+              SLIDE 8: INFINITE HORIZONTAL PARTNER MARQUEE BANNER
           ===================================================================== */}
-          <footer id="footer-quote" className="footer" style={{ marginTop: '96px' }}>
+          <section id="partners" className="ifg-partners-banner" aria-label={uiMeta.partnersTitle}>
+            <div className="about-slide-inner">
+              <div className="ifg-partners-header">
+                <span className="about-kicker">{uiMeta.partnersKicker}</span>
+                <h2 className="ifg-partners-title">{uiMeta.partnersTitle}</h2>
+              </div>
+            </div>
+
+            <div className="ifg-partner-marquee" aria-label={uiMeta.partnersTitle}>
+              <div className="ifg-partner-track">
+                {[0, 1].map((loopIdx) => (
+                  <div key={loopIdx} className="ifg-partner-group" aria-hidden={loopIdx === 1}>
+                    {PARTNER_LOGOS.map((partner) => (
+                      <img
+                        key={`${loopIdx}-${partner.name}`}
+                        src={partner.src}
+                        alt={loopIdx === 0 ? partner.name : ''}
+                        className="ifg-partner-logo"
+                        loading="eager"
+                      />
+                    ))}
+                  </div>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* =====================================================================
+              SLIDE 8: FAQ ACCORDION (1 WINDOW VIEW)
+          ===================================================================== */}
+          <section id="faq" className="about-slide about-slide--tinted">
+            <div className="about-slide-inner">
+              <div className="about-slide-header">
+                <span className="about-kicker">{c.faq.subtitle}</span>
+                <h2 className="about-slide-title">{c.faq.title}</h2>
+              </div>
+
+              <div className="about-faq-grid">
+                <aside className="about-faq-card">
+                  <h3 style={{ margin: 0, fontSize: 'clamp(22px, 1.8vw, 28px)', fontWeight: 700, color: '#FFFFFF', lineHeight: 1.25 }}>
+                    {c.faq.leftCardTitle}
+                  </h3>
+                  <p style={{ margin: 0, fontSize: 'clamp(14.5px, 1.04vw, 16.5px)', lineHeight: 1.62, color: '#B4C0D3' }}>
+                    {c.faq.leftCardDesc}
+                  </p>
+                  <div style={{ marginTop: '6px' }}>
+                    <a href="#footer-quote" className="about-cta-primary">
+                      <span>{c.faq.leftCardBtn}</span>
+                      <span className="about-cta-arrow" aria-hidden="true">
+                        <SafeerDiagonalArrow />
+                      </span>
+                    </a>
+                  </div>
+                  <div
+                    style={{
+                      marginTop: '10px',
+                      paddingTop: '14px',
+                      borderTop: '1px solid rgba(255,255,255,0.12)',
+                      fontSize: '12.5px',
+                      fontFamily: "'JetBrains Mono', monospace",
+                      color: '#CBD5E1',
+                    }}
+                  >
+                    {uiMeta.hotlineLabel}
+                  </div>
+                </aside>
+
+                <div className="about-faq-list">
+                  {c.faq.items.map((item, idx) => {
+                    const isOpen = openFaqIndex === idx;
+                    return (
+                      <div
+                        key={idx}
+                        className={`about-faq-item${isOpen ? ' is-open' : ''}`}
+                        onClick={() => toggleFaq(idx)}
+                        role="button"
+                        tabIndex={0}
+                        aria-expanded={isOpen}
+                        onKeyDown={(e) => {
+                          if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            toggleFaq(idx);
+                          }
+                        }}
+                      >
+                        <div className="about-faq-q-row">
+                          <div className="about-faq-q">{item.q}</div>
+                          <span className="about-faq-toggle" aria-hidden="true">
+                            <Plus size={16} />
+                          </span>
+                        </div>
+                        {isOpen && <div className="about-faq-answer">{item.a}</div>}
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* =====================================================================
+              SLIDE 9: GLOBAL WAREHOUSE NETWORK (PRECISION 3x2 GRID — 1 WINDOW VIEW)
+          ===================================================================== */}
+          <section id="explore-markets" className="about-slide about-slide--light">
+            <span id="network-hubs" style={{ position: 'absolute', top: 0 }} />
+            <div className="about-slide-inner">
+              <div className="about-slide-header about-slide-header--center">
+                <h2 className="about-slide-title">{c.network.title}</h2>
+                <p className="about-slide-subtitle">{uiMeta.networkSummary}</p>
+              </div>
+
+              <div className="about-network-grid">
+                {c.network.hubs.map((h, idx) => (
+                  <article key={idx} className="about-hub-card">
+                    <div className="about-hub-head">
+                      <span className="about-hub-code">{HUB_CODES[idx] || `0${idx + 1}`}</span>
+                      <h3 className="about-hub-country">{h.country}</h3>
+                    </div>
+                    <div className="about-hub-address">
+                      <span>{h.address}</span>
+                    </div>
+                    <p className="about-hub-role">{h.role}</p>
+                  </article>
+                ))}
+              </div>
+            </div>
+          </section>
+
+          {/* =====================================================================
+              SLIDE 10: .footer (100% SYNCHRONIZED WITH HOMEPAGE SAFEER FOOTER + GIANT IFG GLOBAL)
+          ===================================================================== */}
+          <section id="footer-quote" className="footer">
             <div className="padding-global">
-              <div className="container-large w-container">
+              <div className="w-layout-blockcontainer container-large w-container">
                 <div className="footer_wrapper">
                   <div className="footer_top">
-                    {/* Left: Heading & Quick Form */}
+                    {/* Top Left: Heading + 2 Overlapping Tilted Photos + Quick Quote Input */}
                     <div className="footer_top-left">
-                      <div className="footer_heading">
-                        <h2 className="display-4xl text-color-white">{c.footer.heading}</h2>
+                      <div className="footer_hero-row">
+                        <div className="footer_heading">
+                          <h2 className="display-6xl text-color-white">{c.footer.heading}</h2>
+                        </div>
+
+                        <div className="footer_images-block">
+                          <div className="footer_images">
+                            <img
+                              alt="IFG Warehouse"
+                              src="/assets/02-dich-vu-fulfillment-kho-van/van-hanh-dong-goi-kho-quoc-te.jpg"
+                              className="footer_image _01"
+                            />
+                            <img
+                              alt="IFG Fleet"
+                              src="/assets/03-dich-vu-van-chuyen-va-nguyen-lieu/xe-tai-jnt-boc-xep-hang-ifg.jpg"
+                              className="footer_image _02"
+                            />
+                          </div>
+                        </div>
                       </div>
 
-                      <div className="footer_email-block" style={{ marginTop: '24px' }}>
+                      <div className="footer_email-block">
                         <div className="footer_email-form-wrapper w-form">
                           <form
                             onSubmit={(e) => {
                               e.preventDefault();
                               if (quickQuoteInput.trim()) {
                                 setQuickQuoteSent(true);
+                                setQuickQuoteInput('');
                               }
                             }}
                             className="footer_email-form"
                           >
                             <input
-                              type="text"
-                              required
+                              className="email-input-field w-input"
+                              maxLength={256}
                               value={quickQuoteInput}
                               onChange={(e) => setQuickQuoteInput(e.target.value)}
                               placeholder={c.footer.inputPlaceholder}
-                              className="email-input-field w-input"
+                              type="text"
+                              required
                             />
                             <div className="footer_email-submit-button-wrapper">
-                              <button type="submit" className="button-primary is-email w-inline-block" style={{ border: 'none', cursor: 'pointer' }}>
-                                <div className="button-primary_text-block">
-                                  <div className="button-primary_text">
-                                    {quickQuoteSent ? '✓ Đã Gửi' : 'Gửi'}
-                                  </div>
-                                </div>
-                                <div className="button-primary_icon-block">
-                                  <div className="button-primary_icon w-embed">
-                                    <SafeerDiagonalArrow />
+                              <button
+                                type="submit"
+                                aria-label="submit"
+                                className="text-button is-email-submit w-inline-block"
+                                style={{ background: 'transparent', border: 'none', cursor: 'pointer' }}
+                              >
+                                <div className="text-button-content">
+                                  <div className="text-button-icon">
+                                    <div className="arrow-top-icon w-embed">
+                                      <SafeerDiagonalArrow />
+                                    </div>
+                                    <div className="arrow-top-icon hover w-embed">
+                                      <SafeerDiagonalArrow />
+                                    </div>
                                   </div>
                                 </div>
                               </button>
                             </div>
                           </form>
+                          {quickQuoteSent && (
+                            <div style={{ color: '#febd1a', fontSize: '14px', marginTop: '8px' }}>
+                              ✓ IFG B2B Desk đã nhận thông tin và sẽ liên hệ ngay!
+                            </div>
+                          )}
                         </div>
                       </div>
                     </div>
 
-                    {/* Right: Contact Desks */}
+                    {/* Top Right: 4 Clean Contact Blocks */}
                     <div className="footer_top-right">
                       <div className="footer-top-right-block">
                         <div className="footer_contact-item">
                           <div className="footer_contact-label">
-                            <p className="text-size-regular text-color-white-secondary">{c.footer.contact1Label}</p>
+                            <p className="text-size-regular text-color-white-secondary">
+                              {c.footer.contact1Label}
+                            </p>
                           </div>
                           <div className="footer_contact-value">
                             <p className="text-size-regular text-color-white">{c.footer.contact1Val}</p>
@@ -1958,7 +2039,9 @@ export const AboutUsPage: React.FC = () => {
 
                         <div className="footer_contact-item">
                           <div className="footer_contact-label">
-                            <p className="text-size-regular text-color-white-secondary">{c.footer.contact2Label}</p>
+                            <p className="text-size-regular text-color-white-secondary">
+                              {c.footer.contact2Label}
+                            </p>
                           </div>
                           <div className="footer_contact-value">
                             <p className="text-size-regular text-color-white">{c.footer.contact2Val}</p>
@@ -1969,7 +2052,9 @@ export const AboutUsPage: React.FC = () => {
                       <div className="footer-top-right-block">
                         <div className="footer_contact-item">
                           <div className="footer_contact-label">
-                            <p className="text-size-regular text-color-white-secondary">{c.footer.contact3Label}</p>
+                            <p className="text-size-regular text-color-white-secondary">
+                              {c.footer.contact3Label}
+                            </p>
                           </div>
                           <div className="footer_contact-value">
                             <p className="text-size-regular text-color-white">{c.footer.contact3Val}</p>
@@ -1978,7 +2063,9 @@ export const AboutUsPage: React.FC = () => {
 
                         <div className="footer_contact-item">
                           <div className="footer_contact-label">
-                            <p className="text-size-regular text-color-white-secondary">{c.footer.contact4Label}</p>
+                            <p className="text-size-regular text-color-white-secondary">
+                              {c.footer.contact4Label}
+                            </p>
                           </div>
                           <div className="footer_contact-value">
                             <p className="text-size-regular text-color-white">{c.footer.contact4Val}</p>
@@ -1990,102 +2077,128 @@ export const AboutUsPage: React.FC = () => {
 
                   <div className="footer_divider" />
 
-                  {/* Bottom Navigation Links & Copyright */}
+                  {/* Bottom Nav & Copyright */}
                   <div className="footer_bottom">
                     <div className="footer_copyright">
                       <p className="text-size-regular text-color-white">
-                        © 2026 Infinity Fulfillment Global (IFG). All Rights Reserved.
+                        ©2026 IFG Global. <br />
+                        Infinity Fulfillment Global
                       </p>
                     </div>
 
                     <div className="footer_nav-group">
                       <div className="footer_nav-single-group">
                         <div className="footer_nav-label">
-                          <p className="text-size-regular text-color-white-secondary">Trang Chính</p>
+                          <p className="text-size-regular text-color-white-secondary">{c.footer.col1Title}</p>
                         </div>
                         <div className="footer_nav-links">
                           <div className="footer_nav-link-wrapper">
                             <Link to="/" className="footer_nav-link w-inline-block">
-                              <div>Trang chủ</div>
+                              <div>{c.nav.home}</div>
                             </Link>
                             <Link to="/about-us" className="footer_nav-link w-inline-block">
-                              <div>Về IFG</div>
-                            </Link>
-                            <Link to="/dich-vu/fulfillment" className="footer_nav-link w-inline-block">
-                              <div>Fulfillment</div>
+                              <div>{c.nav.about}</div>
                             </Link>
                             <Link to="/tin-tuc" className="footer_nav-link w-inline-block">
-                              <div>Tin tức</div>
+                              <div>{c.nav.news}</div>
                             </Link>
-                          </div>
-                        </div>
-                      </div>
-
-                      <div className="footer_nav-single-group">
-                        <div className="footer_nav-label">
-                          <p className="text-size-regular text-color-white-secondary">Pháp Lý & Hỗ Trợ</p>
-                        </div>
-                        <div className="footer_nav-links">
-                          <div className="footer_nav-link-wrapper">
                             <Link to="/dieu-khoan" className="footer_nav-link w-inline-block">
-                              <div>Điều khoản dịch vụ</div>
+                              <div>{c.nav.terms}</div>
                             </Link>
-                            <a href="#faq" className="footer_nav-link w-inline-block">
-                              <div>FAQ Hỏi đáp</div>
-                            </a>
-                            <a href="tel:0977587736" className="footer_nav-link w-inline-block">
-                              <div>Hotline CSKH</div>
-                            </a>
                           </div>
                         </div>
                       </div>
 
                       <div className="footer_nav-single-group">
                         <div className="footer_nav-label">
-                          <p className="text-size-regular text-color-white-secondary">Mạng Xã Hội</p>
+                          <p className="text-size-regular text-color-white-secondary">{c.footer.col2Title}</p>
                         </div>
                         <div className="footer_nav-links">
                           <div className="footer_nav-link-wrapper">
-                            <a href="https://www.facebook.com/share/1945z3YzkM/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" className="footer_nav-link w-inline-block">
-                              <div>Facebook</div>
+                            <Link to="/dich-vu/fulfillment" className="footer_nav-link w-inline-block">
+                              <div>Fulfillment & Kho Bản Địa</div>
+                            </Link>
+                            <Link to="/dich-vu/van-chuyen" className="footer_nav-link w-inline-block">
+                              <div>Cross-Border Shipping</div>
+                            </Link>
+                            <Link to="/dich-vu/nguyen-lieu-ecom" className="footer_nav-link w-inline-block">
+                              <div>E-Com Materials</div>
+                            </Link>
+                          </div>
+                        </div>
+                      </div>
+
+                      <div className="footer_nav-single-group">
+                        <div className="footer_nav-label">
+                          <p className="text-size-regular text-color-white-secondary">{c.footer.col3Title}</p>
+                        </div>
+                        <div className="footer_nav-links">
+                          <div className="footer_nav-link-wrapper">
+                            <a
+                              href="https://zalo.me/84977587736"
+                              target="_blank"
+                              rel="noreferrer"
+                              className="footer_nav-link w-inline-block"
+                            >
+                              <div>Zalo OA (0977.587.736)</div>
                             </a>
-                            <a href="https://www.tiktok.com/@ifg_hn" target="_blank" rel="noopener noreferrer" className="footer_nav-link w-inline-block">
-                              <div>TikTok</div>
+                            <a
+                              href="https://www.facebook.com/share/1945z3YzkM/?mibextid=wwXIfr"
+                              target="_blank"
+                              rel="noreferrer"
+                              className="footer_nav-link w-inline-block"
+                            >
+                              <div>Facebook Fanpage</div>
                             </a>
-                            <a href="https://zalo.me/84977587736" target="_blank" rel="noopener noreferrer" className="footer_nav-link w-inline-block">
-                              <div>Zalo OA</div>
+                            <a
+                              href="https://www.tiktok.com/@ifg_hn"
+                              target="_blank"
+                              rel="noreferrer"
+                              className="footer_nav-link w-inline-block"
+                            >
+                              <div>TikTok @ifg_hn</div>
                             </a>
                           </div>
                         </div>
                       </div>
-                    </div>
-                  </div>
-
-                  {/* Giant Center Sculpted IFG Mark in Footer */}
-                  <div className="footer_logo-text" style={{ marginTop: '48px', textAlign: 'center' }}>
-                    <div style={{ display: 'inline-flex', alignItems: 'center', gap: '16px' }}>
-                      <img
-                        src="/assets/01-logo-va-doi-tac/main-logo.svg"
-                        alt="IFG Logo"
-                        style={{ height: '60px', width: 'auto', opacity: 0.95 }}
-                      />
-                      <span
-                        style={{
-                          fontWeight: 900,
-                          fontSize: '48px',
-                          letterSpacing: '-0.03em',
-                          color: '#ffffff',
-                          opacity: 0.98,
-                        }}
-                      >
-                        IFG GLOBAL
-                      </span>
                     </div>
                   </div>
                 </div>
               </div>
             </div>
-          </footer>
+
+            {/* Safeer Giant Full-Width Brand Watermark at the Very Bottom */}
+            <div className="footer_logo-text" style={{ marginTop: '12px', lineHeight: 0 }}>
+              <div className="footer_logo-image-wrapper">
+                <svg
+                  viewBox="0 0 1440 220"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  className="footer_logo-image"
+                  style={{ width: '100%', height: 'auto', display: 'block' }}
+                >
+                  <defs>
+                    <linearGradient id="ifgAboutFooterWatermarkGrad" x1="0" y1="0" x2="0" y2="1">
+                      <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.88" />
+                      <stop offset="100%" stopColor="#FFFFFF" stopOpacity="0.16" />
+                    </linearGradient>
+                  </defs>
+                  <text
+                    x="50%"
+                    y="182"
+                    textAnchor="middle"
+                    fill="url(#ifgAboutFooterWatermarkGrad)"
+                    fontFamily="Saprona, 'Noto Sans SC', sans-serif"
+                    fontWeight="700"
+                    fontSize="205"
+                    letterSpacing="-6"
+                  >
+                    IFG GLOBAL
+                  </text>
+                </svg>
+              </div>
+            </div>
+          </section>
 
           {/* =====================================================================
               VIDEO MODAL LIGHTBOX
@@ -2121,6 +2234,7 @@ export const AboutUsPage: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => setVideoModalOpen(false)}
+                  aria-label="Close video"
                   style={{
                     position: 'absolute',
                     top: '12px',

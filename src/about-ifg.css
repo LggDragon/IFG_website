@@ -1,0 +1,2184 @@
+/* ============================================================================
+   ABOUT IFG PAGE (/about-us) — FULL-VIEWPORT SLIDE PRESENTATION DESIGN SYSTEM
+   Strictly scoped under `.about-ifg-page` so HomePage & Service pages stay untouched.
+   ============================================================================ */
+
+.about-ifg-page {
+  --ifg-navy: #0A1633;
+  --ifg-navy-deep: #070E20;
+  --ifg-navy-surface: #101A34;
+  --ifg-red: #E73F32;
+  --ifg-red-soft: #FF5A4E;
+  --ifg-blue: #0537C6;
+  --ifg-gold: #FEBD1A;
+  --ifg-canvas: #F4F5F7;
+  --ifg-paper: #FFFFFF;
+  --ifg-ink: #0F172A;
+  --ifg-ink-soft: #475569;
+  --ifg-line: rgba(15, 23, 42, 0.1);
+  --ifg-line-dark: rgba(241, 245, 249, 0.14);
+  --ifg-ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --slide-frame-pad: 10px;
+  --slide-vh: calc(100vh - 20px);
+  --slide-svh: calc(100svh - 20px);
+  background-color: var(--ifg-canvas);
+  color: var(--ifg-ink);
+  font-family: 'Saprona', 'Noto Sans SC', sans-serif;
+}
+
+.about-ifg-page .page-wrapper {
+  max-width: none !important;
+  padding: var(--slide-frame-pad) !important;
+}
+
+.about-ifg-page .main-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* ============================================================================
+   RIGHT-EDGE PRESENTATION SLIDE DOT RAIL (Desktop >= 1200px)
+   ============================================================================ */
+.about-ifg-page .about-slide-rail {
+  position: fixed;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 90;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 10px 7px;
+  border-radius: 999px;
+  background: rgba(10, 22, 51, 0.42);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 8px 24px rgba(7, 14, 32, 0.24);
+}
+
+.about-ifg-page .about-rail-dot {
+  position: relative;
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: none;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.38);
+  cursor: pointer;
+  transition: transform 0.22s var(--ifg-ease-out), background-color 0.22s var(--ifg-ease-out), height 0.22s var(--ifg-ease-out);
+}
+
+.about-ifg-page .about-rail-dot:hover {
+  background: rgba(255, 255, 255, 0.85);
+  transform: scale(1.2);
+}
+
+.about-ifg-page .about-rail-dot.is-active {
+  height: 24px;
+  background: var(--ifg-red);
+}
+
+.about-ifg-page .about-rail-dot:focus-visible {
+  outline: 2px solid var(--ifg-gold);
+  outline-offset: 2px;
+}
+
+.about-ifg-page .about-rail-tooltip {
+  position: absolute;
+  right: 22px;
+  top: 50%;
+  transform: translateY(-50%) translateX(6px);
+  padding: 5px 10px;
+  border-radius: 6px;
+  background: var(--ifg-navy);
+  color: #ffffff;
+  font-size: 11px;
+  font-weight: 600;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 6px 16px rgba(7, 14, 32, 0.35);
+  transition: opacity 0.18s ease, transform 0.18s var(--ifg-ease-out);
+}
+
+.about-ifg-page .about-rail-dot:hover .about-rail-tooltip,
+.about-ifg-page .about-rail-dot:focus-visible .about-rail-tooltip {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+@media screen and (max-width: 1199px) {
+  .about-ifg-page .about-slide-rail {
+    display: none;
+  }
+}
+
+/* ============================================================================
+   UNIFIED FULL-VIEWPORT SLIDE FRAME (1 SECTION = 1 WINDOW VIEW — FULL STAGE)
+   ============================================================================ */
+.about-ifg-page .about-slide {
+  position: relative;
+  min-height: var(--slide-vh);
+  min-height: var(--slide-svh);
+  margin-top: 0 !important;
+  border-radius: 22px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  box-sizing: border-box;
+  overflow: clip;
+  padding: clamp(22px, 2.8vh, 38px) 0;
+}
+
+.about-ifg-page .about-slide--light {
+  background: var(--ifg-paper);
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  box-shadow: 0 12px 36px -18px rgba(10, 22, 51, 0.1);
+}
+
+.about-ifg-page .about-slide--tinted {
+  background: #EDF1F7;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+.about-ifg-page .about-slide--dark {
+  background: var(--ifg-navy-deep);
+  color: #F2F5F9;
+  border: 1px solid var(--ifg-line-dark);
+  box-shadow: 0 24px 60px -18px rgba(6, 14, 34, 0.4);
+}
+
+.about-ifg-page .about-slide-inner {
+  width: 100%;
+  max-width: min(96vw, 1520px);
+  margin: 0 auto;
+  padding-left: clamp(22px, 2.8vw, 46px);
+  padding-right: clamp(22px, 2.8vw, 46px);
+  box-sizing: border-box;
+}
+
+@media screen and (min-width: 1200px) {
+  .about-ifg-page .about-slide-inner {
+    padding-right: clamp(56px, 4.6vw, 76px);
+  }
+}
+
+.about-ifg-page .about-slide-header {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: clamp(18px, 2.4vh, 28px);
+}
+
+.about-ifg-page .about-slide-header--center {
+  align-items: center;
+  text-align: center;
+}
+
+.about-ifg-page .about-kicker {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ifg-red);
+}
+
+.about-ifg-page .about-slide-title {
+  margin: 0 !important;
+  font-size: clamp(2rem, 1.45rem + 2.1vw, 3.35rem) !important;
+  line-height: 1.11 !important;
+  letter-spacing: -0.028em !important;
+  font-weight: 700 !important;
+  color: var(--ifg-navy);
+  text-wrap: balance;
+}
+
+.about-ifg-page .about-slide--dark .about-slide-title {
+  color: #F8FAFC;
+}
+
+.about-ifg-page .about-slide-subtitle {
+  margin: 0;
+  font-size: clamp(15.5px, 1.1vw, 18px);
+  line-height: 1.55;
+  color: var(--ifg-ink-soft);
+  max-width: 66ch;
+}
+
+.about-ifg-page .about-slide--dark .about-slide-subtitle {
+  color: #9BA7B8;
+}
+
+/* ============================================================================
+   SLIDE 1: FULL-VIEWPORT MINIMALIST DOCUMENTARY HERO (TITLE ONLY)
+   ============================================================================ */
+.about-ifg-page .about-hero-slide {
+  position: relative;
+  height: var(--slide-vh) !important;
+  height: var(--slide-svh) !important;
+  min-height: 600px !important;
+  max-height: none !important;
+  padding: clamp(120px, 16.5vh, 185px) 0 clamp(32px, 4vh, 48px) !important;
+  border-radius: 22px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  background-color: #1D72C2;
+  box-sizing: border-box;
+}
+
+/* Layer 0: Background daylight architectural photograph plane */
+.about-ifg-page .about-hero-bg-plane {
+  position: absolute;
+  inset: -5%;
+  z-index: 0;
+  will-change: transform;
+}
+
+.about-ifg-page .about-hero-bg-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+  display: block;
+}
+
+/* Layer 1: Whisper-light sky-blue atmospheric scrim ONLY at top/sky — zero dark muddiness */
+.about-ifg-page .about-hero-scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(10, 56, 118, 0.34) 0%,
+    rgba(15, 74, 145, 0.16) 28%,
+    rgba(15, 74, 145, 0.04) 48%,
+    rgba(15, 74, 145, 0) 60%
+  );
+}
+
+/* Layer 2: Sole Foreground Monumental Title anchored cleanly in open sky */
+.about-ifg-page .about-hero-inner {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  max-width: min(92vw, 1340px);
+  margin: 0 auto;
+  padding-inline: clamp(20px, 3.8vw, 56px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.about-ifg-page .about-hero-center {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  max-width: min(90vw, 1020px);
+  will-change: transform, opacity;
+}
+
+.about-ifg-page .about-hero-title {
+  margin: 0 !important;
+  font-size: clamp(2.4rem, 1.75rem + 3vw, 4.5rem) !important;
+  line-height: 1.08 !important;
+  letter-spacing: -0.032em !important;
+  font-weight: 700 !important;
+  color: #FFFFFF !important;
+  text-wrap: balance;
+  text-shadow: 0 2px 22px rgba(10, 48, 102, 0.28);
+}
+
+.about-ifg-page .about-cta-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 24px;
+  border-radius: 999px;
+  background: var(--ifg-red);
+  color: #FFFFFF !important;
+  font-size: 15px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 10px 26px rgba(231, 63, 50, 0.34);
+  cursor: pointer;
+  transition: transform 0.2s var(--ifg-ease-out), background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-ifg-page .about-cta-primary:hover {
+  background: #d63529;
+  transform: translateY(-2px);
+  box-shadow: 0 14px 30px rgba(231, 63, 50, 0.42);
+}
+
+.about-ifg-page .about-cta-primary:active {
+  transform: scale(0.97);
+}
+
+.about-ifg-page .about-cta-primary .about-cta-arrow {
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  transition: transform 0.22s var(--ifg-ease-out);
+}
+
+.about-ifg-page .about-cta-primary:hover .about-cta-arrow {
+  transform: translate(3px, -3px);
+}
+
+.about-ifg-page .about-cta-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 13px 22px;
+  border-radius: 999px;
+  background: rgba(7, 14, 32, 0.5);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  color: #FFFFFF !important;
+  font-size: 15px;
+  font-weight: 600;
+  border: 1px solid rgba(255, 255, 255, 0.26);
+  cursor: pointer;
+  transition: transform 0.2s var(--ifg-ease-out), background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.about-ifg-page .about-cta-ghost:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+}
+
+/* Bottom Hero Anchor Bar — authentic IFG metrics inside the first viewport */
+.about-ifg-page .about-hero-proof-bar {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+  padding: clamp(12px, 1.6vh, 18px) clamp(16px, 2vw, 24px);
+  border-radius: 16px;
+  background: rgba(7, 14, 32, 0.64);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.about-ifg-page .about-hero-proof-item {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  padding-inline: 12px;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.about-ifg-page .about-hero-proof-item:first-child {
+  border-left: none;
+  padding-left: 4px;
+}
+
+.about-ifg-page .about-hero-proof-val {
+  font-size: clamp(18px, 1.55vw, 24px);
+  font-weight: 700;
+  color: #FFFFFF;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.about-ifg-page .about-hero-proof-lbl {
+  font-size: 12px;
+  color: rgba(226, 232, 240, 0.8);
+  line-height: 1.35;
+}
+
+/* ============================================================================
+   SLIDE 2: OUR STORY (COMMANDING TOP TITLE + TRUE 4:3 TEAM PHOTO + PROPORTIONAL COPY)
+   ============================================================================ */
+.about-ifg-page #our-story .about-slide-header {
+  margin-bottom: clamp(20px, 2.6vh, 30px);
+  padding-bottom: clamp(14px, 1.8vh, 22px);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.1);
+}
+
+.about-ifg-page #our-story .about-slide-title {
+  font-size: clamp(2.25rem, 1.55rem + 2.55vw, 3.75rem) !important;
+  line-height: 1.07 !important;
+  letter-spacing: -0.032em !important;
+  max-width: 28ch;
+}
+
+.about-ifg-page .about-story-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+  gap: clamp(24px, 3vw, 46px);
+  align-items: stretch;
+}
+
+.about-ifg-page .about-story-media {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  max-height: min(62vh, 560px);
+  align-self: center;
+  background: var(--ifg-navy);
+  box-shadow: 0 20px 44px -18px rgba(10, 22, 51, 0.28);
+}
+
+.about-ifg-page .about-story-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  display: block;
+}
+
+.about-ifg-page .about-story-caption {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  bottom: 16px;
+  padding: 11px 16px;
+  border-radius: 12px;
+  background: rgba(7, 14, 32, 0.74);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  color: #F8FAFC;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.about-ifg-page .about-story-body {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: clamp(16px, 2vh, 24px);
+}
+
+.about-ifg-page .about-story-lead {
+  font-size: clamp(17.5px, 1.28vw, 21.5px);
+  line-height: 1.56;
+  color: var(--ifg-navy);
+  font-weight: 500;
+  margin: 0 0 14px 0;
+  max-width: none;
+}
+
+.about-ifg-page .about-story-copy {
+  font-size: clamp(15px, 1.06vw, 17px);
+  line-height: 1.62;
+  color: var(--ifg-ink-soft);
+  margin: 0;
+  max-width: none;
+}
+
+.about-ifg-page .about-story-divider {
+  width: 100%;
+  height: 1px;
+  background: var(--ifg-line);
+}
+
+.about-ifg-page .about-story-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(12px, 1.2vw, 16px);
+}
+
+.about-ifg-page .about-stat-tile {
+  padding: clamp(14px, 1.5vw, 20px) clamp(16px, 1.7vw, 22px);
+  border-radius: 16px;
+  background: #F4F6FA;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.about-ifg-page .about-stat-num {
+  font-size: clamp(28px, 2.3vw, 40px);
+  font-weight: 800;
+  color: var(--ifg-navy);
+  line-height: 1.05;
+  font-variant-numeric: tabular-nums;
+}
+
+.about-ifg-page .about-stat-lbl {
+  font-size: clamp(13px, 0.94vw, 14.5px);
+  line-height: 1.38;
+  color: var(--ifg-ink-soft);
+}
+
+/* ============================================================================
+   SLIDE 3: LIVE OPERATIONS VIDEO CINEMATIC STAGE (FULL-STAGE PRESENCE)
+   ============================================================================ */
+.about-ifg-page .about-video-topbar {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: clamp(16px, 2.2vh, 24px);
+  flex-wrap: wrap;
+}
+
+.about-ifg-page .about-video-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  color: #F8FAFC;
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+}
+
+.about-ifg-page .about-video-stage {
+  position: relative;
+  width: 100%;
+  height: clamp(380px, 65vh, 630px);
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+}
+
+.about-ifg-page .about-video-stage img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 45%;
+  display: block;
+  transition: transform 0.65s var(--ifg-ease-out);
+}
+
+.about-ifg-page .about-video-stage:hover img {
+  transform: scale(1.04);
+}
+
+.about-ifg-page .about-video-scrim {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(7, 14, 32, 0.14) 0%, rgba(7, 14, 32, 0.24) 55%, rgba(7, 14, 32, 0.8) 100%);
+  pointer-events: none;
+}
+
+.about-ifg-page .about-video-play-btn {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(72px, 5.8vw, 92px);
+  height: clamp(72px, 5.8vw, 92px);
+  border-radius: 50%;
+  background: #FFFFFF;
+  color: var(--ifg-navy);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.42), 0 0 0 12px rgba(255, 255, 255, 0.18);
+  transition: transform 0.25s var(--ifg-ease-out), box-shadow 0.25s ease, background-color 0.2s ease, color 0.2s ease;
+  z-index: 2;
+}
+
+.about-ifg-page .about-video-stage:hover .about-video-play-btn {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: var(--ifg-red);
+  color: #FFFFFF;
+  box-shadow: 0 18px 40px rgba(231, 63, 50, 0.48), 0 0 0 16px rgba(231, 63, 50, 0.22);
+}
+
+.about-ifg-page .about-video-bottombar {
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  bottom: 22px;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.about-ifg-page .about-video-cta-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 11px 20px;
+  border-radius: 999px;
+  background: rgba(7, 14, 32, 0.74);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ============================================================================
+   SLIDE 4: WHY CHOOSE IFG — SAFEER 3-COLUMN ARCHITECTURAL COMMITMENT CARDS
+   ============================================================================ */
+.about-ifg-page .about-slide--safeer-why {
+  background: #F8F8F8;
+  border: 1px solid rgba(15, 10, 1, 0.08);
+}
+
+.about-ifg-page .safeer-why-top {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: clamp(22px, 3vh, 34px);
+}
+
+.about-ifg-page .safeer-why-heading-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+  min-width: 0;
+}
+
+.about-ifg-page .safeer-why-subtitle {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.4;
+  color: #5A5A5A;
+  letter-spacing: -0.006em;
+}
+
+.about-ifg-page .safeer-why-title {
+  margin: 0;
+  font-size: clamp(1.7rem, 1.05rem + 1.55vw, 2.7rem);
+  font-weight: 400;
+  line-height: 1.13;
+  letter-spacing: -0.032em;
+  color: #0F0A01;
+}
+
+@media screen and (min-width: 1120px) {
+  .about-ifg-page .safeer-why-title {
+    white-space: nowrap;
+  }
+}
+
+.about-ifg-page .safeer-why-cta {
+  flex-shrink: 0;
+}
+
+.about-ifg-page .safeer-why-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(16px, 1.55vw, 24px);
+  align-items: stretch;
+}
+
+.about-ifg-page .safeer-why-card {
+  background: #FFFFFF;
+  color: #0F0A01;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 10, 1, 0.1);
+  padding: clamp(20px, 1.8vw, 26px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.7vh, 18px);
+  box-sizing: border-box;
+  transition: transform 0.35s var(--ifg-ease-out), border-color 0.25s ease, box-shadow 0.35s ease;
+}
+
+.about-ifg-page .safeer-why-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(15, 10, 1, 0.22);
+  box-shadow: 0 22px 44px -22px rgba(15, 10, 1, 0.16);
+}
+
+/* Safeer Signature Obsidian Contrast Card (.tour-card.is-details-dark DNA) */
+.about-ifg-page .safeer-why-card.is-dark {
+  background: #0F0A01;
+  color: #FFFFFF;
+  border-color: rgba(255, 255, 255, 0.12);
+}
+
+.about-ifg-page .safeer-why-card.is-dark:hover {
+  border-color: rgba(254, 189, 26, 0.42);
+  box-shadow: 0 26px 50px -22px rgba(8, 7, 12, 0.45);
+}
+
+.about-ifg-page .safeer-why-card-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.about-ifg-page .safeer-why-num {
+  font-size: 15px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: #5A5A5A;
+}
+
+.about-ifg-page .safeer-why-card.is-dark .safeer-why-num {
+  color: #FEBD1A;
+}
+
+/* Safeer Circular Dual-Slide Diagonal Arrow Badge */
+.about-ifg-page .safeer-why-arrow {
+  position: relative;
+  width: 38px;
+  height: 38px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 10, 1, 0.14);
+  background: #F8F8F8;
+  color: #0F0A01;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  flex-shrink: 0;
+  transition: background-color 0.25s ease, border-color 0.25s ease, color 0.25s ease;
+}
+
+.about-ifg-page .safeer-why-card:hover .safeer-why-arrow {
+  background: #0F0A01;
+  border-color: #0F0A01;
+  color: #FFFFFF;
+}
+
+.about-ifg-page .safeer-why-card.is-dark .safeer-why-arrow {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: #FFFFFF;
+}
+
+.about-ifg-page .safeer-why-card.is-dark:hover .safeer-why-arrow {
+  background: #FFFFFF;
+  border-color: #FFFFFF;
+  color: #0F0A01;
+}
+
+.about-ifg-page .safeer-why-arrow-icon {
+  position: absolute;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 14px;
+  height: 14px;
+  transition: transform 0.35s var(--ifg-ease-out);
+}
+
+.about-ifg-page .safeer-why-arrow-icon.is-default {
+  transform: translate(0, 0);
+}
+
+.about-ifg-page .safeer-why-arrow-icon.is-hover {
+  transform: translate(-150%, 150%);
+}
+
+.about-ifg-page .safeer-why-card:hover .safeer-why-arrow-icon.is-default {
+  transform: translate(150%, -150%);
+}
+
+.about-ifg-page .safeer-why-card:hover .safeer-why-arrow-icon.is-hover {
+  transform: translate(0, 0);
+}
+
+/* Unobstructed Bright Framed Photograph (Safeer .tour-card_image-wrapper DNA) */
+.about-ifg-page .safeer-why-media {
+  width: 100%;
+  height: clamp(190px, 24vh, 240px);
+  border-radius: 12px;
+  overflow: hidden;
+  background: #ECECEC;
+  flex-shrink: 0;
+}
+
+.about-ifg-page .safeer-why-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.about-ifg-page .safeer-why-card:hover .safeer-why-img {
+  transform: scale(1.06);
+}
+
+.about-ifg-page .safeer-why-body {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  flex: 1;
+}
+
+.about-ifg-page .safeer-why-card-title {
+  margin: 0;
+  font-size: clamp(20px, 1.48vw, 25px);
+  font-weight: 500;
+  line-height: 1.24;
+  letter-spacing: -0.024em;
+  color: #0F0A01;
+}
+
+.about-ifg-page .safeer-why-card.is-dark .safeer-why-card-title {
+  color: #FFFFFF;
+}
+
+.about-ifg-page .safeer-why-card-desc {
+  margin: 0;
+  font-size: clamp(14px, 0.98vw, 15.5px);
+  font-weight: 400;
+  line-height: 1.56;
+  color: #5A5A5A;
+}
+
+.about-ifg-page .safeer-why-card.is-dark .safeer-why-card-desc {
+  color: rgba(255, 255, 255, 0.74);
+}
+
+/* Safeer Hairline Spec Footer Row (.tour-card_details-wrapper DNA) */
+.about-ifg-page .safeer-why-spec {
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(15, 10, 1, 0.12);
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.about-ifg-page .safeer-why-card.is-dark .safeer-why-spec {
+  border-top-color: rgba(255, 255, 255, 0.16);
+}
+
+.about-ifg-page .safeer-why-spec-label {
+  font-size: 13px;
+  font-weight: 400;
+  color: #5A5A5A;
+}
+
+.about-ifg-page .safeer-why-card.is-dark .safeer-why-spec-label {
+  color: rgba(255, 255, 255, 0.62);
+}
+
+.about-ifg-page .safeer-why-spec-val {
+  font-size: 14px;
+  font-weight: 600;
+  color: #0F0A01;
+  text-align: right;
+}
+
+.about-ifg-page .safeer-why-card.is-dark .safeer-why-spec-val {
+  color: #FEBD1A;
+}
+
+/* ============================================================================
+   SLIDE 5: DEDICATED MISSION SECTION (BRIGHT ARCHITECTURAL SPLIT)
+   ============================================================================ */
+.about-ifg-page #mission .about-slide-header {
+  position: relative;
+  margin-bottom: clamp(20px, 2.6vh, 30px);
+  padding-bottom: clamp(14px, 1.8vh, 20px);
+}
+
+.about-ifg-page .about-mv-route-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: rgba(15, 23, 42, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.about-ifg-page .about-mv-route-fill {
+  height: 100%;
+  width: 100%;
+  background: linear-gradient(90deg, var(--ifg-red) 0%, var(--ifg-gold) 48%, var(--ifg-blue) 100%);
+  transform-origin: left center;
+}
+
+.about-ifg-page .about-mission-stage {
+  display: grid;
+  grid-template-columns: minmax(0, 5.2fr) minmax(0, 6.8fr);
+  gap: clamp(22px, 2.8vw, 40px);
+  align-items: stretch;
+  height: clamp(440px, 58vh, 555px);
+}
+
+/* Left Column: Bright Authentic IFG Field Showcase Photograph */
+.about-ifg-page .about-mission-photo-card {
+  position: relative;
+  border-radius: 22px;
+  overflow: hidden;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow:
+    0 24px 52px -20px rgba(10, 22, 51, 0.2),
+    0 8px 20px -10px rgba(10, 22, 51, 0.1);
+  background: #EDF2F8;
+  min-height: 360px;
+}
+
+.about-ifg-page .about-mission-photo-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 58%;
+  display: block;
+  transition: transform 0.7s var(--ifg-ease-out);
+}
+
+.about-ifg-page .about-mission-photo-card:hover img {
+  transform: scale(1.03);
+}
+
+.about-ifg-page .about-mission-photo-caption {
+  position: absolute;
+  left: 16px;
+  bottom: 16px;
+  right: 16px;
+  padding: 10px 16px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow: 0 10px 24px -12px rgba(10, 22, 51, 0.22);
+  color: var(--ifg-navy);
+  font-size: 13px;
+  font-weight: 600;
+  width: fit-content;
+  max-width: calc(100% - 32px);
+}
+
+/* Right Column: 3 Elevated Interactive Spotlight Mission Pillar Cards */
+.about-ifg-page .about-mission-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.8vh, 20px);
+  flex: 1;
+}
+
+.about-ifg-page .about-mission-pillar {
+  position: relative;
+  overflow: hidden;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  padding: clamp(22px, 2.4vw, 32px);
+  border-radius: 20px;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-left: 4px solid var(--ifg-red);
+  box-shadow:
+    0 18px 38px -16px rgba(10, 22, 51, 0.14),
+    0 6px 14px -6px rgba(10, 22, 51, 0.07);
+  transition: transform 0.26s var(--ifg-ease-out), border-color 0.22s ease, box-shadow 0.26s ease;
+}
+
+.about-ifg-page .about-mission-pillar:nth-child(2) {
+  border-left-color: #2563EB;
+}
+
+.about-ifg-page .about-mission-pillar:nth-child(3) {
+  border-left-color: var(--ifg-gold);
+}
+
+.about-ifg-page .about-mission-pillar::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(260px circle at var(--mx, 50%) var(--my, 50%), rgba(231, 63, 50, 0.09), transparent 72%);
+  transition: opacity 0.25s ease;
+}
+
+.about-ifg-page .about-mission-pillar:hover {
+  transform: translateX(6px);
+  border-color: rgba(231, 63, 50, 0.32);
+  box-shadow:
+    0 24px 48px -16px rgba(10, 22, 51, 0.2),
+    0 10px 20px -8px rgba(10, 22, 51, 0.1);
+}
+
+.about-ifg-page .about-mission-pillar:hover::before {
+  opacity: 1;
+}
+
+.about-ifg-page .about-mission-icon-box {
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: linear-gradient(145deg, rgba(231, 63, 50, 0.12) 0%, rgba(5, 55, 198, 0.08) 100%);
+  border: 1px solid rgba(231, 63, 50, 0.18);
+  color: var(--ifg-red);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background 0.22s ease, color 0.22s ease, transform 0.22s var(--ifg-ease-out);
+}
+
+.about-ifg-page .about-mission-pillar:hover .about-mission-icon-box {
+  background: var(--ifg-red);
+  color: #FFFFFF;
+  transform: scale(1.05);
+}
+
+.about-ifg-page .about-mission-pillar-body {
+  position: relative;
+  z-index: 1;
+}
+
+.about-ifg-page .about-mission-pillar-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--ifg-red);
+  letter-spacing: 0.08em;
+  margin-bottom: 5px;
+}
+
+.about-ifg-page .about-mission-pillar-text {
+  margin: 0;
+  font-size: clamp(16px, 1.22vw, 19px);
+  font-weight: 500;
+  line-height: 1.58;
+  color: #1E293B;
+}
+
+/* ============================================================================
+   SLIDE 6: 7 MILESTONES — PINNED LATERAL CORRIDOR RAIL (LADIPAGE PAN MECHANIC, IFG STYLE)
+   ============================================================================ */
+.about-ifg-page .ifg-pan-act {
+  position: relative;
+  height: 460vh;
+  margin-top: 0 !important;
+}
+
+.about-ifg-page .ifg-pan-stage {
+  position: sticky;
+  top: 10px;
+  height: var(--slide-vh);
+  height: var(--slide-svh);
+  border-radius: 22px;
+  background: #EDF1F7;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 14px 40px -18px rgba(10, 22, 51, 0.12);
+  overflow: clip;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: flex-start;
+  gap: clamp(16px, 2.4vh, 26px);
+  padding: clamp(22px, 3vh, 36px) 0;
+  box-sizing: border-box;
+}
+
+/* Subtle Tone-on-Tone World Map Backdrop beneath Milestone Cards */
+.about-ifg-page .ifg-pan-map-bg {
+  position: absolute;
+  inset: -2% -7% -2% -2%;
+  z-index: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  will-change: transform;
+}
+
+.about-ifg-page .ifg-pan-map-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  mix-blend-mode: multiply;
+  opacity: 0.11;
+  filter: blur(0.6px);
+  -webkit-mask-image: radial-gradient(ellipse 85% 78% at 50% 54%, rgba(0, 0, 0, 0.95) 35%, rgba(0, 0, 0, 0.35) 76%, transparent 100%);
+  mask-image: radial-gradient(ellipse 85% 78% at 50% 54%, rgba(0, 0, 0, 0.95) 35%, rgba(0, 0, 0, 0.35) 76%, transparent 100%);
+  user-select: none;
+  display: block;
+}
+
+/* Top Interactive 7-Milestone Step Ribbon */
+.about-ifg-page .ifg-step-ribbon {
+  width: 100%;
+  max-width: min(96vw, 1520px);
+  margin-inline: auto;
+  padding-left: clamp(22px, 2.8vw, 46px);
+  padding-right: clamp(22px, 2.8vw, 46px);
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 9px;
+  flex-shrink: 0;
+  box-sizing: border-box;
+}
+
+@media screen and (min-width: 1200px) {
+  .about-ifg-page .ifg-step-ribbon {
+    padding-right: clamp(56px, 4.6vw, 76px);
+  }
+}
+
+.about-ifg-page .ifg-step-node {
+  appearance: none;
+  text-align: left;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-top: 2.5px solid rgba(15, 23, 42, 0.18);
+  border-radius: 12px;
+  padding: 10px 12px;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  transition: border-color 0.2s var(--ifg-ease-out), background-color 0.2s var(--ifg-ease-out), transform 0.2s var(--ifg-ease-out), box-shadow 0.2s ease;
+}
+
+.about-ifg-page .ifg-step-node:hover {
+  border-color: var(--ifg-red);
+  transform: translateY(-2px);
+}
+
+.about-ifg-page .ifg-step-node.is-active {
+  background: var(--ifg-navy);
+  border-color: var(--ifg-navy);
+  border-top-color: var(--ifg-red);
+  box-shadow: 0 10px 22px -10px rgba(10, 22, 51, 0.45);
+}
+
+.about-ifg-page .ifg-step-node__num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--ifg-red);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.about-ifg-page .ifg-step-node.is-active .ifg-step-node__num {
+  color: var(--ifg-gold);
+}
+
+.about-ifg-page .ifg-step-node__name {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ifg-navy);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.about-ifg-page .ifg-step-node.is-active .ifg-step-node__name {
+  color: #FFFFFF;
+}
+
+/* Horizontal Sliding Rail */
+.about-ifg-page .ifg-pan-rail {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: stretch;
+  gap: clamp(18px, 2.2vw, 30px);
+  padding-left: clamp(22px, 2.8vw, 46px);
+  padding-right: clamp(48px, 5vw, 88px);
+  width: max-content;
+  will-change: transform;
+}
+
+/* Lead Intro Block at Head of Horizontal Rail */
+.about-ifg-page .ifg-rail-lead {
+  width: clamp(23rem, 32vw, 33rem);
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(12px, 1.6vh, 18px);
+  padding-right: 12px;
+}
+
+.about-ifg-page .ifg-rail-lead-title {
+  margin: 0 !important;
+  font-size: clamp(2rem, 1.4rem + 2vw, 3.15rem) !important;
+  line-height: 1.09 !important;
+  letter-spacing: -0.03em !important;
+  font-weight: 700 !important;
+  color: var(--ifg-navy);
+  text-wrap: balance;
+}
+
+.about-ifg-page .ifg-rail-lead-desc {
+  margin: 0;
+  font-size: clamp(15px, 1.04vw, 17px);
+  line-height: 1.58;
+  color: var(--ifg-ink-soft);
+}
+
+.about-ifg-page .ifg-rail-lead-img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 22%;
+  border-radius: 16px;
+  border: 1px solid rgba(15, 23, 42, 0.12);
+  box-shadow: 0 14px 30px -16px rgba(10, 22, 51, 0.22);
+}
+
+/* Individual Horizontal Milestone Card (Clean Editorial IFG Light Surface + Flagship Navy Final Card) */
+.about-ifg-page .ifg-ms-card {
+  width: clamp(23rem, 29.5vw, 29rem);
+  min-height: clamp(490px, 68vh, 630px);
+  flex-shrink: 0;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.1);
+  border-top: 4px solid var(--ifg-navy);
+  border-radius: 22px;
+  padding: clamp(22px, 2.2vw, 30px);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  gap: clamp(16px, 2vh, 22px);
+  box-shadow: 0 14px 34px -18px rgba(10, 22, 51, 0.16);
+  transform-style: preserve-3d;
+  will-change: transform, opacity;
+  transition: border-color 0.25s var(--ifg-ease-out), border-top-color 0.25s var(--ifg-ease-out), box-shadow 0.25s var(--ifg-ease-out);
+  box-sizing: border-box;
+}
+
+.about-ifg-page .ifg-ms-card.is-active {
+  border-color: rgba(231, 63, 50, 0.42);
+  border-top-color: var(--ifg-red);
+  box-shadow: 0 22px 46px -18px rgba(10, 22, 51, 0.24);
+}
+
+.about-ifg-page .ifg-ms-card--flagship {
+  background: linear-gradient(160deg, #0A1633 0%, #0E2356 60%, #07122B 100%);
+  color: #FFFFFF;
+  border-color: rgba(147, 197, 253, 0.24);
+  border-top-color: var(--ifg-red);
+}
+
+.about-ifg-page .ifg-ms-card--flagship.is-active {
+  border-color: rgba(254, 189, 26, 0.55);
+  border-top-color: var(--ifg-gold);
+}
+
+.about-ifg-page .ifg-ms-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.about-ifg-page .ifg-ms-date {
+  display: inline-flex;
+  align-items: center;
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(10, 22, 51, 0.06);
+  border: 1px solid rgba(10, 22, 51, 0.1);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ifg-navy);
+}
+
+.about-ifg-page .ifg-ms-card.is-active .ifg-ms-date {
+  background: var(--ifg-red);
+  border-color: var(--ifg-red);
+  color: #FFFFFF;
+}
+
+.about-ifg-page .ifg-ms-card--flagship .ifg-ms-date {
+  background: rgba(255, 255, 255, 0.12);
+  border-color: rgba(255, 255, 255, 0.2);
+  color: var(--ifg-gold);
+}
+
+.about-ifg-page .ifg-ms-card--flagship.is-active .ifg-ms-date {
+  background: var(--ifg-gold);
+  border-color: var(--ifg-gold);
+  color: var(--ifg-navy);
+}
+
+.about-ifg-page .ifg-ms-icon {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: rgba(10, 22, 51, 0.06);
+  border: 1px solid rgba(10, 22, 51, 0.12);
+  color: var(--ifg-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.about-ifg-page .ifg-ms-card.is-active .ifg-ms-icon {
+  background: rgba(231, 63, 50, 0.12);
+  border-color: rgba(231, 63, 50, 0.3);
+  color: var(--ifg-red);
+}
+
+.about-ifg-page .ifg-ms-card--flagship .ifg-ms-icon {
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(255, 255, 255, 0.22);
+  color: var(--ifg-gold);
+}
+
+.about-ifg-page .ifg-ms-photo {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  border-radius: 14px;
+  overflow: hidden;
+  background: var(--ifg-navy);
+}
+
+.about-ifg-page .ifg-ms-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  display: block;
+}
+
+.about-ifg-page .ifg-ms-body {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  flex: 1;
+}
+
+.about-ifg-page .ifg-ms-title {
+  margin: 0;
+  font-size: clamp(21px, 1.5vw, 26px);
+  font-weight: 700;
+  line-height: 1.2;
+  color: var(--ifg-navy);
+}
+
+.about-ifg-page .ifg-ms-card--flagship .ifg-ms-title {
+  color: #FFFFFF;
+}
+
+.about-ifg-page .ifg-ms-desc {
+  margin: 0;
+  font-size: clamp(15px, 1.06vw, 17px);
+  line-height: 1.62;
+  color: var(--ifg-ink-soft);
+}
+
+.about-ifg-page .ifg-ms-card--flagship .ifg-ms-desc {
+  color: #D6E1F3;
+}
+
+/* Shared Round Arrow Icon Button (Testimonials) */
+.about-ifg-page .about-journey-controls {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+
+.about-ifg-page .about-icon-btn {
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  background: #FFFFFF;
+  color: var(--ifg-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s var(--ifg-ease-out), border-color 0.2s ease;
+}
+
+.about-ifg-page .about-icon-btn:hover {
+  background: var(--ifg-navy);
+  color: #FFFFFF;
+  border-color: var(--ifg-navy);
+}
+
+.about-ifg-page .about-icon-btn:active {
+  transform: scale(0.95);
+}
+
+/* ============================================================================
+   SLIDE 7: 5 CORE VALUES — ELEVATED SPLIT (LEFT VISION + RIGHT 5 CARDS)
+   ============================================================================ */
+.about-ifg-page .about-slide--values {
+  background: linear-gradient(155deg, #F3F6FB 0%, #E9EFF7 55%, #F2F6FC 100%);
+  border: 1px solid rgba(15, 23, 42, 0.07);
+}
+
+.about-ifg-page .ifg-values-split {
+  display: grid;
+  grid-template-columns: 5.2fr 6.8fr;
+  gap: clamp(24px, 2.8vw, 44px);
+  align-items: stretch;
+}
+
+/* Left Half: Elevated Sculpted Title + Vision Panel */
+.about-ifg-page .ifg-values-vision-panel {
+  background: #FFFFFF;
+  border-radius: 24px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+  border-top: 4px solid var(--ifg-navy);
+  padding: clamp(30px, 3.2vw, 48px) clamp(28px, 3vw, 44px);
+  box-shadow:
+    0 28px 60px -20px rgba(10, 22, 51, 0.16),
+    0 10px 24px -10px rgba(10, 22, 51, 0.09),
+    inset 0 1px 0 rgba(255, 255, 255, 0.95);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(14px, 1.8vh, 22px);
+  box-sizing: border-box;
+}
+
+.about-ifg-page .ifg-values-title {
+  margin: 0;
+  font-size: clamp(2rem, 1.45rem + 1.85vw, 3.15rem);
+  font-weight: 700;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  color: var(--ifg-navy);
+}
+
+.about-ifg-page .ifg-values-accent-bar {
+  width: 84px;
+  height: 4px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--ifg-red) 0%, #2563EB 65%, var(--ifg-gold) 100%);
+}
+
+.about-ifg-page .ifg-values-vision-lead {
+  margin: 4px 0 0;
+  font-size: clamp(16px, 1.18vw, 19px);
+  font-weight: 600;
+  line-height: 1.62;
+  color: #1E293B;
+}
+
+.about-ifg-page .ifg-values-vision-sub {
+  margin: 0;
+  font-size: clamp(14.5px, 1.05vw, 16.5px);
+  font-weight: 400;
+  line-height: 1.68;
+  color: #475569;
+}
+
+/* Right Half: 5 Elevated Core Value Cards */
+.about-ifg-page .ifg-values-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(11px, 1.35vh, 15px);
+}
+
+.about-ifg-page .ifg-val-card {
+  background: #FFFFFF;
+  border-radius: 18px;
+  border: 1px solid rgba(15, 23, 42, 0.07);
+  border-left: 4px solid var(--ifg-navy);
+  padding: clamp(14px, 1.45vh, 18px) clamp(18px, 1.8vw, 24px);
+  box-shadow:
+    0 18px 36px -16px rgba(10, 22, 51, 0.16),
+    0 6px 14px -6px rgba(10, 22, 51, 0.08),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  display: flex;
+  align-items: flex-start;
+  gap: clamp(14px, 1.4vw, 18px);
+  box-sizing: border-box;
+  transition: transform 0.25s var(--ifg-ease-out), box-shadow 0.25s ease, border-color 0.25s ease;
+}
+
+.about-ifg-page .ifg-val-card--1,
+.about-ifg-page .ifg-val-card--5 {
+  border-left-color: var(--ifg-red);
+}
+
+.about-ifg-page .ifg-val-card--2,
+.about-ifg-page .ifg-val-card--4 {
+  border-left-color: #2563EB;
+}
+
+.about-ifg-page .ifg-val-card--3 {
+  border-left-color: var(--ifg-gold);
+}
+
+.about-ifg-page .ifg-val-card:hover {
+  transform: translateX(-5px) translateY(-2px);
+  box-shadow:
+    0 24px 46px -16px rgba(10, 22, 51, 0.22),
+    0 10px 20px -8px rgba(10, 22, 51, 0.11);
+}
+
+.about-ifg-page .ifg-val-card-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(10, 22, 51, 0.06);
+  color: var(--ifg-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+
+.about-ifg-page .ifg-val-card--1 .ifg-val-card-icon,
+.about-ifg-page .ifg-val-card--5 .ifg-val-card-icon {
+  background: rgba(231, 63, 50, 0.1);
+  color: var(--ifg-red);
+}
+
+.about-ifg-page .ifg-val-card--2 .ifg-val-card-icon,
+.about-ifg-page .ifg-val-card--4 .ifg-val-card-icon {
+  background: rgba(37, 99, 235, 0.1);
+  color: #1D4ED8;
+}
+
+.about-ifg-page .ifg-val-card--3 .ifg-val-card-icon {
+  background: rgba(254, 189, 26, 0.18);
+  color: #B45309;
+}
+
+.about-ifg-page .ifg-val-card-body {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.about-ifg-page .ifg-val-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.about-ifg-page .ifg-val-card-title {
+  margin: 0;
+  font-size: clamp(16px, 1.18vw, 18.5px);
+  font-weight: 700;
+  line-height: 1.25;
+  color: var(--ifg-navy);
+}
+
+.about-ifg-page .ifg-val-card-num {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: #64748B;
+  background: #F1F5F9;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.about-ifg-page .ifg-val-card-desc {
+  margin: 0;
+  font-size: clamp(13px, 0.96vw, 14.5px);
+  line-height: 1.5;
+  color: var(--ifg-ink-soft);
+}
+
+/* ============================================================================
+   SLIDE 8: INFINITE HORIZONTAL PARTNER MARQUEE BANNER
+   ============================================================================ */
+.about-ifg-page .ifg-partners-banner {
+  position: relative;
+  width: 100%;
+  margin: clamp(32px, 4.5vh, 52px) 0;
+  border-radius: 22px;
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 14px 40px -22px rgba(10, 22, 51, 0.1);
+  padding: clamp(54px, 7vh, 84px) 0 clamp(48px, 6vh, 72px);
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.about-ifg-page .ifg-partners-header {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  gap: 8px;
+  margin-bottom: clamp(22px, 3vh, 34px);
+}
+
+.about-ifg-page .ifg-partners-title {
+  margin: 0;
+  font-size: clamp(1.75rem, 1.25rem + 1.6vw, 2.65rem);
+  font-weight: 700;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+  color: var(--ifg-navy);
+}
+
+.about-ifg-page .ifg-partner-marquee {
+  position: relative;
+  width: 100%;
+  overflow: hidden;
+  padding: 18px 0 10px;
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+}
+
+.about-ifg-page .ifg-partner-track {
+  display: flex;
+  align-items: center;
+  width: max-content;
+  will-change: transform;
+  animation: ifgPartnerMarquee 24s linear infinite;
+}
+
+.about-ifg-page .ifg-partner-marquee:hover .ifg-partner-track {
+  animation-play-state: paused;
+}
+
+@keyframes ifgPartnerMarquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.about-ifg-page .ifg-partner-group {
+  display: flex;
+  align-items: center;
+  gap: clamp(44px, 4.8vw, 72px);
+  padding-right: clamp(44px, 4.8vw, 72px);
+  flex-shrink: 0;
+}
+
+.about-ifg-page .ifg-partner-logo {
+  height: clamp(46px, 5.4vh, 62px);
+  width: auto;
+  max-width: 210px;
+  object-fit: contain;
+  display: block;
+  flex-shrink: 0;
+  transition: transform 0.25s var(--ifg-ease-out), opacity 0.25s ease;
+}
+
+.about-ifg-page .ifg-partner-logo:hover {
+  transform: scale(1.06);
+}
+
+/* ============================================================================
+   SLIDE 8: FAQ ACCORDION (FULL-STAGE 1 WINDOW VIEW)
+   ============================================================================ */
+.about-ifg-page .about-faq-grid {
+  display: grid;
+  grid-template-columns: 4fr 8fr;
+  gap: clamp(22px, 2.8vw, 42px);
+  align-items: stretch;
+}
+
+.about-ifg-page .about-faq-card {
+  background: var(--ifg-navy-deep);
+  color: #FFFFFF;
+  border-radius: 22px;
+  padding: clamp(28px, 3vw, 42px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 20px 44px -18px rgba(7, 14, 32, 0.45);
+}
+
+.about-ifg-page .about-faq-list {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.about-ifg-page .about-faq-item {
+  background: #FFFFFF;
+  border: 1px solid rgba(15, 23, 42, 0.09);
+  border-radius: 16px;
+  padding: clamp(16px, 2vh, 22px) clamp(20px, 2.2vw, 28px);
+  cursor: pointer;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.about-ifg-page .about-faq-item:hover {
+  border-color: rgba(10, 22, 51, 0.28);
+}
+
+.about-ifg-page .about-faq-item.is-open {
+  border-color: var(--ifg-navy);
+  box-shadow: 0 10px 26px -14px rgba(10, 22, 51, 0.2);
+}
+
+.about-ifg-page .about-faq-q-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.about-ifg-page .about-faq-q {
+  font-size: clamp(16.5px, 1.22vw, 19.5px);
+  font-weight: 700;
+  color: var(--ifg-navy);
+  line-height: 1.38;
+}
+
+.about-ifg-page .about-faq-toggle {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #F1F5F9;
+  color: var(--ifg-navy);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.25s var(--ifg-ease-out);
+}
+
+.about-ifg-page .about-faq-item.is-open .about-faq-toggle {
+  background: var(--ifg-navy);
+  color: #FFFFFF;
+  transform: rotate(45deg);
+}
+
+.about-ifg-page .about-faq-answer {
+  margin-top: 12px;
+  padding-top: 12px;
+  border-top: 1px solid rgba(15, 23, 42, 0.08);
+  font-size: clamp(15px, 1.05vw, 16.5px);
+  line-height: 1.6;
+  color: var(--ifg-ink-soft);
+}
+
+/* ============================================================================
+   SLIDE 9: GLOBAL WAREHOUSE NETWORK (PRECISION 3x2 GRID — FULL STAGE)
+   ============================================================================ */
+.about-ifg-page .about-network-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(18px, 2vw, 26px);
+}
+
+.about-ifg-page .about-hub-card {
+  background: #FFFFFF;
+  border-radius: 20px;
+  padding: clamp(24px, 2.4vw, 34px);
+  min-height: clamp(210px, 27.5vh, 270px);
+  border: 1px solid rgba(15, 23, 42, 0.08);
+  border-top: 3.5px solid var(--ifg-navy);
+  box-shadow: 0 8px 24px -14px rgba(10, 22, 51, 0.12);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  transition: transform 0.22s var(--ifg-ease-out), border-top-color 0.22s ease, box-shadow 0.22s ease;
+}
+
+.about-ifg-page .about-hub-card:hover {
+  transform: translateY(-4px);
+  border-top-color: var(--ifg-red);
+  box-shadow: 0 18px 36px -16px rgba(10, 22, 51, 0.2);
+}
+
+.about-ifg-page .about-hub-head {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.about-ifg-page .about-hub-code {
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 5px 10px;
+  border-radius: 7px;
+  background: rgba(10, 22, 51, 0.08);
+  color: var(--ifg-navy);
+  letter-spacing: 0.06em;
+  flex-shrink: 0;
+}
+
+.about-ifg-page .about-hub-country {
+  margin: 0;
+  font-size: clamp(16.5px, 1.22vw, 19.5px);
+  font-weight: 800;
+  color: var(--ifg-navy);
+  line-height: 1.25;
+}
+
+.about-ifg-page .about-hub-address {
+  display: flex;
+  align-items: flex-start;
+  gap: 9px;
+  font-size: clamp(14px, 0.98vw, 15.5px);
+  font-weight: 600;
+  line-height: 1.48;
+  color: #334155;
+}
+
+.about-ifg-page .about-hub-role {
+  margin: 0;
+  font-size: clamp(13.5px, 0.95vw, 15px);
+  line-height: 1.56;
+  color: var(--ifg-ink-soft);
+}
+
+/* ============================================================================
+   SLIDE 10: FOOTER (100% SYNCED WITH HOMEPAGE SAFEER FOOTER + GIANT IFG GLOBAL)
+   ============================================================================ */
+.about-ifg-page #footer-quote.footer {
+  margin-top: 0 !important;
+}
+
+/* ============================================================================
+   RESPONSIVE BREAKPOINTS (TABLET <= 991px, MOBILE <= 767px)
+   ============================================================================ */
+@media screen and (max-width: 991px) {
+  /* Hide Webflow mobile drawer cleanly when closed; inline style="display: block" opens it */
+  .about-ifg-page .navbar .w-nav-menu {
+    display: none;
+    position: fixed;
+    top: 72px;
+    left: 12px;
+    right: 12px;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 24px 56px rgba(7, 14, 32, 0.35);
+    z-index: 1000;
+  }
+
+  .about-ifg-page .navbar .navbar_wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 10px;
+  }
+
+  .about-ifg-page .navbar .logo_wrapper.is-mobile {
+    display: inline-flex !important;
+    position: relative !important;
+    width: auto;
+    height: 52px;
+    align-items: center;
+  }
+
+  .about-ifg-page .navbar .logo_wrapper.is-mobile .logo-bg-wrapper {
+    display: none !important;
+  }
+
+  .about-ifg-page .navbar .logo_wrapper.is-mobile .logo-image-wrapper {
+    position: static !important;
+    background: rgba(255, 255, 255, 0.94);
+    padding: 6px 14px;
+    border-radius: 999px;
+    box-shadow: 0 6px 20px rgba(7, 14, 32, 0.25);
+  }
+
+  .about-ifg-page .navbar .logo_wrapper.is-mobile img {
+    height: 30px !important;
+  }
+
+  .about-ifg-page .navbar .logo_wrapper.is-mobile span {
+    font-size: 15px !important;
+  }
+
+  .about-ifg-page .navbar .nav-menu-button {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 999px;
+    background: rgba(7, 14, 32, 0.55) !important;
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.22) !important;
+    cursor: pointer;
+  }
+
+  .about-ifg-page .about-slide {
+    min-height: auto;
+    padding: 44px 0;
+  }
+
+  .about-ifg-page .about-hero-slide {
+    height: auto !important;
+    min-height: calc(100svh - 16px) !important;
+    padding: 104px 0 24px !important;
+  }
+
+  .about-ifg-page .about-journey-top {
+    flex-wrap: wrap;
+  }
+
+  .about-ifg-page .about-hero-proof-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-ifg-page .about-story-grid,
+  .about-ifg-page .about-mission-stage,
+  .about-ifg-page .about-faq-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .about-ifg-page .about-mission-stage {
+    height: auto;
+    min-height: auto;
+  }
+
+  .about-ifg-page .about-mission-photo-card {
+    height: 300px;
+    min-height: 280px;
+  }
+
+  .about-ifg-page .ifg-step-ribbon {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .about-ifg-page .ifg-pan-stage {
+    padding: 20px 0;
+    gap: 14px;
+  }
+
+  .about-ifg-page .about-ms-card,
+  .about-ifg-page .ifg-ms-card {
+    min-height: 360px;
+  }
+
+  .about-ifg-page .ifg-values-split {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .about-ifg-page .ifg-values-vision-panel {
+    padding: 28px 22px;
+  }
+
+  .about-ifg-page .ifg-val-card {
+    padding: 16px;
+  }
+
+  .about-ifg-page .about-story-media {
+    height: auto;
+    aspect-ratio: 4 / 3;
+    max-height: none;
+  }
+
+  .about-ifg-page .about-journey-grid,
+  .about-ifg-page .about-testi-grid,
+  .about-ifg-page .about-testi-visual {
+    min-height: auto;
+  }
+
+  .about-ifg-page .about-testi-visual {
+    height: 360px;
+  }
+
+  .about-ifg-page .about-hub-card {
+    min-height: auto;
+  }
+
+  .about-ifg-page .about-story-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-ifg-page .safeer-why-top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .about-ifg-page .safeer-why-grid {
+    grid-template-columns: 1fr;
+    gap: 16px;
+  }
+
+  .about-ifg-page .safeer-why-media {
+    height: 220px;
+  }
+
+  .about-ifg-page .about-milestone-rail {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .about-ifg-page .about-network-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-ifg-page .about-footer-slide {
+    min-height: auto;
+  }
+
+  .about-ifg-page .about-footer-slide .footer_wrapper {
+    min-height: auto;
+  }
+}
+
+@media screen and (max-width: 767px) {
+  .about-ifg-page .page-wrapper {
+    padding: 8px !important;
+  }
+
+  .about-ifg-page .about-slide {
+    border-radius: 16px;
+    padding: 36px 0;
+  }
+
+  .about-ifg-page .about-hero-slide {
+    border-radius: 16px;
+    padding: 156px 0 32px !important;
+  }
+
+  .about-ifg-page .about-hero-title {
+    font-size: clamp(1.95rem, 7.6vw, 2.65rem) !important;
+  }
+
+  .about-ifg-page .about-hero-proof-bar {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    padding: 12px;
+  }
+
+  .about-ifg-page .about-hero-proof-item {
+    border-left: none;
+    padding-inline: 4px;
+  }
+
+  .about-ifg-page .about-video-stage {
+    height: 280px;
+  }
+
+  .about-ifg-page .ifg-step-ribbon {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .about-ifg-page .ifg-rail-lead {
+    width: 82vw;
+  }
+
+  .about-ifg-page .ifg-ms-card {
+    width: 82vw;
+    min-height: 340px;
+  }
+
+  .about-ifg-page .about-network-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ============================================================================
+   REDUCED MOTION ACCESSIBILITY
+   ============================================================================ */
+@media (prefers-reduced-motion: reduce) {
+  .about-ifg-page .about-hero-bg-plane,
+  .about-ifg-page .about-hero-route-plane,
+  .about-ifg-page .about-bento-card img,
+  .about-ifg-page .about-video-stage img,
+  .about-ifg-page .about-vision-media img {
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .about-ifg-page .about-vision-infinity-pulse {
+    animation: none !important;
+    stroke-dasharray: none !important;
+  }
+
+  .about-ifg-page .ifg-pan-act {
+    height: auto !important;
+  }
+
+  .about-ifg-page .ifg-pan-stage {
+    position: static !important;
+    height: auto !important;
+    overflow: visible !important;
+    padding: 40px 0 !important;
+  }
+
+  .about-ifg-page .ifg-pan-rail {
+    transform: none !important;
+    width: 100% !important;
+    max-width: min(96vw, 1520px);
+    margin-inline: auto;
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    padding-inline: clamp(22px, 2.8vw, 46px);
+    box-sizing: border-box;
+  }
+
+  .about-ifg-page .ifg-rail-lead {
+    grid-column: 1 / -1;
+    width: auto !important;
+  }
+
+  .about-ifg-page .ifg-ms-card {
+    width: auto !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .about-ifg-page .ifg-val-card {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .about-ifg-page .ifg-partner-marquee {
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .about-ifg-page .ifg-partner-track {
+    animation: none !important;
+    width: 100% !important;
+    justify-content: center;
+  }
+
+  .about-ifg-page .ifg-partner-group {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-right: 0;
+  }
+
+  .about-ifg-page .ifg-partner-group[aria-hidden='true'] {
+    display: none !important;
+  }
+}
